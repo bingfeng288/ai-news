@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop",
+    "category": "ethics",
+    "readTime": 7,
+    "timeAgo": 5,
+    "date": "2026-11-30",
+    "en": {
+      "title": "Claude Fable 5.2 Names the Author of 55.4% of Anonymous Peer Reviews",
+      "excerpt": "A multi-institution study gave a model one unsigned review and no web access, yet it correctly identified the reviewer in more than half of 15,136 never-published ICML 2020 reviews, challenging the promise of online anonymity.",
+      "content": "**What happened:** Researchers from the University of Maryland, Simon Fraser University, the University of British Columbia, Pangram Labs and Google DeepMind posted a paper to arXiv on November 19 (revised November 23) showing that a frontier model can read one piece of unsigned text and name the person who wrote it. Claude Fable 5.2 correctly identified the reviewer in 55.4% of 15,136 ICML 2020 reviews that had never been made public, and was the only one of five models above 50%. Claude Opus 5.5 scored 48.8%, Gemini 4 Argon 37.7%, GPT-6.1 Sol 22.3% and DeepSeek V4.1 Flash 5.4%.\n\n**Why it matters:** The model was given no web search, no candidate list and no writing samples to compare against, so the names came from text absorbed during pretraining. On 398 private reviews from other conferences the model was right 56% of the time, rising to 68% for longer standard-format reviews. Among Reddit accounts that posted more than 500 times in a year, a single comment was enough to name the user 69% of the time in one test; for barely active accounts it fell to about 2%.\n\n**The caveat:** Counting only letter-for-letter exact matches lowers the headline figure to 50.1%. The team says the takeaway is not that peer review is broken today, but that anyone with a large public writing footprint can no longer assume an unsigned text keeps them anonymous. The work was reported by Qbitai, The Phoenix and multiple independent outlets, and the paper is arXiv:2611.26216."
+    },
+    "zh": {
+      "title": "Claude Fable 5.2 凭一段匿名文字认出 55.4% 的审稿人",
+      "excerpt": "多机构研究发现：只给模型一篇未署名的审稿意见、不联网、不给候选名单，它竟能认出一半以上作者的身份，网络匿名的承诺被削弱。",
+      "content": "**事件：** 来自马里兰大学、西蒙弗雷泽大学、英属哥伦比亚大学、Pangram Labs 与 Google DeepMind 的研究者于 11 月 19 日在 arXiv 发布论文（11 月 23 日修订），显示前沿模型仅凭一段未署名文本就能说出作者是谁。Claude Fable 5.2 在 15,136 份从未公开的 ICML 2020 审稿意见中认对 55.4% 的审稿人，是五款模型中唯一超过 50% 的；Claude Opus 5.5 为 48.8%，Gemini 4 Argon 为 37.7%，GPT-6.1 Sol 为 22.3%，DeepSeek V4.1 Flash 仅 5.4%。\n\n**为何重要：** 模型没有联网、没有候选名单、也没有可比对的写作样本，答案来自预训练阶段「读过的文字」。换成其他会议的 398 份私人审稿，正确率仍有 56%，长篇常规评审达 68%。对一年内发帖超 500 次的 Reddit 账号，一条评论就能被认出 69%；几乎不发帖的账号则降到约 2%。\n\n**需注意：** 若只算逐字母完全一致，55.4% 会降到 50.1%。研究者强调，结论不是说同行评审已经失效，而是任何在网上写过大量文字的人，都不能再想当然地认为不署名就能保持匿名。论文编号 arXiv:2611.26216，由量子位、凤凰网等多家媒体转述。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 8,
+      "date": "2026-11-30",
+      "en": {
+        "title": "China Telecom Open-Sources a 285B Model Trained Entirely on 8,192 Huawei Chips",
+        "excerpt": "The Xing4.1-Preview mixture-of-experts model carries 285 billion parameters and a one-million-token context, and was pretrained without any Nvidia hardware, according to its technical report.",
+        "content": "**The release:** China Telecom's Tianxing lab published the weights of Xing4.1-Preview on Hugging Face, ModelScope and its TeleAI platform under an Apache 2.0 licence. The sparse mixture-of-experts model has 285 billion total parameters with about 17 billion activated per token, 45 layers and a native one-million-token context. BF16 weights total about 521 GiB across 261 shards, with FP8 and NVFP4 versions also provided.\n\n**The chip story:** The technical report (arXiv:2611.22115, submitted November 17 and revised November 23) says the model was pretrained on 8,192 Huawei Ascend 910C accelerators using the MindSpore framework, with no Nvidia hardware in the reported run. The team redesigned the network to be wider and shallower to feed the 910C's strong matrix units, and used hybrid sharding instead of pipeline parallelism, which it says lifted training throughput by about 10% to 16%.\n\n**The caveat:** Every benchmark number is the company's own evaluation, and no independent third-party result has been published. The model card explicitly withholds full scores until a formal report, and one report noted inconsistent figures across sources. SuperCLUE's November agent and coding leaderboards place it third in both, but the verifiable claim is narrower: a domestic chip-and-framework stack completed a 285B-scale MoE pretraining run and released the weights. Reported by Tencent News, ITBear and ChipDispatch on November 30."
+      },
+      "zh": {
+        "title": "中国电信开源 285B 模型：全程用 8,192 张昇腾芯片训练",
+        "excerpt": "星辰 Xing4.1-Preview 总参数 2850 亿、上下文达百万词元，据技术报告全程未使用英伟达硬件，权重以 Apache 2.0 开放。",
+        "content": "**发布：** 中国电信星辰实验室在 Hugging Face、ModelScope 与天翼 AI 平台以 Apache 2.0 协议开放 Xing4.1-Preview 权重。该稀疏 MoE 模型总参数 2850 亿、每词元激活约 170 亿、共 45 层，原生支持百万词元上下文；BF16 权重约 521 GiB、261 个分片，另提供 FP8 与 NVFP4 量化版。\n\n**芯片看点：** 技术报告（arXiv:2611.22115，11 月 17 日提交、23 日修订）称模型在 8,192 张昇腾 910C 上基于昇思 MindSpore 完成预训练，全程未用英伟达硬件。团队把网络做得更宽更浅以喂饱昇腾的矩阵算力，并用混合分片替代流水线并行，自称训练吞吐提升约 10% 至 16%。\n\n**需注意：** 所有跑分均为厂商自评，尚无第三方复现。模型卡明确表示完整成绩待正式技术报告，也有报道指出不同来源数字口径不一。SuperCLUE 11 月智能体与代码榜将其列为第三，但可确认的结论更克制：国产芯片与框架栈已跑通 285B 级 MoE 预训练并开放权重。腾讯新闻、ITBear 与 ChipDispatch 于 11 月 30 日报道。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 6,
+      "timeAgo": 20,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Dutch Groups Ask Court to Halt Sales of Meta AI Glasses Over Covert Recording",
+        "excerpt": "Consumentenbond and Offlimits filed a civil case in Amsterdam seeking a sales ban, a bar on training AI from recordings, and fines of 100,000 euros per defendant per day.",
+        "content": "**The case:** On November 26, the Dutch consumer association Consumentenbond and Offlimits, a group fighting online sexual abuse, asked the Amsterdam District Court to stop Meta and EssilorLuxottica from selling their Ray-Ban Meta AI glasses in the Netherlands. They argue the glasses let wearers record people who do not know they are being filmed, violating European privacy law and creating a chilling effect in public spaces. They also want the recordings barred from AI training and sales suspended until the devices are compliant.\n\n**The stakes:** The plaintiffs asked for 100,000 euros per defendant per day, capped at 100 million euros, if the companies do not comply. Meta's lawyer Bastiaan Kemp told the court to dismiss the case, saying the frames have a recording indicator, the company does not process European users' footage for AI training, and a sales ban would amount to a recall that punishes lawful users. A Dutch privacy regulator had already advised consumers against buying the glasses, and a retailer suspended sales in October. A ruling is expected in mid-December.\n\n**Why it may travel:** The lawsuit is limited to the Netherlands, but observers say a summary ruling could set a precedent. Similar actions or restrictions are pending or in place in Germany, Australia, Norway, England and Wales, New York state and UK cinemas. The two companies sold more than seven million pairs in 2025, about 80% of the market. Reported by Reuters, CCTV and multiple outlets on November 26 to 28."
+      },
+      "zh": {
+        "title": "荷兰团体起诉 Meta：要求停售可偷拍的 AI 眼镜",
+        "excerpt": "荷兰消费者协会与 Offlimits 向阿姆斯特丹法院申请停售雷朋 Meta 眼镜，禁止用录像训练 AI，并按被告每日 10 万欧元罚款。",
+        "content": "**案件：** 11 月 26 日，荷兰消费者协会 Consumentenbond 与打击网络性侵害组织 Offlimits 向阿姆斯特丹地区法院申请，要求停止 Meta 与依视路陆逊梯卡在荷兰销售雷朋 Meta AI 眼镜。原告认为，该眼镜让佩戴者能在他人不知情时拍摄，违反欧洲隐私法并在公共场合造成寒蝉效应；他们同时要求禁止用录像训练 AI、在合规前暂停销售。\n\n**诉求与抗辩：** 原告申请若被告不执行，按每名被告每日 10 万欧元罚款、上限 1 亿欧元。Meta 律师 Bastiaan Kemp 要求驳回，称镜框有录制指示灯、公司不处理欧洲用户录像用于训练，停售等同召回、会损害合法用户；荷兰隐私监管机构此前已建议消费者勿购买，一家零售商 10 月暂停销售。判决预计 12 月中旬公布。\n\n**影响范围：** 诉讼仅限荷兰，但观察人士认为简易裁决可能形成判例。德国、澳大利亚、挪威、英格兰与威尔士、纽约州及英国影院已有类似诉讼或限制。两家公司 2025 年售出逾 700 万副，约占八成市场。路透社、央视等于 11 月 26 至 28 日报道。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop",
+      "category": "cv",
+      "readTime": 6,
+      "timeAgo": 18,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Shanghai AI Lab Open-Sources a 0.5B Model That Rebuilds 4D Scenes in One Pass",
+        "excerpt": "The Pi4 vision foundation model outputs dense 3D geometry, camera poses and point trajectories from uncalibrated images or video, handling more than a thousand frames without post-processing.",
+        "content": "**What it does:** The Physical Intelligence Center at Shanghai AI Laboratory released Pi4, a roughly 0.5-billion-parameter 4D vision foundation model, with its paper, inference code and weights all public. It takes an uncalibrated single photo, an unordered set of images or a video, and in one forward pass outputs dense 3D geometry, camera poses and metric scale. With multiple frames it also recovers 2D and 3D point trajectories and identifies moving objects, with no post-processing optimisation or extra specialist models.\n\n**How it works:** The geometry branch keeps the reference-free design of its predecessor Pi3, treating every frame symmetrically so that footage from different cameras can be fed in together. The motion branch reuses that same geometry to match points across frames. Both branches decode with a Loop Transformer, reusing modules to save memory, which is why a model trained on at most 64 views can take more than a thousand images at inference. Demos include a near-thousand-frame figure-skating broadcast across multiple cameras, six-shot waterfall footage and a 2,000-frame aerial tour of the Forbidden City.\n\n**The caveat:** The team says Pi4 ranks first overall across the 16 geometry benchmarks it lists, but those are the authors' own numbers, and real multi-camera long-sequence scenes still need to be re-measured on a user's own data. The paper also notes that a large moving subject against a texture-poor background can still confuse camera and object motion. Paper: arXiv:2611.23144; reported by Machine Heart, Tencent News and AIBase on November 29 to 30."
+      },
+      "zh": {
+        "title": "上海 AI Lab 开源 π⁴：0.5B 参数一次前向重建四维场景",
+        "excerpt": "π⁴ 从不标定的照片或视频一次前向输出三维几何、相机位姿与点轨迹，推理可一次送入上千张图，论文、代码与权重全部公开。",
+        "content": "**能力：** 上海人工智能实验室物理智能中心开源约 0.5B 参数的四维视觉基础模型 π⁴，论文、推理代码与权重全部公开。它接受未标定的单张照片、无序图像集合或视频，一次前向即输出稠密三维几何、相机位姿与真实尺度；多帧输入还能恢复二维与三维点轨迹、识别运动物体，无需后处理优化或接入其他专用模型。\n\n**方法：** 几何分支沿用 π³ 的无参考视图设计，对所有帧对称处理，因此不同机位画面可一起输入；运动分支复用同一套几何做跨帧匹配。两支均以 Loop Transformer 解码、复用模块以省显存，这让训练最多 64 视图的模型在推理时可一次送入上千张图。演示包括近千帧、多机位花滑转播，六镜头瀑布素材与两千多帧故宫航拍。\n\n**需注意：** 团队称 π⁴ 在论文列出的 16 项几何评测中综合第一，但这是作者自评，多机位长序列真实场景仍需按自身数据复测；论文也承认运动主体占满画面、背景缺少纹理时可能混淆相机与物体运动。论文编号 arXiv:2611.23144，机器之心、腾讯新闻与 AIBase 于 11 月 29 至 30 日报道。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 5,
+      "timeAgo": 15,
+      "date": "2026-11-30",
+      "en": {
+        "title": "UBTECH Unveils Walker S3 Industrial Humanoid With 8-Hour Shift and 30-Second Battery Swap",
+        "excerpt": "The new robot packs 2,070 TOPS of on-device computing, 51 degrees of freedom and a vision-only spatial system, with a domestic supply-chain share above 93%.",
+        "content": "**The launch:** On November 29, UBTECH released Walker S3, a new-generation industrial humanoid it calls lighter, faster, stronger and smarter. The robot stands 1.74 metres and weighs 59.3 kilograms, 14.29% less than its predecessor, with 51 degrees of freedom, a redesigned hip joint allowing 332 degrees of waist rotation, and a top walking speed of 2 metres per second. The company says deployment efficiency is up 38% and the dexterous hand's motion accuracy is up 22%.\n\n**Compute and endurance:** Walker S3 carries 2,070 TOPS of on-device compute, which UBTECH says is a five- to six-fold increase, and runs a VLA large model plus a Thinker-RSI self-evolution mechanism for learning from real work data. A nine-camera panoramic matrix and 3-megapixel stereo vision support what the company calls the first vision-only spatial intelligence system built for industrial humanoids, with recognition accuracy up 46%. A single shift lasts up to eight hours, and dual batteries can be hot-swapped in 30 seconds.\n\n**The caveat:** All performance figures are the manufacturer's own claims, and real production-line performance still needs verification. The company says core components are more than 93% domestically sourced and that the machine has CE and UL safety certifications. Reported by Sina Finance, IT Home, Phoenix Technology and ZOL on November 29."
+      },
+      "zh": {
+        "title": "优必选发布 Walker S3：8 小时作业、30 秒换电的工业人形机器人",
+        "excerpt": "Walker S3 端侧算力 2070 TOPS、51 个自由度，搭载纯视觉空间智能方案，官方称核心零部件国产化率超 93%。",
+        "content": "**发布：** 11 月 29 日，优必选发布新一代工业人形机器人 Walker S3，称其更轻、更快、更强壮、更聪明。机身身高 1.74 米、重 59.3 公斤，较上代减重 14.29%，全身 51 个自由度，全新髋关节支持腰部旋转 332 度，拟人行走速度达 2 米每秒。官方称部署效率提升 38%，灵巧手运动精度提升 22%。\n\n**算力与续航：** Walker S3 端侧算力 2070 TOPS，官方称为上代的 5 至 6 倍，搭载 VLA 大模型与 Thinker-RSI 自进化机制，可从真实作业数据中迭代。九目分布式全景矩阵与 300 万像素双目立体视觉支撑其称为全球首个面向工业人形机器人的纯视觉空间智能方案，识别精度提升 46%。单次作业最长 8 小时，双电池可在 30 秒内热插拔补能。\n\n**需注意：** 所有性能均为厂商口径，真实产线表现仍待验证。公司称核心零部件国产化率超 93%，并已通过 CE、UL 等安全认证。新浪财经、IT 之家、凤凰科技与中关村在线于 11 月 29 日报道。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 6,
+      "timeAgo": 24,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Schrödinger Buys ENPICOM for About 22 Million Euros to Build a Biologics AI Platform",
+        "excerpt": "The all-cash deal adds a bioinformatics platform that can filter billions of genetic sequences in hours, extending Schrödinger's physics-based drug design into antibody discovery.",
+        "content": "**The deal:** Schrödinger announced on November 25 that it had acquired ENPICOM B.V., a Dutch bioinformatics company, for approximately 22 million euros in cash. The transaction closed the same day, and ENPICOM now operates as part of Schrödinger. Based in 's-Hertogenbosch, ENPICOM sells software that automates sequencing pipelines and uses sequence analytics and machine learning to narrow billions of genetic sequences to a prioritised list of candidates in hours rather than weeks.\n\n**The strategy:** Schrödinger says it will feed those candidates directly into its LiveDesign for Biologics platform, where its physics-based optimisation tools can take over, giving it end-to-end coverage from initial screening to atomic-scale design. Chief executive Ramy Farid said the acquisition is meant to build the same leadership position in biologics that the company holds in small molecules. Schrödinger says the deal will not materially affect its full-year 2026 annual contract value guidance, which it reaffirmed.\n\n**Context:** The company, founded in 1990 and listed on Nasdaq in 2020, had long described itself as a physics-based rather than an AI company. The purchase follows a shift toward AI-driven discovery and comes as larger tech firms build their own drug-design stacks. Confirmed by Schrödinger's investor-relations release, Buyout Desk and The Middle Market on November 25."
+      },
+      "zh": {
+        "title": "薛定谔以约 2200 万欧元收购 ENPICOM，补齐生物药 AI 平台",
+        "excerpt": "这笔全现金交易把能将数十亿条基因序列在数小时内筛选排序的生物信息平台并入薛定谔，将其物理建模能力延伸至抗体发现。",
+        "content": "**交易：** 薛定谔于 11 月 25 日宣布以约 2200 万欧元全现金收购荷兰生物信息公司 ENPICOM，交易当天完成交割。ENPICOM 位于斯海尔托亨博斯，其软件自动化测序流程，结合序列分析与机器学习，可把数十亿条基因序列在数小时内筛成一份按优先级排序的候选清单，而非过去的数周。\n\n**战略：** 薛定谔表示将把这些候选分子直接导入其 LiveDesign for Biologics 平台，交由物理建模优化工具接续，从而形成从初筛到原子级设计的端到端覆盖。CEO Ramy Farid 称收购旨在取得与公司在小分子领域相当的生物药领先地位。公司称交易不会对 2026 全年 ACV 指引产生重大影响，并重申该指引。\n\n**背景：** 这家 1990 年成立、2020 年登陆纳斯达克的公司长期强调自己是物理计算而非 AI 公司，此次收购延续其向 AI 驱动发现的转向，也发生在大型科技公司自建药物设计栈的背景下。薛定谔投资者关系公告、Buyout Desk 与 The Middle Market 于 11 月 25 日确认。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 6,
+      "timeAgo": 22,
+      "date": "2026-11-30",
+      "en": {
+        "title": "AI Hedge Fund Situational Awareness Lost 65% in Q3 but Still Says Now Is the Time to Buy",
+        "excerpt": "Leopold Aschenbrenner's fund fell 65% after fees in the third quarter as leveraged AI bets unravelled, yet he calls the current setup the best return opportunity since launch.",
+        "content": "**The drawdown:** In a letter to investors obtained by the Wall Street Journal, Leopold Aschenbrenner said his Situational Awareness fund lost 65% after fees in the third quarter of 2026. The fund had gained 439% in the first half on leveraged bets on AI infrastructure, but high leverage amplified July's AI selloff and forced a fire sale of its public stock portfolio to Citadel at a discount. Even after the third-quarter loss, the fund was still up 88.5% for the year through September, a figure that excludes October's renewed decline.\n\n**The new positioning:** Aschenbrenner says he rebuilt positions in September using fully paid options rather than margin to avoid forced liquidations, and now describes current valuations as the highest potential return since the fund's inception. Anthropic, which completed its IPO, has become his largest holding, and he says he would still make it the biggest position from scratch. By contrast, he places Nvidia, AMD, Microsoft and Apple on a list of companies whose moats could disappear in a superintelligent, recursively self-improving AI world, and predicts top labs could top one trillion dollars in annualised revenue by the end of 2027.\n\n**The caveat:** The numbers come from an investor letter and 13F filings, not audited public returns; the 13F shows public holdings fell from about 20.24 billion dollars to 1.58 billion, a 92.2% drop. A new chief risk officer is being hired. Reported by the Wall Street Journal, China Stock Network, 21st Century Business Herald and Wallstreet CN on November 25 to 29."
+      },
+      "zh": {
+        "title": "「AI 股神」基金三季度亏损 65%，却称现在是买入良机",
+        "excerpt": "阿申布伦纳的 Situational Awareness 因高杠杆在三季度回撤 65%，但他把 Anthropic 列为第一大持仓，并看空英伟达等巨头。",
+        "content": "**回撤：** 据《华尔街日报》取得的投资者信，Leopold Aschenbrenner 管理的 Situational Awareness 基金 2026 年三季度扣除费用后亏损 65%。该基金上半年凭杠杆重仓 AI 基础设施盈利 439%，但高杠杆放大 7 月 AI 回调，被迫折价把公开股票组合卖给城堡投资。即便如此，截至 9 月底年内仍盈利 88.5%，该数字未计入 10 月以来的新一轮下跌。\n\n**新仓位：** 阿申布伦纳称 9 月重建组合时改用全额支付权利金的期权而非融资，以避免强平风险，并称当前估值处于基金成立以来潜在回报最高的时点。完成 IPO 的 Anthropic 已成第一大持仓，他表示即便从零构建仍会把 Anthropic 作为最大仓位；相反，他把英伟达、AMD、微软与苹果列入超级智能与递归自我改进时代可能失去护城河的名单，并预测头部实验室到 2027 年底年化营收可超 1 万亿美元。\n\n**需注意：** 数字来自投资者信与 13F 文件而非经审计的公开回报；13F 显示公开持仓从约 202.4 亿美元降至 15.8 亿美元、缩水 92.2%，基金正聘请首席风险官。《华尔街日报》、中国证券网、21 世纪经济报道与华尔街见闻于 11 月 25 至 29 日报道。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 12,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Google Opens Gemini 4 Carbon to Everyone as Its Intro Price Expires November 30",
+        "excerpt": "The frontier model moves from restricted cybersecurity access to general availability, but its two-dollar input rate doubles on December 1.",
+        "content": "**The change:** Google has made Gemini 4 Carbon generally available to developers, enterprises and consumers. For the previous two weeks the model had been reachable only through the Fairwind Program for cybersecurity defenders; it is now callable via the Gemini API in AI Studio and Android Studio, and Google AI Ultra subscribers can use it in the Gemini app, AI Mode in Search and Google Antigravity. Google positions Argon as the default for everyday engineering and Carbon for tasks that push a model hardest, such as multi-step coding, open-ended research and vulnerability work.\n\n**The pricing catch:** Carbon's introductory rate of 2 dollars per million input tokens and 10 dollars per million output tokens runs through November 30, then doubles to 4 and 20 dollars on December 1, according to Google's pricing page; Argon makes the same jump. Google also reports a 0% prompt-injection success rate for Carbon on the Gray Swan benchmark and a 92% pass rate on its agentic-honesty test, versus 70% for Argon. Those are vendor-reported figures.\n\n**Why it matters:** The release bundles a /swarm preview in Antigravity that splits one prompt across a team of agents, with Carbon handling the deepest reasoning. Taken together with a wave of model retirements and price changes across vendors in December, it makes this the last week to benchmark Carbon at the lower rate. Reported by the Google AI Studio changelog, Dev.to's November 30 digest and LimitDigest."
+      },
+      "zh": {
+        "title": "谷歌向所有人开放 Gemini 4 Carbon，优惠价 11 月 30 日到期",
+        "excerpt": "Carbon 从仅面向网络安全用户的受限访问转为全面开放，但每百万输入词元 2 美元的优惠价 12 月 1 日起翻倍。",
+        "content": "**变化：** 谷歌已将 Gemini 4 Carbon 面向开发者、企业与消费者全面开放。此前两周该模型仅通过面向网络安全防御者的 Fairwind 计划提供，现已可在 AI Studio 与 Android Studio 的 Gemini API 中调用，Google AI Ultra 订阅者也能在 Gemini 应用、搜索 AI Mode 与 Antigravity 中使用。谷歌把 Argon 定位为日常工程首选，Carbon 则面向多步编码、开放研究与漏洞分析等最吃模型能力的任务。\n\n**价格提醒：** 据谷歌定价页，Carbon 每百万输入词元 2 美元、输出 10 美元的优惠价仅持续到 11 月 30 日，12 月 1 日起翻倍至 4 与 20 美元，Argon 同步涨价。谷歌还称 Carbon 在 Gray Swan 基准上提示注入成功率为 0%，智能体诚实性测试通过率 92%，Argon 为 70%——这些均为厂商自报数据。\n\n**意义：** 发布同时带来 Antigravity 的 /swarm 预览，把一个提示拆分给多个智能体、由 Carbon 承担最深的推理。叠加 12 月多家厂商的模型退役与调价，这是以低价测试 Carbon 的最后一周。谷歌 AI Studio 更新日志、Dev.to 11 月 30 日摘要与 LimitDigest 均有报道。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 7,
+      "timeAgo": 14,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Microsoft Study Finds Coding Agents Write 2.3x Bigger Patches, Mostly Tests",
+        "excerpt": "An analysis of 7,660 Copilot CLI runs found the extra lines are largely tests and docs, while about 11% of code units are unneeded and most of those change behaviour.",
+        "content": "**The question:** A Microsoft Research preprint posted on November 25 asks whether the common complaint that coding agents over-edit is actually a problem. The authors analysed 7,660 resolved GitHub Copilot CLI trajectories from 18 frontier models, 6,728 on SWE-bench Verified and 932 on DeepSWE, and graded human developer patches with the same method.\n\n**The method and result:** They introduced Delta Residue Attribution, which replays an agent's trajectory, traces each block of the final patch back to the step that wrote it, reverts it and reruns the tests to see whether it is needed. On SWE-bench Verified, agent patches changed a median of 2.33 times more lines than developer patches, but 61% of the extra edits were tests and 13% documentation. The agents' code was, if anything, slightly more necessary than the developers' (0.887 versus 0.864 on the paper's necessity score), and 11 of 18 models left less unneeded code than people. On DeepSWE, by contrast, most extra edits were code.\n\n**The caveat:** About 11% of code units in an agent patch were still unneeded, and 89% of those changed program behaviour, so they are not harmless formatting. Debug steps wrote almost none of the unneeded code, which contradicts the idea that it is leftover scaffolding. This is a preprint using one harness and a new measurement method, not peer-reviewed fact; the authors recommend reporting code necessity alongside resolve rate. Paper: arXiv:2611.34875, reported by Web Pulse, AITechArchive and SegmentFault on November 28 to 30."
+      },
+      "zh": {
+        "title": "微软研究：编码智能体的补丁大 2.3 倍，但多出来的是测试",
+        "excerpt": "对 7,660 条 Copilot CLI 轨迹的分析显示，补丁增量主要是测试与文档，约 11% 的代码单元多余且多数会改变行为。",
+        "content": "**问题：** 微软研究院 11 月 25 日的预印本追问：编码智能体「改太多」究竟是不是问题？作者分析了来自 18 个前沿模型的 7,660 条已解决的 GitHub Copilot CLI 轨迹，其中 6,728 条来自 SWE-bench Verified、932 条来自 DeepSWE，并用同样方法评估人类开发者的补丁作对照。\n\n**方法与结论：** 团队提出 Delta Residue Attribution：重放智能体轨迹，把最终补丁的每个代码块追溯到写入步骤，逐块回退后重跑测试以判断是否必要。在 SWE-bench Verified 上，智能体补丁改动行数的中位数是开发者的 2.33 倍，但增量中 61% 是测试、13% 是文档。智能体代码的必要性评分反而略高于人类（0.887 对 0.864），18 个模型中有 11 个留下的多余代码少于人类；在 DeepSWE 上，增量则主要是代码。\n\n**需注意：** 智能体补丁中约 11% 的代码单元仍属多余，其中 89% 会改变程序行为，并非无害的格式调整。调试步骤几乎没有写出这些多余代码，推翻了「调试残留」的假设。这是预印本，使用单一载体与新的度量方法，未经同行评审；作者建议基准在解决率之外同时报告代码必要性。论文编号 arXiv:2611.34875，Web Pulse、AITechArchive 与 SegmentFault 于 11 月 28 至 30 日报道。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 6,
+      "timeAgo": 16,
+      "date": "2026-11-30",
+      "en": {
+        "title": "EngineAI Unveils Two Humanoid Foundation Models and a $150 Million Ecosystem Fund",
+        "excerpt": "At its first developer conference in Shenzhen, the Chinese robot maker presented Awaken-HI and EngineAI-BFM, and promised to open-source model weights.",
+        "content": "**The announcement:** At its first Worldwide Developer Conference in Shenzhen on November 29, EngineAI presented two robot foundation models and said it would work with industrial funds including Henan Investment Group and Chenkun Jingu to provide 150 million dollars in support to ecosystem partners. Awaken-HI is a vision-language-action model for humanoid locomotion and manipulation that predicts human motion and retargets it to robots with a single action expert. EngineAI-BFM is a general behaviour foundation model that the company says supports cross-robot adaptation, force-aware interaction and stable locomotion with payloads above 35 kilograms.\n\n**The claims:** EngineAI says Awaken-HI reached a 90% success rate on previously unseen instruction combinations after pretraining on 50,000 hours of human whole-body motion data, up from 56.7% at 5,000 hours. It also showed a smart-inspection system in which robots plan routes, avoid obstacles, take lifts and send anomaly reports to the cloud, plus a whole-body teleoperation platform called Parallel Space. The company plans to open-source its human-motion agent and the BFM weights, but gave no date or licence.\n\n**The caveat:** Every performance figure comes from EngineAI itself, with no independent test or published pricing. The robots are already in use at ETH Zurich for ladder-crossing research and at Luxshare Precision's Suzhou plant for material handling. Reported by PR Newswire, NewsForAgent, OrigoTech and Geekiki on November 29."
+      },
+      "zh": {
+        "title": "众擎机器人在深圳发布两款人形基础模型与 1.5 亿美元生态基金",
+        "excerpt": "首届全球开发者大会上，众擎发布 Awaken-HI 与 EngineAI-BFM，并称将开源模型权重、联合产业基金提供 1.5 亿美元支持。",
+        "content": "**发布：** 11 月 29 日，众擎机器人在深圳举办首届全球开发者大会，发布两款机器人基础模型，并称将与河南投资集团、晨坤金谷等产业基金合作，为生态伙伴提供 1.5 亿美元支持。Awaken-HI 是面向人形机器人移动与操作的视觉-语言-动作模型，用单一动作专家预测人类动作并重定向到机器人；EngineAI-BFM 是通用行为基础模型，官方称支持跨本体适配、力感知交互与 35 公斤以上负载的稳定移动。\n\n**官方口径：** 众擎称 Awaken-HI 在 5 万小时人体全身动作数据预训练后，对未见过的指令组合成功率达 90%，高于 5,000 小时时的 56.7%。大会还展示智能巡检方案——机器人自主规划路线、避障、乘电梯并向云端回传异常报告——以及全身遥操作平台 Parallel Space。公司计划开源人体动作智能体与 BFM 权重，但未给出日期与许可协议。\n\n**需注意：** 所有性能数字均为厂商自报，无独立测试，也未公布定价。其机器人已在苏黎世联邦理工用于跨梯级运动研究、在立讯精密苏州工厂从事物料搬运。PR Newswire、NewsForAgent、OrigoTech 与 Geekiki 于 11 月 29 日报道。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 6,
+      "timeAgo": 28,
+      "date": "2026-11-30",
+      "en": {
+        "title": "Cursor Makes Cloud Agents Multiplayer, Letting Teams Steer One Agent From Slack and Jira",
+        "excerpt": "Teammates can now drive the same running agent from Slack, Teams, Jira, Linear and GitHub, with a team-owned service account and per-sender billing.",
+        "content": "**What changed:** Cursor shipped a two-part update on November 27 and 28 that makes its cloud coding agents multiplayer. Teammates can now steer the same running agent session from Slack, Microsoft Teams, Jira, Linear and GitHub: one engineer starts a task in a Slack thread, a second adds constraints from a linked Linear issue, and a third leaves review comments on the pull request. Until now, multiplayer meant a fleet of personal agents inside the editor; the agent itself now becomes the shared surface.\n\n**The governance model:** A shared agent runs under a team-owned service account, so personal secrets never reach the agent machine, while each message keeps the sender's own MCP connections, approvals, billing and commit credit. Repository access is verified per person, and the right to follow up is a team setting rather than a property of whoever started the agent. Cursor also added rate limits for the Cloud Agents API, capped at 5 requests per minute and 30 per hour on the repository-listing endpoint, and trusted-issuer tokens that let admins mint server-signed credentials for one team member without storing a refresh token.\n\n**Why it matters:** The update shifts the unit of collaboration from the editor to the agent and adds audit rails before broad write access to production code is granted. It was reported by The New Stack, AI Weekly and AITechArchive on November 27 to 29, based on Cursor's changelog and documentation."
+      },
+      "zh": {
+        "title": "Cursor 让云端智能体支持多人协作，可从 Slack 与 Jira 共同驱动",
+        "excerpt": "团队成员现在能从 Slack、Teams、Jira、Linear 与 GitHub 操控同一个运行中的智能体，智能体以团队服务账号运行、按发送者计费。",
+        "content": "**变化：** Cursor 于 11 月 27 与 28 日分两步更新，使其云端编码智能体支持多人协作。团队成员可从 Slack、Microsoft Teams、Jira、Linear 与 GitHub 操控同一个运行中的智能体会话：一名工程师在 Slack 线程发起任务，第二人从关联的 Linear issue 补充约束，第三人在 Pull Request 上留下评审意见。此前「协作」指编辑器内的一队个人智能体，如今智能体本身成为共享界面。\n\n**治理模型：** 共享智能体以团队服务账号运行，个人密钥不会进入智能体机器；每条消息仍使用发送者自己的 MCP 连接、审批、计费与提交署名。仓库权限按个人核验，后续跟进权限由团队设置决定，而非取决于谁启动了智能体。Cursor 还为 Cloud Agents API 加入速率限制——仓库列表端点每分钟 5 次、每小时 30 次——并引入可信签发者令牌，管理员可为某位成员签发服务端签名凭据，无需存储刷新令牌。\n\n**意义：** 更新把协作单位从编辑器转向智能体，并在授予生产代码写权限前补上审计轨道。The New Stack、AI Weekly 与 AITechArchive 依据 Cursor 更新日志与文档于 11 月 27 至 29 日报道。"
+      }
+    }
+  ]
+}
