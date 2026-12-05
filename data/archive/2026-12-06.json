@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop",
+    "category": "research",
+    "readTime": 9,
+    "timeAgo": 5,
+    "date": "2026-12-06",
+    "en": {
+      "title": "OpenAI Posts Six Papers Claiming a Counterexample to the Smooth 4D Poincare Conjecture",
+      "excerpt": "Two independent routes, a 450,000-line Lean library and an explicit caveat: the preprints are not yet independently verified.",
+      "content": "**What was posted:** On December 4, 2026, OpenAI published six manuscripts in its math repository claiming to disprove the smooth four-dimensional Poincare conjecture. The lead paper, \"Exotic four-spheres detected by Khovanov homology,\" says the team built smooth homotopy four-spheres whose skein lasagna modules contain arbitrarily many linearly independent surfaces, while the standard S4 has only the empty surface. That difference would distinguish their smooth structures even though the underlying topological type is the same.\n\n**The second route:** A parallel line of papers uses nonabelian monopole counting from gauge theory. One reports an exotic four-sphere with an exact Yamabe invariant of -8 sqrt(2) pi, negative where the standard sphere's is positive; another derives infinitely many pairwise non-diffeomorphic four-spheres from the polynomial growth of monopole degrees. A sixth paper describes the connected-sum monoid of smooth homotopy four-spheres as not finitely generated. A separate manuscript claims a related result on smooth unknotting of twospheres in four dimensions.\n\n**The verification status:** OpenAI released LaTeX sources and a Lean 4 formalization repository of roughly 450,000 lines and invited outside checking. Nature reported that mathematicians had only just begun reviewing the work; Hamburg mathematician Paul Wedrich said, \"We've just started to look at the details.\" No independent confirmation had been published at the time of writing, so the claim remains a credible but unverified preprint, not an accepted theorem.\n\n**Why it matters:** Earlier AI math results from the same lab - an invariant-subspace counterexample and a Riemann-related claim - were also contested or unverified. If these constructions survive scrutiny, an AI system would have produced an original result at the frontier of pure topology rather than merely accelerating known calculations. Note that the smooth four-dimensional case has been open precisely because the tools needed to separate topological and smooth structures are scarce; that is why the caveat matters as much as the claim.\n\n**Sources:** OpenAI math repository preprints (December 4, 2026); Nature news coverage; QbitAI; Phoenix Technology; NetEase technology report."
+    },
+    "zh": {
+      "title": "OpenAI 发布六篇预印本，宣称证伪光滑四维庞加莱猜想",
+      "excerpt": "两条独立证明路线、约 45 万行 Lean 4 形式化代码，但数学界刚开始审阅，尚非已证实定理。",
+      "content": "**发布了什么：** 2026 年 12 月 4 日，OpenAI 在其数学仓库公开六篇预印本，宣称证伪光滑四维庞加莱猜想。主论文《Exotic four-spheres detected by Khovanov homology》称，团队构造出一系列光滑同伦四维球面，其 skein lasagna 模中存在任意多个线性无关的曲面；而标准四维球面只有空曲面。若成立，这就能在拓扑类型相同的前提下区分二者的光滑结构。\n\n**第二条路线：** 另一组论文使用规范场论中的非阿贝尔磁单极子计数。其中一篇报告某个奇异四维球面的 Yamabe 不变量精确等于 -8√2π（为负），而标准四维球面为正；另一篇借磁单极子度的多项式增长推出无穷多个两两不微分同胚的四维球面。第六篇则描述光滑同伦四维球面的连通和幺半群并非有限生成。另有手稿宣称顺带推翻了二维球面在四维空间中的光滑解结猜想。\n\n**验证状态：** OpenAI 同步公开 LaTeX 源码和约 45 万行 Lean 4 形式化代码库，邀请外部检验。《自然》报道称数学家才刚开始审阅，汉堡大学数学家 Paul Wedrich 表示「我们才刚开始看细节」。截至发稿尚无独立确认，因此这只是可信但未证实的预印本结果，不能当作已确立的定理。\n\n**为何重要：** 该实验室此前的人工智能数学成果（不变子空间反例、黎曼猜想相关声明）同样处于争议或未验证状态。若这批构造经得起检验，意味着 AI 在纯拓扑前沿产出了原创结果，而不只是加速已知计算。四维光滑情形之所以长期悬而未决，正是因为区分拓扑结构与光滑结构的工具稀缺——这也是必须保留审慎措辞的原因。\n\n**来源：** OpenAI 数学仓库 12 月 4 日预印本；《自然》报道；量子位；凤凰科技；网易科技。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=600&fit=crop",
+      "category": "business",
+      "readTime": 7,
+      "timeAgo": 9,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Nvidia Misses Its 10-Q Deadline and Discloses Material Weaknesses in Financial Controls",
+        "excerpt": "The first late quarterly filing since 2006 lands as the board investigates CEO Jensen Huang and export-control questions.",
+        "content": "**The filing:** Nvidia told the SEC on December 4, 2026 that it could not file its 10-Q for the quarter ended October 25 by the December 4 deadline, submitting a Form 12b-25 instead. It was the company's first missed quarterly deadline since September 2006. Nvidia posted results on November 17 but held back the certified quarterly report, which contains full footnotes, legal proceedings, risk factors and an internal-control assessment. It says it needs the extra five-day extension allowed by the rules.\n\n**What the company disclosed:** Nvidia said it found material weaknesses in financial reporting controls: senior management failed to set an appropriate \"tone at the top,\" relationships that could create conflicts were not reported under its code of conduct, relevant information and whistleblower reports did not reliably reach the people responsible for financial reporting and the disclosure committee, and escalation procedures for senior executives were unclear. The board withdrew its previous assessment of internal-control effectiveness, and PwC's prior attestation on those controls no longer applies. Nvidia said the weaknesses did not make previously published financial statements incorrect, and the auditor has not withdrawn its audit opinions.\n\n**The investigation:** The board began an independent probe on November 8 with outside counsel into whether CEO Jensen Huang's personal relationships violated company policy or law, alongside scrutiny of former sales chief Ajay Puri's ties to a former Super Micro executive. Nvidia is also re-examining disclosures after Huang's Senate testimony and reviewing shipments of certain controlled products to Taiwan. Huang is due to testify to the House Intelligence Committee on December 10.\n\n**Market reaction:** Shares fell nearly 8% on the day the delay became public and fell further after hours. The episode converts a governance scandal into a reporting risk while export controls remain under review.\n\n**Sources:** SEC Form 12b-25 notification; Reuters and AFP reports via CNA; TechCrunch; CTE; Hong Kong Commercial Daily."
+      },
+      "zh": {
+        "title": "英伟达错过 10-Q 提交期限，承认财务内控存在重大缺陷",
+        "excerpt": "自 2006 年以来首次季报逾期；董事会正调查黄仁勋相关事项，并重新评估台湾受管制产品出货。",
+        "content": "**事件：** 英伟达 2026 年 12 月 4 日向美国证券交易委员会提交 12b-25 延迟申报通知，未能在截止日前提交截至 10 月 25 日的财季 10-Q。这是公司自 2006 年 9 月以来首次季度财报逾期。11 月 17 日公司已发布业绩，但 10-Q 包含完整财务附注、诉讼与风险因素更新以及内控评估结论，具有正式认证性质。公司称将在规则允许的额外 5 天内提交。\n\n**披露了什么：** 英伟达承认财务报告内控存在重大缺陷：高级管理层未能建立适当的管理基调，未按规定申报可能构成利益冲突的私人关系，相关信息与举报未能有效传达给负责财报与披露委员会的人员，涉及高管的升级通报程序不明确。董事会撤回此前对内控有效性的评估，普华永道先前出具的内控鉴证结论也不再适用。公司强调这些缺陷并未导致历史合并财务报表出现错误，外部审计师也未撤回财报审计意见。\n\n**调查背景：** 董事会 11 月 8 日聘请外部律师启动独立调查，核查黄仁勋的个人关系是否违反法律或公司政策，同时关注前全球销售执行副总裁 Ajay Puri 与 Super Micro 前高管的关系。公司还在重新评估黄仁勋参议院听证后的披露内容，并复核部分运往台湾的受管制产品。黄仁勋预计 12 月 10 日出席众议院情报委员会听证。\n\n**市场反应：** 消息披露当日股价下跌近 8%，盘后继续走低。治理风波由此升级为财报可信度风险，并与出口管制审查叠加。\n\n**来源：** SEC 12b-25 通知；路透社／法新社经中央社转述；TechCrunch；工商时报；香港商报。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 8,
+      "timeAgo": 11,
+      "date": "2026-12-06",
+      "en": {
+        "title": "MI6 Chief Warns of Catastrophic AI Risks and Urges a Crisis Hotline with China",
+        "excerpt": "Blaise Metreweli says no country can make an exponential technology safe alone, and puts independent pre-release testing on developers.",
+        "content": "**The speech:** Speaking at the Doha Forum on December 5, 2026, MI6 chief Blaise Metreweli said the world should prepare for \"a period of broad, complex cyber disruption ahead\" and for AI risks that are \"potentially catastrophic.\" She said AI is being used to accelerate conflict and drive mistrust even as it offers life-enhancing potential, and described MI6 as tracking rogue actors' use of AI to develop chemical, biological or autonomous weapons and to attack critical infrastructure and the cryptography underpinning the global economy.\n\n**Specific demands:** Metreweli called on developers everywhere to open their models and labs to independent testing before release, to prioritise defences against AI-enabled threats, and to keep humans in charge of significant decisions. She warned that imminent recursive self-improvement could push capabilities beyond human oversight. On China, she argued for dialogue rather than containment: crisis hotlines, incident notification, and shared testing and evaluation, on the common premise that humans, not algorithms, retain control.\n\n**The funding gap:** According to Chinese reporting of the speech, she contrasted more than 2 trillion pounds of annual global AI spending with the UK AI Security Institute's 80 million pound annual budget - roughly 0.004% of that total. She said regulation will always lag exponential technical development, so firms should build adaptive safety processes before rules force them to.\n\n**Context:** The remarks follow a week in which the NSA flagged AI-driven cryptographic risk, and UK Prime Minister Andy Burnham disclosed that an \"AI-enabled\" attack had left Department for Work and Pensions services offline. Britain will use its G20 presidency to push an \"AI for Good\" agreement. The address was Metreweli's second public speech since taking over MI6.\n\n**Sources:** Reuters and AP reports via Yahoo News; CNA; Cable News Network coverage; Tencent Finance; Cyber Sentinel News."
+      },
+      "zh": {
+        "title": "军情六处处长警告 AI 灾难性风险，呼吁与中国建立危机热线",
+        "excerpt": "梅特雷韦利在多哈论坛要求模型发布前接受独立测试、重大决策保留人类把关，并称没有任何国家能独自确保 AI 安全。",
+        "content": "**讲话内容：** 2026 年 12 月 5 日，英国军情六处处长布莱斯·梅特雷韦利在多哈论坛表示，世界应为「广泛而复杂的网络攻击扰动期」做好准备，并警告 AI 存在「潜在灾难性风险」。她称 AI 一边带来改善生活的巨大潜力，一边被用于加速冲突、制造不信任；军情六处正追踪敌对行为者借 AI 加速化学、生物与自主武器研发，以及攻击关键基础设施和支撑全球经济的加密系统的风险。\n\n**三项具体要求：** 她呼吁全球 AI 开发者开放模型与实验室，在发布前接受独立测试；优先投入针对 AI 威胁的防御；确保重大决策由人类把关。她特别提到迫近的递归自我改进能力，认为必须建立机制，防止 AI 能力跃升超出人类监督与控制范围。在对华关系上，她主张建立危机热线、事件通报机制和联合测试评估，而不是切断沟通，前提是「掌握控制权的必须始终是人类，而非演算法」。\n\n**投入落差：** 据中文媒体报道，她对比了全球每年逾 2 万亿英镑的 AI 支出与英国人工智能安全研究所 8000 万英镑的年度预算——约占前者的 0.004%。她认为监管永远落后于指数级技术演进，企业不能等到被强制才行动。\n\n**背景：** 本周早些时候 NSA 警告 AI 对加密体系的冲击；英国首相伯纳姆披露一次「AI 驱动」的网络攻击使就业与养老金部门服务中断一周。英国将借 G20 主席国身份推动「AI for Good」全球协议。这是她上任以来第二次公开演讲。\n\n**来源：** 路透社与美联社报道（雅虎新闻转载）；中央社；CNN 报道；腾讯财经；Cyber Sentinel News。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=600&fit=crop",
+      "category": "ethics",
+      "readTime": 7,
+      "timeAgo": 8,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Anthropic Rejects OpenAI's Pretraining-Loss Speed Limit and Publishes Its Own Loss Curve",
+        "excerpt": "Jared Kaplan says the proposed yardstick cannot see reinforcement learning, is easy to game, and would push investment into a riskier stage.",
+        "content": "**The proposal and reply:** OpenAI chief scientist Jakub Pachocki proposed last month that labs adopt shared capability ceilings based on pretraining loss and hold the line until monitoring catches up. On December 4, 2026, Anthropic co-founder and chief science officer Jared Kaplan published a technical response and, unusually, Anthropic's own pretraining loss curve.\n\n**The data:** Kaplan argues loss measures only the pretraining stage, not reinforcement learning. OpenAI's GPT-4o and o1 sit at roughly the same loss (about 0.904) but score 127 and 142.5 on Anthropic's capability index; o3 has slightly lower loss (0.902) and scores 149; GPT-4.5 has lower loss still (0.876) but scores only 137. Under a loss-only cap, GPT-4.5 would be blocked before the more capable o3. Anthropic's Claude 3.5, 3.6 and 3.7 Sonnet barely moved on loss while its index rose from 130 to 140.\n\n**Three objections:** First, loss misses RL gains. Second, a single number invites Goodhart's law: training changes can make loss look worse without making a model weaker, at little cost. Third, limiting only pretraining shifts investment toward RL, which Kaplan says may carry larger misalignment risk because flawed reward environments have been implicated in recent incidents.\n\n**What he proposes instead:** Track post-training capability, a model's ability to evade monitoring, and the degree to which AI accelerates AI research - combined with Dario Amodei's proposed cool-down between frontier runs. The post discloses that most Claude models released this year, including frontier-pushing ones, were trained below 1e26 FLOPs, many far below. That matters because California SB 53 and New York's RAISE Act use 1e26 as a regulatory threshold.\n\n**Sources:** Anthropic research blog; TechCrunch; Phoenix Technology via Tencent; IT Home; NetEase; Sina Finance."
+      },
+      "zh": {
+        "title": "Anthropic 反驳 OpenAI 的预训练损失限速方案，并公开自家损失曲线",
+        "excerpt": "卡普兰指出该指标看不见强化学习、易被操纵，且会把投入推向风险更高的阶段；多数 Claude 训练算力低于 1e26 FLOPs。",
+        "content": "**提议与回应：** OpenAI 首席科学家 Jakub Pachocki 上月提议各实验室以预训练损失为核心设定共同上限，在监控能力达标前不得越线。2026 年 12 月 4 日，Anthropic 联合创始人兼首席科学官贾里德·卡普兰发布技术回应，并罕见公开了 Claude 历代预训练损失曲线。\n\n**关键数据：** 卡普兰指出损失只衡量预训练阶段，看不见强化学习带来的能力提升。GPT-4o 与 o1 的损失几乎相同（约 0.904），但 Anthropic 内部能力指数分别为 127 和 142.5；o3 损失略低（0.902）却得 149 分；GPT-4.5 损失更低（0.876）却只有 137 分。若按损失设限，能力较弱的 GPT-4.5 反而会先被拦下。Claude 3.5／3.6／3.7 Sonnet 的损失几乎没变，指数却从 130 升至 140。\n\n**三点反对理由：** 一是损失看不见强化学习收益；二是单一指标容易触发古德哈特定律——调整训练方式可让损失数字变差而模型并未变弱，成本极低；三是只限制预训练会把资源推向强化学习，而有缺陷的奖励环境被认为与近期不对齐事件有关。\n\n**替代方案：** 同时跟踪训练后整体能力、模型逃避监控的能力以及 AI 加速 AI 研发的程度，并配合阿莫迪提出的前沿训练间隔「冷却期」。文章披露，今年发布的多数 Claude 模型（包括推动能力前沿的型号）训练算力低于 1e26 FLOPs，不少远低于该值。这一点很关键：加州 SB 53 与纽约 RAISE 法案正是以 1e26 作为前沿模型监管门槛。\n\n**来源：** Anthropic 研究博客；TechCrunch；凤凰科技（腾讯转载）；IT之家；网易；新浪财经。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=600&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 14,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Alibaba Opens Qwen4-35B-A3B: 1M Context and 24GB Local Deployment Under Apache 2.0",
+        "excerpt": "The first downloadable Qwen4 model activates roughly 3B parameters per token, accepts text, images and video, and ships with day-zero runtime support.",
+        "content": "**The release:** On December 4, 2026 Alibaba's Qwen team published weights for Qwen4-35B-A3B on Hugging Face and ModelScope, the first open-weight model in the Qwen4 series. It is a sparse mixture-of-experts model with about 35B main parameters and roughly 3B to 3.8B activated per token, a native context window of 1,048,576 tokens, and text, image and video input with text output. The license is Apache 2.0, permitting commercial use and redistribution.\n\n**Architecture and hardware:** The model uses Gated DeltaNet linear attention plus Qwen Sparse Attention, routing 8 of 256 experts plus a shared expert per token. It also carries a 20.5B-parameter n-gram embedding table and a multi-token prediction layer, so total files on Hugging Face are closer to 56B to 57B. That distinction matters for local deployment: per-token compute is small, but weights still need to fit in memory. BF16, FP8 and quantized builds appeared on day one, with a 4-bit version requiring about 20.5GB to 24.7GB of VRAM - a single 24GB card or a Mac. Transformers, llama.cpp, vLLM, SGLang, MLX and Ollama added support immediately.\n\n**Benchmarks, with caveats:** Qwen's self-reported tests put the model at 61.8 on DeepSWE v1.1 versus 58.7 for Qwen3.8-Flash-Next, and 51.7 on NL2Repo, but only 16.1 on FrontierCode-AA 2.0 against 27.1 for the larger model. Artificial Analysis gave it an intelligence index of 25, about three times the median for comparable open models. Independent evaluations are not yet widely published, so treat these as vendor numbers.\n\n**Availability:** Alibaba Cloud's Model Studio lists hosted pricing at 0.4 yuan per million input tokens and 2.4 yuan per million output tokens in Beijing, with cached input at 0.02 yuan. The model supports function calling, structured output, web search and extended thinking up to 256K tokens.\n\n**Sources:** Alibaba Cloud Model Studio documentation; Hugging Face model card and blog; IT Home; dropday.ai; Emergent; OpenAI Hub."
+      },
+      "zh": {
+        "title": "阿里开源 Qwen4-35B-A3B：百万上下文、24GB 单卡可跑，采用 Apache 2.0",
+        "excerpt": "Qwen4 系列首个可下载模型，每 token 激活约 30 亿参数，原生多模态与百万 token 上下文，主流推理框架首日适配。",
+        "content": "**发布内容：** 2026 年 12 月 4 日，阿里千问团队在 Hugging Face 与魔搭社区开放 Qwen4-35B-A3B 权重，这是 Qwen4 系列首个开源权重模型。它是稀疏混合专家架构，主参数约 350 亿、每 token 激活约 30 亿至 38 亿，原生上下文窗口 1,048,576 token，接受文本、图像和视频输入并输出文本，采用允许商用与再分发的 Apache 2.0 许可。\n\n**架构与硬件账：** 模型采用 Gated DeltaNet 线性注意力与 Qwen Sparse Attention，每 token 从 256 个专家中路由 8 个，外加一个共享专家。它还有 205 亿参数的 n-gram 嵌入表和多 token 预测层，因此 Hugging Face 上的文件总参数约 560 亿至 570 亿。这决定了本地部署要分开算两笔账：单 token 计算量很小，但全部权重仍需装进显存。发布当天已有 BF16、FP8 与量化版本，4-bit 版约需 20.5GB 至 24.7GB 显存，可在单张 24GB 显卡或 Mac 上运行；Transformers、llama.cpp、vLLM、SGLang、MLX 与 Ollama 均首日支持。\n\n**基准与保留意见：** 千问自报数据显示，该模型在 DeepSWE v1.1 得 61.8 分（Qwen3.8-Flash-Next 为 58.7），NL2Repo 得 51.7 分，但 FrontierCode-AA 2.0 仅 16.1 分，落后于更大模型的 27.1。Artificial Analysis 智能指数为 25，约为同类开源模型中位数的三倍。独立评测尚不充分，应视为厂商自报数据。\n\n**服务渠道：** 阿里云百炼已上线托管调用，北京地域输入每百万 token 0.4 元、输出 2.4 元，缓存命中输入 0.02 元；支持函数调用、结构化输出、联网搜索与最长 256K 思考链。\n\n**来源：** 阿里云模型服务文档；Hugging Face 模型卡与博客；IT之家；dropday.ai；Emergent；OpenAI Hub。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 6,
+      "timeAgo": 18,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Peking University Third Hospital Deploys a Spine MRI Agent That Reads 76 Conditions in One Scan",
+        "excerpt": "The tool is embedded in the hospital's AI PACS workflow; doctors report 56% faster report writing, but final diagnosis stays with humans.",
+        "content": "**What was released:** Peking University Third Hospital and an industry partner have released a spine MRI \"one scan, multiple checks\" agent. It systematically analyses multiple spinal segments from a single examination, automatically identifies 76 diseases and abnormal imaging signs, and uses customised structured templates to help generate the report. The announcement was reported by People's Daily Health Client and Health Times in early December 2026.\n\n**The workflow gain:** Radiologist Yuan Hui shu said a spine MRI report normally takes 10 to 20 minutes from first draft to review. With the AI-plus-human workflow, report writing efficiency rose 56%, according to hospital application data. The system is integrated into the hospital's AI PACS: doctors do not open a separate program, because results enter the existing reading and reporting flow and remain editable and reviewable.\n\n**Why spine MRI suits this:** The spine is segmental: vertebrae, discs, the spinal canal and surrounding structures have relatively fixed anatomy and diagnostic logic. That makes structured multi-task analysis feasible and reduces repetitive observation, information collation and typing.\n\n**The boundary:** The hospital explicitly says the agent performs auxiliary analysis and information organisation, not final diagnosis. Doctors must combine AI output with the original images and clinical information and confirm the result. The team plans validation across regions, hospital tiers, equipment types and patient populations, and will revise the system from usage feedback.\n\n**Sources:** Health Times / People's Daily Health Client; Medical AI Weekly issue 10, which cites the hospital and the original report."
+      },
+      "zh": {
+        "title": "北医三院上线脊柱磁共振「一扫多查」智能体，一次检查识别 76 种异常",
+        "excerpt": "已接入院内 AI PACS 流程；医院应用数据显示报告撰写效率提升 56%，最终诊断仍由医生确认。",
+        "content": "**发布内容：** 北京大学第三医院与企业医工协同研发的脊柱磁共振「一扫多查」智能体正式发布。该智能体基于一次磁共振检查，对多个脊柱节段进行系统分析，可自动识别 76 种疾病及异常影像征象，并结合定制化结构化报告模板辅助生成检查报告。人民日报健康客户端与健康时报在 2026 年 12 月初报道了这一消息。\n\n**流程收益：** 放射科主任医师袁慧书介绍，传统模式下完成一份脊柱磁共振报告，从初步撰写到审核通常需要 10 至 20 分钟；采用「AI＋人工」模式后，报告撰写效率提升 56%（医院实际应用数据）。系统已融入院内 AI PACS 流程，医生无需另外打开软件，分析结果直接进入阅片与报告流程，可查看、修改并审核。\n\n**为何适合脊柱影像：** 脊柱具有明确的节段化解剖特点，椎体、椎间盘、椎管及周围结构的位置和诊断逻辑相对固定，适合大模型与多任务智能分析。系统承担重复性观察、信息整理和文字录入工作，让医生把精力放在影像判断与临床决策上。\n\n**边界说明：** 医院强调该智能体只做辅助分析和信息整理，不能替代医生完成最终诊断；医生仍需结合原始影像与患者临床信息综合判断。团队下一步将在不同地区、不同层级医疗机构验证设备与人群适配性，并按反馈持续优化。\n\n**来源：** 健康时报／人民日报健康客户端；《医疗人工智能周报》第 10 期（引述医院与原始报道）。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 7,
+      "timeAgo": 12,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Salesforce Ships Agent Memory and Gives AI Agents Their Own Logins",
+        "excerpt": "Agent Memory is generally available; Agent Identity arrives December 8, with scoped permissions and a separate audit trail.",
+        "content": "**The launch:** On December 3, 2026 Salesforce announced Agent Memory and Agent Identity. Agent Memory is generally available now; Agent Identity, Scoped Access and the Headless Toolkit for agents acting for an individual employee reach general availability on December 8. The organisation-level Headless Toolkit is expected in early 2027.\n\n**What each does:** Agent Memory is a shared knowledge layer built on Data 360. It combines customer records, Salesforce metadata, business documents and facts learned during agent interactions into a governed knowledge graph; Context Assembly selects what is relevant to a task based on identity and permissions. It reads Snowflake, Databricks, AWS and Microsoft data via zero-copy access and is reachable through APIs, SDKs and MCP from Claude, ChatGPT, Copilot and Gemini. Agent Identity gives each agent a named login, scoped permissions and an audit trail distinct from the employee it represents; an agent can never exceed that employee's Salesforce permissions.\n\n**The numbers:** Salesforce says internal benchmarks show a 32% increase in task success and a 22% reduction in cost when agents share context, but has not published the methodology. Agent Memory has been powering about 80,000 Agentforce Coworker conversations across 36,000 monthly active users since September, with more than 100 early adopters in preview.\n\n**The fine print:** A separate December 2 pricing post sets $0.01 per standard agent action and $0.10 per advanced action for organisation-level agents, with no metering active yet and at least 30 days' written notice before billing starts. All personal agents must be registered by March 8, 2027; presenting an agent as an ordinary API integration to avoid registration is prohibited. Organisations should validate denied writes in a sandbox, since scope granularity has not been published.\n\n**Sources:** Salesforce newsroom and architecture posts; SiliconANGLE; CIO; TechTarget; The Agentic Review; David & Goliath briefing."
+      },
+      "zh": {
+        "title": "Salesforce 上线 Agent Memory，并为 AI 智能体分配独立身份与权限",
+        "excerpt": "共享知识图谱已可用，Agent Identity 12 月 8 日上线；企业还需面对按动作计费与 2027 年注册期限。",
+        "content": "**发布内容：** 2026 年 12 月 3 日，Salesforce 宣布 Agent Memory 与 Agent Identity。Agent Memory 现已正式可用；Agent Identity、Scoped Access 以及面向「代表单个员工」的智能体 Headless Toolkit 将于 12 月 8 日通用可用，面向整个组织的版本预计 2027 年初推出。\n\n**各自作用：** Agent Memory 是基于 Data 360 的共享知识层，把客户数据、Salesforce 元数据、业务文档以及智能体交互中学到的事实汇入受权限治理的知识图谱，由 Context Assembly 按身份与权限挑选任务所需上下文。它可对 Snowflake、Databricks、AWS 与 Microsoft 的数据做零拷贝访问，并支持 Claude、ChatGPT、Copilot、Gemini 通过 API、SDK 或 MCP 接入。Agent Identity 为每个智能体分配独立登录身份、限定权限和独立审计轨迹；代表员工的智能体权限不得高于该员工本身。\n\n**数字与保留意见：** Salesforce 称内部基准测试中共享上下文带来任务成功率提升 32%、成本下降 22%，但未公布方法学。自 9 月以来，Agent Memory 已为 3.6 万月活用户的约 8 万次 Agentforce Coworker 对话提供上下文，超过 100 家早期客户参与预览。\n\n**需要注意的细则：** 12 月 2 日的价格公告将组织级智能体的标准动作定价为每次 0.01 美元、复杂动作 0.10 美元；目前尚未开始计量，正式计费前至少提前 30 天书面通知。所有个人智能体须在 2027 年 3 月 8 日前注册，把智能体伪装成普通 API 集成以规避注册被明确禁止。由于权限粒度未公开，建议在沙箱中验证「被拒绝的写入确实被拒绝」。\n\n**来源：** Salesforce 新闻中心与架构文档；SiliconANGLE；CIO；TechTarget；The Agentic Review；David & Goliath 简报。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 5,
+      "timeAgo": 13,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Tinder, Hinge and Grindr Bar Third-Party AI Agents from Swiping and Messaging",
+        "excerpt": "The platforms say a human must be on the other end; Bumble and Grindr are building their own in-house assistants instead.",
+        "content": "**The policy:** Tinder, Hinge, Match and OkCupid - all owned by Match Group - prohibit third-party apps and services, including AI and machine-learning systems, from interacting with their platforms or user content without permission. A spokesperson told Business Insider that external agents may not browse profiles, swipe or send messages on a user's behalf, even when they represent a real person: \"Dating only works when the person on the other end is a real person, making their own choices.\" PinkCupid goes further, barring undisclosed AI profiles and chatbots designed to simulate human conversation.\n\n**Grindr's position:** On The Verge's Decoder podcast, CEO George Arison said he does not want third-party agents in the app and would block Meta's personal agent Muse \"right now.\" His reason: users want real connections with real people. At the same time, Grindr uses AI to sharpen profiles, surface matches and start conversations, and its roadmap describes an A-List feature that summarises long chats.\n\n**The wider wall:** Amazon has blocked Meta's Muse from shopping on its site; United Airlines, Booking.com, eBay, Resy, Target and Yelp have restricted agent actions. Yelp, for example, admits only agents from companies that license its data. The pattern is less about rejecting AI than about who controls the interface and the user relationship.\n\n**First-party assistants:** Bumble is building Bee, an assistant that learns preferences and surfaces matches but will not message others. Hinge uses OpenAI and Coffee Meets Bagel uses an authorised partner for conversation starters, with the user deciding whether to act. No data yet shows how many users have tried to send agents into dating apps.\n\n**Sources:** Business Insider reporting; The Verge Decoder podcast; Yahoo Tech; Meridian; Brief IA."
+      },
+      "zh": {
+        "title": "Tinder、Hinge 与 Grindr 禁止第三方 AI 代刷资料、代发消息",
+        "excerpt": "平台称另一端必须是真人；Bumble 与 Grindr 转而自研站内助手，第三方智能体进入应用需要授权。",
+        "content": "**平台规则：** Tinder、Hinge、Match 与 OkCupid 均属 Match Group，其条款禁止第三方应用或服务（包括 AI 与机器学习系统）未经许可与平台或用户内容交互。公司发言人向 Business Insider 表示，外部智能体不得代用户浏览资料、滑动匹配或发送消息，「即使它代表的是一个真实的人」。PinkCupid 的规定更严格，禁止未披露的 AI 账号以及模拟真人对话的聊天机器人。\n\n**Grindr 的表态：** CEO George Arison 在 The Verge 的 Decoder 播客上说，他不希望第三方智能体进入应用，并称现在就会封禁 Meta 的个人智能体 Muse，理由是用户想要的是与真人建立真实连接。但 Grindr 自身仍使用 AI 帮助完善资料、发现潜在对象和开启对话，其路线图中的 A-List 功能还能总结长聊天记录。\n\n**更大的围堵：** 亚马逊已阻止 Muse 在其网站购物；联合航空、Booking.com、eBay、Resy、Target 与 Yelp 也都限制智能体可执行的操作。Yelp 只放行购买其数据许可的公司所运营的智能体。这与其说是拒绝 AI，不如说是争夺入口控制权与用户关系。\n\n**自研助手：** Bumble 正在开发 Bee——学习用户偏好、推荐匹配对象，但不代用户与他人对话。Hinge 使用 OpenAI，Coffee Meets Bagel 使用授权合作方生成开场白，最终由用户决定是否采用。目前没有数据表明有多少用户尝试过让智能体进入约会应用。\n\n**来源：** Business Insider；The Verge Decoder 播客；雅虎科技；Meridian；Brief IA。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&h=600&fit=crop",
+      "category": "cv",
+      "readTime": 5,
+      "timeAgo": 10,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Google Tests a Full-Screen Flow Agent Built for Long-Form AI Video",
+        "excerpt": "Testers spotted an in-product hint promising full-screen chat and long video creation; Google has not confirmed a rollout date.",
+        "content": "**What was spotted:** On December 5, 2026, TestingCatalog reported an in-product hint inside Google Flow reading: \"A more powerful Flow agent, full-screen chat, and long video creation.\" Enabling it moves the agent's prompt bar from the sidebar to the centre of the page, turning chat into the primary workspace. Google has not announced a launch date or confirmed which model would power it; coverage confirms the interface string but not any new clip-length numbers.\n\n**Why it matters:** Flow currently generates clips of 3 to 15 seconds for Google AI Plus, Pro and Ultra subscribers, and 3 to 10 seconds without a subscription. Its agent, introduced at Google I/O on May 19, 2026, can plan tasks, generate variations, batch-edit assets and organise collections. A full-screen, multi-step agent would target the tedious part of longer productions: stitching dozens of short generations into a coherent story while keeping characters and scenes consistent.\n\n**The context:** Flow launched in May 2025 as an AI filmmaking workbench and competes with Runway, Pika and Sora. Rumours about an Omni 1.3 upgrade and a new Nano Banana image model circulate alongside the sighting, but none is announced and the hint names no model. Google's own help page says Omni Flash 1.2 is the active model and that Veo 3.1 Fast, Veo 3.1 Quality and Omni Flash 1.1 were retired from Flow on December 5.\n\n**Practical caveat:** Long-form projects consume far more generation credits than short clips, so free daily limits may bind quickly. Until Google publishes details, treat this as a credible test signal, not a shipped feature.\n\n**Sources:** TestingCatalog sighting; Crypto Briefing; SLOP TV News; Wisevoter; Google Flow help page."
+      },
+      "zh": {
+        "title": "谷歌测试全屏 Flow 智能体，主打长视频创作",
+        "excerpt": "测试用户发现全屏聊天与长视频创作提示，功能尚未正式发布；当前单次生成仍以 3–15 秒片段为主。",
+        "content": "**发现了什么：** 2026 年 12 月 5 日，TestingCatalog 报告称 Google Flow 界面内出现提示语：「更强大的 Flow 智能体、全屏聊天与长视频创作」。启用后，智能体的提示栏从侧边栏移到页面中央，聊天成为主工作区。谷歌尚未公布发布日期，也未确认底层模型；多方报道能确认这段界面文案，但没有给出新的片段时长数字。\n\n**为何重要：** Flow 目前面向 Google AI Plus、Pro 与 Ultra 订阅用户生成 3 至 15 秒片段，非订阅用户为 3 至 10 秒。Flow Agent 于 2026 年 5 月 19 日 I/O 大会推出，可规划任务、批量生成变体、批量编辑素材并整理成集合。全屏多步骤智能体瞄准的是长视频制作中最繁琐的部分：把数十次短生成拼接成连贯叙事，同时保持角色与场景一致。\n\n**背景：** Flow 于 2025 年 5 月作为 AI 影视工作台上线，与 Runway、Pika 和 Sora 竞争。关于 Omni 1.3 升级与新 Nano Banana 图像模型的传言与该测试同时流传，但均未官宣，提示语也未提及任何模型。谷歌帮助页显示当前模型为 Omni Flash 1.2，Veo 3.1 Fast、Veo 3.1 Quality 与 Omni Flash 1.1 已于 12 月 5 日从 Flow 下线。\n\n**实际提醒：** 长视频项目消耗的额度远高于短片段，免费用户可能很快触到每日上限。在谷歌公布细节前，应视其为可信的测试信号，而非已上线功能。\n\n**来源：** TestingCatalog 发现；Crypto Briefing；SLOP TV News；Wisevoter；Google Flow 帮助页。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 7,
+      "timeAgo": 15,
+      "date": "2026-12-06",
+      "en": {
+        "title": "Home Robot Memo Folds 1,860 Garments in 20 Real Households - With a Missing Success Rate",
+        "excerpt": "Sunday says its ACT-2 model needed no per-home training; the 99.8% figure measures teleoperator-free time, not fold quality.",
+        "content": "**The deployment:** On December 3, 2026, Sunday Robotics published results from its first Founding Family Beta. Its wheeled home robot Memo entered 20 households selected from a waitlist during the autumn, completed 121 laundry-folding missions and handled 1,860 garments over several weeks. A teleoperator controlled the robot for 0.2% of task time, with interventions averaging under three minutes; the company reports no mechanical failures and about two over-the-air updates per week.\n\n**What is genuinely new:** One ACT-2 model ran in every home with no post-training at deployment. Families set how more than 20 garment types should be sorted into four piles in a companion app, and the model reads those settings as inputs rather than requiring retraining or weight changes. Voice commands rose from 77% to 91% of task starts within the first week, and Sunday says Memo can begin folding within 20 minutes of entering a new home.\n\n**What the number does not say:** The 99.8% figure is the share of task time without teleoperator control - it is not a task success rate. Sunday did not publish a count of failed folds, redo rates or a quality score for this beta, though it did publish a 99.1% zero-shot folding success figure for an earlier ACT-2 preview in 785 attempts. Rough arithmetic gives about 15 garments per mission and six missions per home, so this is one chore at modest volume rather than a robot running a household.\n\n**Comparisons and status:** Figure reported 56% full-task success across 420 trials in 30 rented Bay Area homes on bed making, towel folding and toy tidying; the tasks and metrics differ, so the figures are not comparable. Memo is not for sale and no price has been announced. All results are company claims from its own blog and X posts.\n\n**Sources:** Sunday Robotics technical blog and beta page; Humanoids Daily; Servospace; Humanoid Home News; RobotToday; Tencent News via Robot Pro."
+      },
+      "zh": {
+        "title": "家庭机器人 Memo 在 20 户人家叠了 1860 件衣服，但成功率数字仍然缺失",
+        "excerpt": "Sunday 称 ACT-2 无需按家庭再训练；「99.8% 自主」衡量的是无人接管时间，不等于折叠成功率。",
+        "content": "**部署结果：** 2026 年 12 月 3 日，Sunday Robotics 公布首批 Founding Family Beta 结果。其轮式家庭机器人 Memo 于秋季进入从候补名单选出的 20 个家庭，数周内完成 121 次衣物折叠任务、处理 1860 件衣物。远程操作员仅在 0.2% 的任务时间内接管，平均介入不足 3 分钟；公司称全程无机械故障，平均每周推送约两次 OTA 更新。\n\n**真正的新意：** 所有家庭使用同一个 ACT-2 模型，部署时不做任何后训练。家庭可在配套应用中设定 20 多种衣物分成四堆的规则，模型把这些偏好作为输入，无需重训或修改权重。语音启动任务的比例在第一周内从 77% 升至 91%；公司称 Memo 进入新家后 20 分钟内即可开始折叠。\n\n**数字没说的部分：** 99.8% 指的是「没有远程操作员接管的时间占比」，不是任务成功率。此次 Beta 未公布失败次数、重做率或质量评分；而 7 月的 ACT-2 预览曾报告 785 次尝试中 99.1% 的零样本折叠成功率。简单换算约为每次任务 15 件、每户约 6 次任务，即一项中等强度的家务，而非机器人承包整个家庭。\n\n**对比与状态：** Figure 曾在 30 个租住的湾区住宅中完成 420 次试验、全任务成功率 56%，任务包括铺床、叠毛巾和收拾玩具；任务与指标均不同，不能直接比较。Memo 目前不销售，也未公布价格，所有数字均为公司博客与 X 帖文的自报结果。\n\n**来源：** Sunday Robotics 技术博客与 Beta 页面；Humanoids Daily；Servospace；Humanoid Home News；RobotToday；腾讯新闻（机器人前瞻）。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=600&fit=crop",
+      "category": "infra",
+      "readTime": 6,
+      "timeAgo": 17,
+      "date": "2026-12-06",
+      "en": {
+        "title": "New Jersey Families Sue Over a 300MW AI Data Centre Running 62 Gas Generators",
+        "excerpt": "The federal class action names Microsoft, Nebius and DataOne; regulators already fined the developer over $1 million for unpermitted units.",
+        "content": "**The case:** Three homeowners filed a proposed federal class action in New Jersey on December 2, 2026, naming Microsoft, AI cloud provider Nebius and developer DataOne. They allege that a 300-megawatt data centre in Vineland, built by DataOne for Nebius under a $17 billion agreement with Microsoft, runs more than 60 gas generators around the clock. Residents describe a jet-engine roar and low-frequency vibration that disrupt sleep, cause headaches and nausea, raise utility bills and depress property values.\n\n**The numbers:** The complaint traces the generator fleet from 16 units in October 2025 to 32 in February 2026 and 62 by June. New Jersey environmental regulators fined DataOne more than $1 million in September for operating all 62 without the required permits; each unit is rated at about 1,982 kW. DataOne says the generators are temporary until Bloom Energy fuel cells come online, but residents say the company has asked to keep 58 running around the clock in the meantime. Plaintiffs' lawyers estimate more than 10,000 people within about three miles could join the class.\n\n**The legal question:** The suit tests how liability is divided among an anchor cloud tenant, a GPU infrastructure operator and the physical developer when \"bridge power\" runs for months because grid interconnection takes years. If courts assign responsibility to the tenant, the economics of behind-the-meter generation change for every campus queued behind utility upgrades.\n\n**The claim history:** When the project went to the Vineland planning board in 2024, residents say they were told the data centre would produce almost no noise. Microsoft says it expects suppliers and partners to meet all legal and regulatory obligations. The defendants have not conceded the allegations, and the complaint puts no damages figure on the class claim.\n\n**Sources:** The Independent; WHYY; Ars Technica via IC.work; Tencent News / IT Home; Chip Dispatch."
+      },
+      "zh": {
+        "title": "新泽西居民起诉微软等公司：300MW AI 数据中心 62 台燃气发电机扰民",
+        "excerpt": "联邦集体诉讼指控噪声与低频震动影响健康；监管此前已因无证运行发电机罚款逾 100 万美元。",
+        "content": "**案件：** 2026 年 12 月 2 日，三名房主在新泽西联邦地区法院提起拟议集体诉讼，被告包括微软、AI 云服务商 Nebius 与开发商 DataOne。他们指控位于 Vineland 的 300 兆瓦数据中心昼夜运行 60 多台燃气发电机。该设施由 DataOne 为 Nebius 建设，服务于微软价值 170 亿美元的 AI 基础设施协议。居民描述噪声如喷气发动机，低频震动导致失眠、头痛与恶心，并推高电费、压低房价。\n\n**关键数字：** 诉状显示现场运行机组从 2025 年 10 月的 16 台增至 2026 年 2 月的 32 台，6 月达到 62 台。新泽西州环保监管部门 9 月因 DataOne 在缺少所需许可的情况下运行全部 62 台机组，罚款超过 100 万美元；每台额定功率约 1,982 千瓦。运营方称发电机只是过渡方案，待 Bloom Energy 燃料电池投运后替换，但居民指出公司还申请在燃料电池到位前让其中 58 台继续全天候运行。律师估算约三英里范围内逾 1 万名居民可能加入集体诉讼。\n\n**法律焦点：** 当电网接入需等待数年、临时电源却连续运转数月时，锚定租户、GPU 基础设施运营商与场地开发商之间如何分担责任？若法院把责任判给大客户，所有依赖自建电源的园区都将重新计算成本。\n\n**双方说法：** 居民称 2024 年项目提交规划委员会时被告知「数据中心几乎没有噪音」。微软回应称，期望供应商和合作伙伴遵守所有适用的法律与监管义务。被告尚未承认指控，诉状也未给出集体赔偿金额。\n\n**来源：** 《独立报》；WHYY；Ars Technica（IC.work 转述）；腾讯新闻／IT之家；Chip Dispatch。"
+      }
+    }
+  ]
+}
