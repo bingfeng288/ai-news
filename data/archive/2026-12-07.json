@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop",
+    "category": "policy",
+    "readTime": 9,
+    "timeAgo": 6,
+    "date": "2026-12-07",
+    "en": {
+      "title": "NSA Weighs Broad Curbs on AI Cryptography Work; Google, OpenAI and Anthropic Have Paused Research",
+      "excerpt": "Reuters and Axios report proposed security clearances and mandatory review of major findings. The labs say no encryption has been broken.",
+      "content": "**What is being considered:** Two people familiar with the matter told Reuters on December 6 that the US National Security Agency is weighing broad restrictions on AI-driven cryptography research inside the industry. Proposals shared with companies include requiring US security clearances for staff working on sensitive cryptography, limiting commercial users' ability to discover algorithm weaknesses, and routing any significant AI-assisted finding to the NSA for review before publication.\n\n**What has already happened:** Google effectively paused cryptography research in November and Anthropic since October, according to the same reporting; The Information previously reported OpenAI pausing related work, and Axios said the government asked labs to slow down after they reported faster-than-expected progress on complex mathematics. Three labs had told the NSA and the Center for AI Standards and Innovation that models could plausibly attack existing encryption if given enough compute, but said they had not actually broken it.\n\n**Context and limits:** This is a new development beyond the December 5 joint statement by Anthropic and OpenAI on migrating their systems to post-quantum cryptography by the first half of 2027. That statement said the weaknesses are long-standing, do not affect NIST-approved PQC standards and pose no immediate public threat. NSA, the three companies and CAISI did not comment on the Reuters report; the rules are proposals, and Reuters could not determine whether they would be treated as a formal government requirement, who would enforce them or how broadly they would apply. Security researcher Christopher Soghoian argues such curbs would fail because labs outside the US remain free to publish. Sources: Reuters (December 6), Axios, The New York Times, The Information, plus independent Chinese-language reporting by Caixin/QQ News and Phoenix Technology."
+    },
+    "zh": {
+      "title": "美国国家安全局酝酿全面限制 AI 密码学研究，谷歌、OpenAI 与 Anthropic 已暂停相关项目",
+      "excerpt": "路透社与 Axios 披露拟议规则：研究人员需持安全许可、重大发现先送审。三家公司强调尚未破解任何加密。",
+      "content": "**在考虑什么：** 路透社 12 月 6 日援引两名知情人士报道，美国国家安全局（NSA）正考虑对行业内由 AI 驱动的密码学研究实施广泛限制。已向公司通报的设想包括：从事敏感密码学研究的人员须持有美国政府安全许可；限制商业用户发现算法弱点的能力；AI 辅助密码破解取得的重大成果须先交 NSA 审查。\n\n**已经发生的事：** 同一报道称，谷歌实际上自 11 月起、Anthropic 自 10 月起已暂停这一类研究；The Information 此前报道 OpenAI 也暂停了可能取得密码学突破的方向。Axios 报道说，至少三家前沿实验室曾向 NSA 与美国人工智能标准与创新中心（CAISI）通报，模型在复杂数学任务上的进展快于预期，若投入足够算力可能攻击现有加密算法，但均明确表示尚未真正破解。\n\n**边界与背景：** 这比 12 月 5 日 Anthropic 与 OpenAI 关于在 2027 年上半年完成后量子密码迁移的联合声明更进一步。该声明强调相关弱点长期存在、不影响 NIST 批准的后量子标准，也不构成迫切威胁。截至目前，NSA 与三家公司均未就路透社报道置评；相关规则仍属设想，是否构成正式政府要求、由哪个机构执行、适用范围多大均不确定。安全研究者 Christopher Soghoian 认为这类限制难以奏效，因为美国境外的实验室仍可自由开展同类研究。来源包括路透社（12 月 6 日）、Axios、《纽约时报》、The Information，以及财联社、凤凰网科技等独立转述。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 6,
+      "timeAgo": 24,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Tencent Apologizes and Drops External-Model Quota Caps for Staff Starting December 7",
+        "excerpt": "The reversed pilot had cut non-technical staff's external-model allowance to 10% and defaulted everyone to Hunyuan in 2027.",
+        "content": "**The reversal:** Tencent posted an internal notice on December 5 saying it will remove all ratio caps on external-model quotas from December 7, and apologized to staff for a token-allowance pilot that drew internal complaints. The original plan, first signalled in late November, would have made Hunyuan Hy4 the default for all employees from January 1, 2027, with external models requiring a separate allowance; reports said non-technical staff's external-model share would fall to 10% from December.\n\n**What changes now:** Under the revised policy, departments allocate token budgets according to business needs and actual work, with no restriction on which model category staff use. Tencent still encourages internal use of Hy and says the pilot's failure was due to insufficient research, insufficient respect for employee choice and a role-based model restriction that no longer fits how the company works. The notice also says the pilot was driven by the HR project group, not the Hunyuan team, which had been blamed internally.\n\n**Why it matters:** The episode is a concrete data point in the debate over whether enterprises should mandate in-house models. On December 2, Tencent said Hy4-series models passed 100 trillion tokens in a single day for the first time; OpenCode logged 125 trillion Hy4 Flash tokens between November 16 and 30 from 164,800 independent users. Caveat: the referral figures are company-reported and the internal notice was obtained by media rather than published as a formal statement. Sources: Securities Times, The Paper, 21st Century Business Herald and First Financial."
+      },
+      "zh": {
+        "title": "腾讯向员工致歉，12 月 7 日起取消外部模型额度比例限制",
+        "excerpt": "原试点拟让非技术岗外部模型额度降至 10%、2027 年全员默认混元；新方案不限制模型类别。",
+        "content": "**试点已撤回：** 腾讯 12 月 5 日在内部社区发帖称，12 月 7 日起取消对外部模型额度比例的限制，并就此前 Token 额度试点引发的争议向员工致歉。此前方案在 11 月底披露，原定 2027 年 1 月 1 日起全员默认使用混元 Hy4，外部模型需额外申请额度；有报道称非技术岗 12 月起外部模型额度降至 10%。\n\n**新方案是什么：** 在合理预算基础上，各部门按业务特征和员工实际情况分配 Token 额度，不限制模型使用类别。腾讯仍鼓励内部优先使用 Hy，并承认试点前期调研论证不充分、不够尊重员工选择权，按岗位限制模型类别也不符合当前业务与管理导向。通知特别澄清，试点由 HR 项目组主导，并非混元团队推动，后者因此承受了额外压力。\n\n**为什么值得关注：** 这是企业是否应强制使用自研模型之争的一个可验证样本。12 月 2 日腾讯称 Hy4 系列单日 Token 调用量首次突破 100 万亿；OpenCode 数据显示 11 月 16 日至 30 日 Hy4 Flash 处理 125 万亿 Token、独立用户 16.48 万。需要注意，这些数字为公司口径，内部通知由媒体获取而非正式公开声明。来源包括证券时报、澎湃新闻、21 世纪经济报道和第一财经。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 7,
+      "timeAgo": 48,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Microsoft Ships MAI Transcribe 2.5: 65 Languages, 10,000 Keyword Biases, One Hour of Audio in Under Six Seconds",
+        "excerpt": "The $0.10-per-hour launch price runs through year end, but the accuracy and speed numbers are Microsoft's own batch measurements.",
+        "content": "**The release:** Microsoft AI put MAI-Transcribe-2.5 into public preview on December 3 through Microsoft Foundry, Azure Speech, OpenRouter, MAI Labs and Vercel AI Gateway. It covers 65 languages with automatic language detection, code-switching, word-level timestamps and speaker diarization, and accepts up to 10,000 bias terms per request — up from 200 in Transcribe 2 — so product names, drug names or tickers can be spelled correctly without fine-tuning.\n\n**Reported numbers:** The model card puts mean word error rate at 4.5% across 64 languages on FLEURS, versus 5.2% for Scribe v3, and reports a 23% relative WER reduction against Transcribe 2 on the 60 languages both cover. Microsoft reports a 66% drop in word diarization error in complex meetings and says an hour of audio is transcribed in under six seconds. The promotional price is $0.10 per audio hour, listed as valid to the end of 2026.\n\n**What to discount:** These are vendor-run benchmarks, not independent replications. The card itself shows English is an exception: Scribe v2 scores 2.75% against 2.5's 3.01%, and two NVIDIA systems rank ahead on diarization error. The under-six-second figure is batch throughput, not live-turn latency; diarization and timestamps are opt-in; there are no downloadable weights or local inference path. Coverage of 65 languages also does not mean equal accuracy in each. Sources: Microsoft's December 3 announcement, model card and Azure documentation, with Neowin and independent reviews from Dirty Static, DigIntoAI and Ground Truth."
+      },
+      "zh": {
+        "title": "微软发布 MAI Transcribe 2.5：65 种语言、1 万条关键词偏置，1 小时音频不到 6 秒转完",
+        "excerpt": "年底促销价每小时 0.10 美元；准确率与速度均为微软自测的批处理口径，英文并非第一。",
+        "content": "**发布内容：** 微软 AI 于 12 月 3 日通过 Microsoft Foundry、Azure Speech、OpenRouter、MAI Labs 与 Vercel AI Gateway 开放 MAI-Transcribe-2.5 公测。模型支持 65 种语言、自动语种识别、语码转换、词级时间戳与说话人分离；单次请求可传入最多 1 万条关键词偏置，上一代仅 200 条，产品名、药名、股票代码无需微调即可正确转写。\n\n**厂商公布的数据：** 模型卡称在 FLEURS 的 64 种语言上平均词错误率为 4.5%，Scribe v3 为 5.2%；在两代模型共同覆盖的 60 种语言上，词错误率相对下降 23%。微软还称复杂会议场景的词级说话人分离错误下降 66%，1 小时音频转写耗时不到 6 秒。促销价为每音频小时 0.10 美元，标注有效期至 2026 年底。\n\n**需要打折的地方：** 上述均为厂商自测，尚无独立复现。模型卡自己列出英文例外：Scribe v2 为 2.75%，2.5 为 3.01%；在说话人分离错误指标上还有两款英伟达模型排在前面。不到 6 秒是批处理吞吐，不等于实时对话延迟；分离与时间戳为可选功能；没有可下载权重或本地推理路径。覆盖 65 种语言也不代表各语种准确率相同。来源包括微软 12 月 3 日公告、模型卡与 Azure 文档，以及 Neowin、Dirty Static、DigIntoAI、Ground Truth 的独立复核。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 72,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Gemini API Lets Developers Rewrite System Instructions Mid-Conversation Without Breaking the Cache",
+        "excerpt": "A new system_input step carries system-level authority while earlier tokens stay cached; tool changes cover function tools only.",
+        "content": "**What shipped:** Google announced on December 3 that the Gemini API's Interactions API now supports system-instruction and tool updates in the middle of a conversation, in preview. Developers pass the previous turn's ID in previous_interaction_id and insert a system_input step directly before user_input. The step carries the same authority as the top-level system instruction, overrides user messages, and stays active for the rest of the session; when two instructions conflict, the newer one wins.\n\n**Why it is useful:** Long-running agents often change rules or permissions after dozens of turns. Previously, rewriting the top-level system instruction or tool list invalidated the prompt cache, forcing the model to reprocess the whole history; sending new rules as a user message preserved the cache but lacked system-level authority. Keeping the top-level system_instruction and tools list unchanged makes the prefix stable, so earlier turns remain cached. Tools can be adjusted with added_tools and removed_tools, with removals processed first. Each system_input appears in the interaction trace, which makes agent debugging easier.\n\n**Limits:** Only function tools are supported — MCP server tools are not included in this preview. New instruction tokens are billed at standard input rates, and Google stresses that backends must still authorize every tool call; untrusted user or external content must not be placed in system_input. The interface may change before general availability. Sources: Google's official developer blog, reproduced by Today for AI and Vuink, plus independent explanations from CCTest, Keeping Up With AI and AI Buzz Wire."
+      },
+      "zh": {
+        "title": "Gemini API 支持会话中途改系统指令，且不破坏提示词缓存",
+        "excerpt": "新的 system_input 步骤具备系统级权威，旧对话继续命中缓存；工具更新目前仅限函数工具。",
+        "content": "**更新内容：** 谷歌 12 月 3 日宣布，Gemini API 的 Interactions API 进入预览，支持在对话中途更新系统指令与工具。开发者在 previous_interaction_id 传入上一轮 ID，并在 user_input 前插入 system_input 步骤。该步骤与顶层系统指令具有同等权威、优先于用户消息，并在本次会话余下部分持续生效；新旧指令冲突时以较新者为准。\n\n**价值在哪：** 长周期智能体常在几十轮后遇到规则或权限变化。过去改写顶层系统指令或工具列表会让提示词缓存失效，模型必须重读整个历史；把新规则塞进用户消息虽可保住缓存，却没有系统级权威。保持顶层 system_instruction 与 tools 列表不变即可稳定缓存前缀，旧轮次继续命中缓存。工具可用 added_tools 与 removed_tools 调整，移除先于新增执行；每个 system_input 都会出现在交互记录中，便于审计与调试。\n\n**限制：** 预览仅支持函数工具，不含 MCP 服务器工具；新指令 Token 按标准输入价计费；谷歌明确要求后端仍须逐次鉴权工具调用，且不得把不可信的用户或外部内容放进 system_input。正式版前接口仍可能变化。来源包括谷歌官方开发者博客（由 Today for AI、Vuink 转载）及 CCTest、Keeping Up With AI、AI Buzz Wire 的独立解读。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 8,
+      "timeAgo": 120,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Xiaomi Open-Sources Robotics U1: One Model Edits All Three Camera Views, Lifting Real-Robot OOD Success from 11.1% to 82.2%",
+        "excerpt": "Five editing operations on head and both wrist cameras; 336 three-view cases and 120 real-robot trials back the claim.",
+        "content": "**What it is:** Xiaomi released Xiaomi-Robotics-U1 on December 2, a model that unifies robot-state-conditioned multi-view scene generation with natural-language multi-view editing. One instruction can change what the head camera and both wrist cameras see at once, across transfer, replace, add, remove and move operations. Weights, code, a technical report and a project page were published.\n\n**Evidence:** On a self-built benchmark of 336 three-view cases, the team compared U1 with nine recent open- and closed-source editors including Nano Banana 2.1 and GPT-Image-2.5-Sunburst. U1 scored highest on instruction following (6.75) and multi-view consistency (6.54), with a combined 6.56 against Nano Banana 2.1's 6.52. In five real-robot tasks trained on only one to eight hours of demonstrations, adding U1-edited observation data raised average success in unseen environments from 11.1% to 82.2% and average task progress from 48.3% to 93.6% across 120 trials.\n\n**Caveats:** The benchmark and robot trials are Xiaomi's own, the task set is small, and the gain applies to a specific offline augmentation setup with fixed state and action labels; the company does not claim industrial-grade reliability. Editing happens offline, so deployment does not call U1 at runtime. Sources: Xiaomi Robotics' official announcement, project page and arXiv report 2612.01730, plus National Business Daily, Upstream News and Toutiao."
+      },
+      "zh": {
+        "title": "小米开源 Xiaomi-Robotics-U1：一句指令同步改三个视角，真机未见环境成功率 11.1% 升至 82.2%",
+        "excerpt": "统一多视角生成与五类编辑；336 个三视角案例、120 次真机试验支撑，但均为小米自测。",
+        "content": "**模型是什么：** 小米 12 月 2 日发布 Xiaomi-Robotics-U1，把基于机器人本体状态的多视角场景生成与自然语言驱动的多视角编辑统一到一个模型。一句指令可同时改变头部相机与双腕相机的观测，覆盖迁移、替换、添加、移除、移动五类操作；权重、代码、技术报告与项目主页均已公开。\n\n**证据：** 在自建的 336 个三视角编辑案例评测集上，团队将 U1 与 Nano Banana 2.1、GPT-Image-2.5-Sunburst 等 9 个开闭源编辑模型对比，U1 在指令遵循（6.75）与多视角一致性（6.54）两项得分最高，三项综合 6.56，略高于 Nano Banana 2.1 的 6.52。在每项仅 1 至 8 小时真实示范的五项真机任务中，加入 U1 编辑数据后，未见环境平均成功率从 11.1% 升至 82.2%，平均任务进度从 48.3% 升至 93.6%，共 120 次真机试验。\n\n**需要注意：** 评测与真机试验均为小米自测，任务数量有限，增益来自特定离线增广设置（保留原始状态与动作标签），不等于工业环境的可靠性。编辑在离线阶段完成，部署时无需调用 U1。来源包括小米机器人官方公告、项目主页与 arXiv 报告 2612.01730，以及每日经济新闻、上游新闻、今日头条的转述。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 7,
+      "timeAgo": 72,
+      "date": "2026-12-07",
+      "en": {
+        "title": "China Starts Building a National Brain-Computer Interface Data Center in Shanghai",
+        "excerpt": "The Lin-gang-led platform aims at 1,000-plus intracranial EEG patients and a 1+2+N distributed data architecture.",
+        "content": "**The announcement:** A national brain-computer interface data center began preparation on December 5 at the Pujiang Innovation Forum's 2026 BCI conference in Shanghai. Led by Lin-gang Laboratory, it is designed as core data infrastructure with a one-platform, Shanghai-and-Beijing dual-platform, N-trusted-data-space architecture, offering data lifecycle management, privacy-preserving joint analysis and BCI foundation-model training.\n\n**Concrete pieces:** Four functions were named: unified data standards, clear data ownership rules, an ethics and compliance framework, and multi-center clinical data aggregation. Eleven co-building institutions signed on, including Huashan Hospital, the Jiangsu BCI Research Institute and the Jiangxi Ganjiang New Area authority. The iBRAIN alliance already connects 19 hospitals using a standardized BC12000 acquisition system and aims at a database of at least 1,000 patients with high-quality intracranial EEG.\n\n**Clinical context:** At the same conference, Huashan Hospital reported a 32-patient, 11-hospital confirmatory trial in spinal cord injury: all participants reached the primary endpoint three months after surgery, and 81.3% gained at least six points on one-handed ARAT at 12 months. China's first approved implantable BCI system received marketing clearance in March 2026.\n\n**Limits:** The center is only being prepared, not operational; data ownership, cross-hospital consent and privacy-computing details remain to be defined. The clinical figures are investigator-reported. Sources: China News Service, Shanghai Securities News/China Financial Information Network, and the Shanghai municipal government's report on the conference."
+      },
+      "zh": {
+        "title": "国家级脑机接口数据中心在沪启动筹建，目标千例高质量颅内脑电数据库",
+        "excerpt": "临港实验室牵头，采用 1 个总平台加沪京双平台架构；11 家单位签约，临床与伦理规则待定。",
+        "content": "**事件：** 12 月 5 日，浦江创新论坛 2026 脑机接口大会在上海开幕，国家级脑机接口数据中心启动筹建。该中心由临港实验室牵头，定位为脑机数据核心基础设施，采用 1 个总平台、上海与北京双功能平台、N 个可信数据空间节点的分布式架构，提供数据全生命周期管理、隐私计算协同分析与脑机接口基座模型训练等一站式服务。\n\n**已落地的部分：** 中心明确四项核心功能：统一数据标准、明确数据确权规则、建立伦理合规框架、推动多中心临床数据汇聚。临港实验室、复旦大学附属华山医院、江苏省脑机接口研究院、江西省赣江新区管委会等 11 家共建单位签约。华山医院牵头的 iBRAIN 平台已接入 19 家医院，采用 BC12000 系统标准化采集，计划建成不少于 1000 例患者的高质量颅内脑电数据库。\n\n**临床背景：** 同一会议上，华山医院公布由 11 家医院参与、32 位脊髓损伤患者的确证研究：术后 3 个月全部受试者达到主要疗效终点，术后 12 个月 81.3% 的受试者单手 ARAT 评分较基线提高至少 6 分。中国首个获批上市的植入式脑机接口系统于 2026 年 3 月取得注册许可。\n\n**边界：** 数据中心目前只是启动筹建，尚未运行；数据确权、跨院授权与隐私计算细则仍待制定，临床数据为研究者披露。来源包括中国新闻社、上海证券报与中国金融信息网，以及上海市政府转载的解放日报报道。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 8,
+      "timeAgo": 96,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Tencent Opens HyMath: 140 Unsolved Problems, Full Reasoning Traces and an Open-Sourced Theorem-Proving Swarm",
+        "excerpt": "Hy4 solved 52 problems on HYM140 and a further dozen with HyProver; GPT-6.1 Sol still leads at 59.3%.",
+        "content": "**The release:** Tencent's Hunyuan team published HyMath on December 3, built around HYM140, a set of 140 genuinely open math problems drawn from papers and expert nominations across geometry, analysis, algebra, number theory, combinatorics, graph theory and theoretical computer science. Using open problems avoids training-data leakage because no canonical answer exists. The team released solutions, raw chain-of-thought traces for Hy4's solved problems, and the multi-agent theorem-proving system HyProver.\n\n**Results:** Seven models were evaluated with web access — GPT-6.1 Sol, GPT-5.6 Sol, Hy4, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Qwen4-Max and GLM-5.4 — each run at least twice, with GPT-6 Astra at max effort grading proofs and human experts reviewing. GPT-6.1 Sol led at 59.3%, followed by GPT-5.6 Sol at 43.9% and Kimi K3.1 Pro at 31.4%; Hy4 scored 26.4%, solving 52 problems, and HyProver added roughly a dozen more, including a problem posed in 1961. Tencent reports $4.81 average inference cost per problem, a 9.5% hallucination rate, and that 95.7% of wrong answers were self-flagged as uncertain.\n\n**Caveats:** All numbers are Tencent-reported, there is no peer-reviewed paper, and coverage of the additional HyProver solutions varies between 12 and 13 across reports. Solved here means solved in public LLM evaluations, not necessarily a new mathematical result. Sources: Tencent's HyMath research page and GitHub repository, with independent coverage by OKyn, Honoz and Chinese AI media."
+      },
+      "zh": {
+        "title": "腾讯开源 HyMath：140 道开放数学题、完整推理轨迹与定理证明智能体集群",
+        "excerpt": "Hy4 解出 52 道题、HyProver 再添十余道，但 GPT-6.1 Sol 以 59.3% 领先；数据均为腾讯自报。",
+        "content": "**发布内容：** 腾讯混元团队 12 月 3 日公布 HyMath 项目，核心是 HYM140 评测集：140 道从论文与专家意见中筛选、已被明确提出但尚未解决的数学开放问题，覆盖几何、分析、代数、数论、组合、图论与理论计算机。选择开放问题是为了避开答案泄漏，因为不存在标准答案。团队同时公开了解答、Hy4 解出题目的原始思维链轨迹，以及多智能体定理证明系统 HyProver。\n\n**结果：** 七个模型在可联网条件下参评：GPT-6.1 Sol、GPT-5.6 Sol、Hy4、Kimi K3.1 Pro、DeepSeek V4.1 Flash、Qwen4-Max 与 GLM-5.4，每题至少独立运行两次，由 GPT-6 Astra 最高档位评分并有人类专家复核。GPT-6.1 Sol 以 59.3% 居首，GPT-5.6 Sol 43.9%，Kimi K3.1 Pro 31.4%；Hy4 为 26.4%，解出 52 道题，HyProver 再添十余道，其中包括 1961 年提出的问题。腾讯报告平均每题推理成本 4.81 美元、幻觉率 9.5%，且 95.7% 的错误答案被模型自行标为不确定。\n\n**需要注意：** 全部数字来自腾讯自报，尚无同行评审论文；不同报道对 HyProver 新增题数的记载为 12 或 13 道，口径不一。这里的已解出指在大模型公开评测中首次解出，不等同于新的数学成果。来源包括腾讯 HyMath 研究页与 GitHub 仓库，以及 OKyn、Honoz 与国内 AI 媒体的独立报道。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 6,
+      "timeAgo": 120,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go",
+        "excerpt": "route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls.",
+        "content": "**The change:** On December 2 Vercel released Next.js 16.5 with experimental native-language support, starting with Go. Developers can write App Router API endpoints as app/api/.../route.go using Go's net/http; the handlers compile to executables and can coexist with TypeScript routes in the same app. The experiment requires the goRoutes flag and Turbopack — Webpack is unsupported — plus Go 1.24 or newer at build time. Go routes always run dynamically, so ISR and generateStaticParams do not apply.\n\n**Benchmarks:** Vercel reports that direct Go-route invocation reaches about 4.3 times the throughput of forwarding through Node.js, and says it is rewriting next start in Go, with the first stage bypassing Node for Go routes. The same release cut cold Turbopack compilation of Vercel's dashboard from 183 to 44 seconds and peak memory from 24.1 GB to 15.0 GB on a 30-core machine; disk-cache garbage collection is now on by default.\n\n**Why it matters:** Vercel explicitly frames the change around AI coding agents: one developer may now run dozens of Next.js servers locally, making build memory and CPU efficiency a practical constraint. Caveats: Go routes are experimental with runtime, build and deployment limits; the throughput number compares two invocation paths in Vercel's own benchmark, not a general app benchmark. Sources: Vercel's Native Languages in Next.js post, official route.go documentation, and technical breakdowns by Tony Bai and CrazyCodersLab."
+      },
+      "zh": {
+        "title": "Next.js 16.5 实验性支持 Go 路由，Vercel 开始用 Go 重写 next start",
+        "excerpt": "route.go 编译为独立可执行文件；官方基准称直接调用吞吐约为经 Node 转发的 4.3 倍。",
+        "content": "**更新内容：** Vercel 12 月 2 日发布 Next.js 16.5，首次实验性引入原生语言支持，首个语言是 Go。开发者可用 Go 的 net/http 在 App Router 中写 app/api/.../route.go，路由编译为可执行文件，并与 TypeScript 路由共存于同一应用。该实验需要开启 goRoutes 标志并使用 Turbopack，Webpack 不支持，构建时需 Go 1.24 或更高版本。Go 路由始终动态执行，ISR 与 generateStaticParams 不适用。\n\n**基准数据：** Vercel 称直接调用 Go 路由的吞吐量约为经 Node.js 转发方案的 4.3 倍；公司正用 Go 重写 next start，第一阶段让 Go 路由绕过 Node。同一版本还把 Vercel 仪表盘的 Turbopack 冷编译从 183 秒缩短到 44 秒，30 核机器上的峰值内存从 24.1 GB 降至 15.0 GB；磁盘缓存垃圾回收默认开启。\n\n**为什么重要：** Vercel 明确把这一变化与 AI 编码智能体联系起来：一名开发者现在可能在本地同时跑几十个 Next.js 服务，构建内存与 CPU 效率成为实际约束。需要注意，Go 路由仍处实验阶段，运行时、构建与部署均有局限；4.3 倍是 Vercel 自己对比两种调用路径的基准，不是通用应用性能结论。来源包括 Vercel 官方博客、route.go 官方文档，以及 Tony Bai 与 CrazyCodersLab 的技术解读。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 7,
+      "timeAgo": 72,
+      "date": "2026-12-07",
+      "en": {
+        "title": "Bill Gates Urges the 120th Congress to Put AI First, With a Seven-Point Agenda for Its First 100 Days",
+        "excerpt": "The letter asks for mandatory safety disclosures, a single federal coordinator and defenses against AI-enabled bio and cyber threats.",
+        "content": "**The letter:** Bill Gates wrote to current and incoming US lawmakers on December 3, asking them to make AI their top priority in the first 100 days of the 120th Congress. The seven-point agenda covers using AI in congressional offices and public services, creating a single executive body to coordinate federal AI policy, preparing for labor-market disruption, requiring frontier-model developers to share safety evaluations before release, protecting minors, and strengthening biosecurity and cybersecurity.\n\n**The sharper positions:** Gates argues that some jobs may disappear permanently and calls for retraining funding and tax changes that reduce the incentive to automate headcount; he says teaching is work that should remain human. On model releases, he proposes limits on shipping very capable models with removable safety guardrails and giving federal regulators enforcement power. He also calls for a national AI-supported early-warning system for biological and cyber attacks, with tools available to defenders at least as good as those available to attackers. The letter pushes for international rules before the next G7 summit.\n\n**A shift in tone:** Gates, long associated with accelerating technology, told The Economist that slowing down sometimes has benefits, and wrote that risks have begun to appear. Caveat: these are recommendations in an open letter, not legislation or binding commitments, and the letter does not specify thresholds or a legislative timetable beyond the first 100 days. Sources: Politico, Axios, Business Insider, CNA and IT168."
+      },
+      "zh": {
+        "title": "比尔·盖茨致信美国国会：把 AI 列为最高优先事项，提出百日七点议程",
+        "excerpt": "要求前沿模型发布前提交安全评估、设单一联邦协调机构，并加强生物与网络防御。",
+        "content": "**公开信内容：** 比尔·盖茨 12 月 3 日向现任及即将上任的美国议员致信，呼吁新一届国会在履职后前 100 天把 AI 作为最高优先事项。七点议程包括：在国会办公室与公共服务中审慎试用 AI；在行政部门设立单一机构统筹联邦 AI 政策；为劳动力市场冲击做准备；要求前沿模型开发商上线前向政府共享安全评估；保护未成年人；加强生物安全与网络安全防御。\n\n**更强的主张：** 盖茨认为部分岗位可能永久消失，主张为再培训提供资金，并调整税收政策以减少以自动化替代人工的激励，同时明确教学是应当保留给人类的工作之一。在模型安全上，他提出对足够强大的模型限制以可移除安全护栏的形式发布，并赋予联邦监管机构执法权；还建议建立由国家层面覆盖的 AI 预警系统，用于更早发现生物与网络攻击，并确保防御方掌握的工具不弱于攻击方。他主张推动国际合作，争取在下一届七国集团峰会前取得进展。\n\n**立场变化：** 一贯主张加快技术推进的盖茨在接受《经济学人》采访时承认，有时放缓发展确有好处，并在信中写明风险已开始浮现。需要注意，这是公开信中的建议，不是法律或约束性承诺；信中未给出模型能力阈值，也未列出百日之外的立法时间表。来源包括 Politico、Axios、《商业内幕》、中央社与 IT168。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 6,
+      "timeAgo": 96,
+      "date": "2026-12-07",
+      "en": {
+        "title": "AI-Native Insurer Antidote Health Raises $200 Million at a $1.2 Billion Valuation",
+        "excerpt": "Flint Capital led a mix of equity and credit; the company sells ACA plans bundled with its own virtual clinicians.",
+        "content": "**The round:** Antidote Health announced on December 3 a $200 million financing combining Series B equity and credit facilities, led by Flint Capital, at a $1.2 billion equity valuation — more than double its Series A valuation earlier in 2026. The company did not disclose the equity-to-credit split. It plans to expand ACA individual and family plans into Texas and Georgia for plan year 2027, add small-group coverage for Texas employers with 2 to 50 workers, and grow in Ohio and Arizona.\n\n**The model:** Antidote is not selling software to insurers; it carries the insurance risk itself and employs its own doctors and nurses for virtual primary care, which is included free and unlimited in nearly all plans. An AI-native platform handles administration and care coordination. The company reports over 400% membership growth in 2025, eightfold revenue growth in 2026 and positive cash flow, though all three figures are company-provided.\n\n**Why it matters:** It tests whether an insurer built on AI from day one can run cheaper than incumbents in a market where benchmark ACA premiums are expected to be 42% higher in 2027 than in 2025. Earlier insurtech entrants often grew quickly and then struggled with medical costs. Caveat: Antidote has published neither premium savings nor independently validated patient outcomes, so the efficiency claim remains unproven. Sources: The Jerusalem Post, FinSMEs, Ctech, Synergen MedTech and AI Brief."
+      },
+      "zh": {
+        "title": "AI 原生保险公司 Antidote Health 融资 2 亿美元，估值 12 亿",
+        "excerpt": "Flint Capital 领投股权加信贷组合；公司自承保 ACA 保险并自建虚拟医疗团队，效率主张尚待验证。",
+        "content": "**融资情况：** Antidote Health 12 月 3 日宣布完成 2 亿美元融资，由 Series B 股权与信贷额度组成，Flint Capital 领投，股权估值 12 亿美元，较 2026 年初 Series A 估值翻番以上。公司未披露股权与信贷的具体比例。资金将用于 2027 计划年度把 ACA 个人与家庭保险扩展到得州和佐治亚州，为得州 2 至 50 人雇主提供团体保障，并继续扩大俄亥俄与亚利桑那业务。\n\n**商业模式：** Antidote 不向保险公司卖软件，而是自己承担保险风险，并雇佣自家医生与护士提供虚拟初级诊疗，几乎所有计划都包含免费且不限次的虚拟问诊；行政与诊疗协同由 AI 原生平台处理。公司称 2025 年新增会员增长超过 400%、2026 年收入增长 8 倍且现金流为正，三项数字均为公司口径。\n\n**为什么值得关注：** 这检验了 AI 原生保险公司能否在 ACA 基准保费预计 2027 年比 2025 年上涨 42% 的市场中比传统保险公司更低成本地运营。早期保险科技公司常快速增长后被医疗成本拖垮。需要注意，Antidote 尚未公布保费节省幅度，也没有独立验证的患者结局数据，效率主张仍未被证明。来源包括《耶路撒冷邮报》、FinSMEs、Ctech、Synergen MedTech 与 AI Brief。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=1200&h=600&fit=crop",
+      "category": "cv",
+      "readTime": 6,
+      "timeAgo": 168,
+      "date": "2026-12-07",
+      "en": {
+        "title": "TU Graz Agents Read the Room: A Semantic Scene Graph Turns Prompts Into Spatially Aware AR Apps",
+        "excerpt": "The WebXR prototype lets coding agents query object identities and spatial relations at generation and runtime.",
+        "content": "**The research:** A TU Graz-led prototype connects a large-language-model coding agent to a live semantic scene graph so that a natural-language prompt can produce a browser-based WebXR app that understands the room it runs in. The graph stores object identities, semantic labels, spatial relations and bindings to IoT devices, and the agent can query it both while generating code and at runtime. The system targets WebXR and three.js.\n\n**Results:** The paper, submitted to arXiv on November 27 and covered on December 6, reports a study with 10 participants producing 40 applications. Participants needed a median of two prompts, and expert ratings marked most applications successful.\n\n**Why it matters:** The design addresses a concrete gap: coding agents can write plausible code but usually have no structured representation of the physical environment their application must act in. Giving the agent named objects and explicit relationships is more testable than asking it to infer spatial facts from a vague prompt, and runtime access lets an app react when the environment changes. The same pattern applies to robotics and smart-home tooling.\n\n**Limits:** This is a research prototype, not a production framework. The abstract does not report a baseline, uncertainty intervals, participant experience or task difficulty, and does not define the success measure. It also leaves open how the scene graph is kept accurate as a room changes, how stale context is detected, and what safety controls apply. Sources: arXiv paper 2611.37505, with independent summaries from New Runtime and the AIDaily aggregator citing AlphaSignal."
+      },
+      "zh": {
+        "title": "格拉茨工业大学让编码智能体读懂房间：语义场景图生成空间感知 AR 应用",
+        "excerpt": "智能体在生成与运行时查询物体身份、空间关系和物联网绑定；10 人 40 个应用的原型研究。",
+        "content": "**研究内容：** 格拉茨工业大学团队主导的原型把大语言模型编码智能体连接到实时语义场景图，让自然语言提示生成能理解所处房间的浏览器端 WebXR 应用。场景图存储物体身份、语义标签、空间关系以及物联网设备绑定，智能体在代码生成阶段和运行时都可查询。系统目标平台为 WebXR 与 three.js。\n\n**结果：** 论文于 11 月 27 日提交至 arXiv，12 月 6 日被媒体报道。研究包含 10 名参与者、40 个应用，参与者生成应用所需提示词的中位数为 2 条，专家评分认为其中大多数应用成功。\n\n**价值：** 该设计针对一个具体缺口：编码智能体能写出看似合理的代码，却通常缺少应用所处物理环境的结构化表示。给智能体带名称的物体与明确关系，比让它从模糊提示中猜空间事实更可验证；运行时访问场景图也让应用能对环境变化作出反应。同样的思路可用于机器人和智能家居工具链。\n\n**局限：** 这是研究原型而非生产框架。论文摘要未给出基线、不确定性区间、参与者经验或任务难度，也未定义成功判据；场景图如何在房间变化时保持准确、如何识别过期上下文、有哪些安全控制，均未说明。来源包括 arXiv 论文 2611.37505，以及 New Runtime 与 AIDaily 援引 AlphaSignal 的独立摘要。"
+      }
+    }
+  ]
+}
