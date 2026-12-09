@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop",
+    "category": "business",
+    "readTime": 9,
+    "timeAgo": 5,
+    "date": "2026-12-10",
+    "en": {
+      "title": "Google Opens Gemini Agent Globally and Gives AI Coworkers Their Own Inboxes",
+      "excerpt": "Team minis get verified Workspace accounts, email addresses and audit trails, while the agent can route tasks to Claude or, next week, OpenAI models.",
+      "content": "**What shipped:** On December 9 Google began global rollout of its Gemini agent for businesses. The agent runs continuously in the cloud, keeps a shared memory and skills, and can be invoked from Workspace, the web, mobile, CLI, Slack and other tools. It connects to Microsoft 365, SharePoint, Teams, Salesforce, ServiceNow, Jira, BigQuery and Slack through native integrations and MCP.\n\n**Coworker agents:** Alongside it, Google introduced minis: personal minis act only for their owner; team minis get a verified corporate identity, a dedicated email address such as name@agents.yourcompany.com, Drive storage, Calendar and a cloud computer. They start with zero access to private mail or files and are onboarded like new hires by sharing specific folders or threads. Each has a human owner, an agent badge, registry tracking, least-privilege access and approval gates before sensitive actions. Logitech is giving early minis their own inboxes and seats in team chats.\n\n**Model choice:** Administrators can add Anthropic Claude Opus 5.5 and Sonnet 5.5 now, with OpenAI models in preview next week. The agent selects a model per task. Google also announced more than 20 open-standard partner integrations and 12-9 availability of Salesforce Data 360, Slack and Tableau connectors.\n\n**Caveats:** Personal and team minis are in preview, rolling out over roughly ten days, with multi-user collaboration following in waves. Productivity examples come from Google and named early customers, not an independent benchmark. Google says it will be the only hyperscaler offering all three leading closed frontier models on one platform; that is a company claim."
+    },
+    "zh": {
+      "title": "谷歌全球开放 Gemini 企业智能体，AI 同事拥有独立邮箱",
+      "excerpt": "团队版 minis 获独立企业身份、邮箱与审计记录；智能体可调用 Claude，下周预览接入 OpenAI 模型。",
+      "content": "**发布内容：** 12 月 9 日，谷歌面向全球企业推出 Gemini 智能体。该智能体在云端持续运行，共享记忆与技能，可从 Workspace、网页、移动端、命令行、Slack 等入口调用，并通过原生集成和 MCP 连接 Microsoft 365、SharePoint、Teams、Salesforce、ServiceNow、Jira、BigQuery 等系统。\n\n**数字同事：** 同步推出的 minis 分两类：个人版仅代表本人工作；团队版拥有经过验证的企业身份、独立邮箱地址（形如 name@agents.yourcompany.com）、Drive 存储、日历与云端计算机。团队版默认无权访问私人邮件和文件，需要像新同事一样由人共享指定文件夹或邮件线程。每个 mini 都有人类负责人、智能体标识、注册表跟踪、最小权限和敏感操作前的人工审批。罗技已给早期 minis 配独立邮箱并拉进团队群聊。\n\n**模型选择：** 管理员现在即可加入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周以预览形式接入，智能体按任务自动挑选模型。谷歌同时宣布 20 多项开放标准伙伴集成，Salesforce Data 360、Slack 与 Tableau 于 12 月 9 日可用。\n\n**口径提示：** 个人版与团队版均处预览阶段，约十天内分批开放，多人协作功能后续陆续上线。效率案例来自谷歌及具名早期客户，并非独立基准测试。谷歌称这将是唯一在同一平台提供三大闭源前沿模型的超大规模云厂商，属公司口径。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 9,
+      "timeAgo": 20,
+      "date": "2026-12-10",
+      "en": {
+        "title": "EU Names AWS and Azure First Cloud Gatekeepers Under the Digital Markets Act",
+        "excerpt": "The European Commission gave Amazon and Microsoft six months to comply; both companies dispute the designation, which is not itself a finding of illegal conduct.",
+        "content": "**Decision:** On December 8 the European Commission designated Amazon, for AWS, and Microsoft, for Azure, as the first cloud computing gatekeepers under the Digital Markets Act. The investigations began on November 18 2025 and the Commission communicated its preliminary view on June 25 2026.\n\n**Reasoning:** The Commission finds the two are the largest cloud providers in the EU, have held a durable leading position for nearly two decades, and create strong dependence through proprietary technical features that make switching hard. It says large AI investments reinforce that structural position. It used the qualitative designation route rather than automatic quantitative thresholds.\n\n**Obligations:** Both have six months to meet applicable DMA duties, including bans on self-preferencing and requirements to ensure interoperability. Infringement can draw fines up to 10 percent of worldwide annual turnover, rising to 20 percent for repeated violations. The Commission says additional interoperability obligations for cloud services are still being assessed.\n\n**Reactions and limits:** Amazon says the decision is wrong in fact and law and will challenge it; Microsoft says ignoring Google Cloud risks distorting competition. Designation is a regulatory status, not a guilty finding, and both court and investigation procedures remain open."
+      },
+      "zh": {
+        "title": "欧盟首次将 AWS 与 Azure 列为云计算守门人",
+        "excerpt": "欧委会要求两家公司六个月内合规；两家均提出异议，认定本身不等于违法判定。",
+        "content": "**认定：** 12 月 8 日，欧盟委员会根据《数字市场法》将亚马逊（AWS）与微软（Azure）认定为云计算服务领域首批守门人。相关调查始于 2025 年 11 月 18 日，欧委会于 2026 年 6 月 25 日通报初步结论。\n\n**依据：** 欧委会认为两家是欧盟最大的云服务商，近二十年保持领先，专有技术造成较强依赖与高转换成本；在 AI 服务上的大规模投资进一步强化这一结构。此次走的是定性认定路径，而非营业额与用户数自动门槛。\n\n**义务：** 两家公司有六个月时间满足禁止自我优待、确保互操作性等义务。违规最高可处全球年营业额 10% 罚款，重复违规可至 20%。针对云服务的额外互操作性义务仍在独立评估，尚未确定。\n\n**异议与边界：** 亚马逊称决定在事实与法律上均有误并将提起诉讼；微软认为忽视谷歌云影响力可能扭曲竞争。守门人认定是监管身份，不等于已判定违法，后续仍有上诉与调查程序。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 8,
+      "timeAgo": 24,
+      "date": "2026-12-10",
+      "en": {
+        "title": "New York Times Sues Musk AI Unit Over Grok Training Data",
+        "excerpt": "The complaint in San Francisco federal court seeks billions in damages and alleges both training-time copying and verbatim recitation at inference time.",
+        "content": "**The case:** On December 7 the New York Times filed suit in San Francisco federal court against SpaceX Super Intelligence, the Musk company now named in court papers, alleging it used millions of copyrighted articles without permission to train Grok. The complaint seeks billions of dollars in damages.\n\n**Two theories:** The Times says Grok recites its content verbatim, closely summarizes articles and mimics its expressive style, and that SpaceXSI promoted Grok as a news source, diverting traffic from the publisher. Coverage of the 41-page complaint also describes claims about retrieval-augmented generation displaying paywalled text at query time, a separate legal question from training.\n\n**Context:** This is the first US newspaper suit against SpaceXSI over AI training. The Times sued Microsoft and OpenAI in 2023; that case continues and OpenAI denies wrongdoing. Anthropic settled a separate authors class action for 1.5 billion dollars last year without admitting fault. The Trump administration has filed a brief supporting OpenAI in the earlier case.\n\n**Caveats:** Everything in the complaint is an allegation; no court has ruled and SpaceXSI had not made a substantive response at publication. Examples of recitation were selected by the plaintiff and do not establish typical behaviour."
+      },
+      "zh": {
+        "title": "纽约时报起诉马斯克旗下 AI 公司，指 Grok 训练数据侵权",
+        "excerpt": "诉状在旧金山联邦法院寻求数十亿美元赔偿，同时追问训练复制与检索展示两类问题。",
+        "content": "**案件：** 12 月 7 日，《纽约时报》在旧金山联邦法院起诉 SpaceX Super Intelligence，指控其未经许可使用数百万篇受版权保护文章训练 Grok，并寻求数十亿美元赔偿。\n\n**两类主张：** 时报称 Grok 会逐字复述其内容、高度贴近原文概括并模仿行文风格，而被告还推广 Grok 作为新闻来源，分流网站流量。对 41 页诉状的报道还提到，检索增强生成环节会抓取并展示付费内容，这与训练阶段的复制是两个独立法律问题。\n\n**背景：** 这是美国新闻机构首次就 AI 训练问题起诉该马斯克旗下公司。时报 2023 年已起诉微软与 OpenAI，该案仍在审理，OpenAI 否认指控。Anthropic 去年以 15 亿美元和解另一起作者集体诉讼，未承认过错。美国政府已在旧案中提交支持 OpenAI 的法庭意见。\n\n**口径提示：** 诉状内容均为原告指控，法院尚未裁决，被告发稿前未作实质回应；复述案例由原告选取，不代表日常交互的普遍表现。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1639322537504-6427a16b0a28?w=600&h=400&fit=crop",
+      "category": "cv",
+      "readTime": 8,
+      "timeAgo": 22,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Tencent Releases Hy3D PolyGen 3.0 to Generate Quad-Mesh Low-Poly Models in 15 Seconds",
+        "excerpt": "The topology model raises spatial precision to 4K and the face cap to 60,000, targeting assets that can go straight into game engines.",
+        "content": "**What shipped:** On December 9 Tencent Hunyuan 3D released Hy3D PolyGen 3.0, a topology model available in flagship and flash versions. Tencent says the flash version can produce a native quad-face low-poly model in as little as 15 seconds, with the flagship taking about 30 seconds.\n\n**Technical changes:** Geometric precision rises from 1024 levels per axis to 4096, which Tencent says expands available vertex positions 64-fold. The face ceiling goes from 20,000 to 60,000, and generated meshes automatically split components and optimise edge flow. In five published cases the quad-face ratio exceeded 80 percent, averaging 88.6 percent against 58.7 percent for the previous model.\n\n**Two input paths:** Users can upload a concept image for image-to-low-poly generation, or upload a sculpted or scanned high-poly model with a target face count for retopology. The models are live on Tencent Games platform LAP, Miora, WorkRally, Tencent Cloud TokenHub and the ADP agent platform.\n\n**Caveats:** Speed, precision and quad-ratio figures are Tencent measurements from its own cases. Independent evaluation of whether the output is production-ready across arbitrary art styles was not available."
+      },
+      "zh": {
+        "title": "腾讯混元发布 Hy3D PolyGen 3.0：15 秒直出四边面低模",
+        "excerpt": "几何精度升至 4K、面数上限提至 6 万，目标是可直接进入引擎的资产。",
+        "content": "**发布内容：** 12 月 9 日，腾讯混元 3D 发布智能拓扑模型 Hy3D PolyGen 3.0，分旗舰版与 flash 版。腾讯称 flash 版最快 15 秒即可生成原生四边面中低模，旗舰版约 30 秒交付终版资产。\n\n**技术升级：** 几何空间精度由每轴 1024 级提升到 4096 级，官方称可用顶点位置增至 64 倍；面数上限从 2 万提至 6 万，生成低模自动拆分组件并优化边线走向。五组案例中四边面占比全部超过 80%，平均 88.6%，旧版平均 58.7%。\n\n**两条链路：** 可上传概念图一键生成可旋转低模，也可上传雕刻或扫描高模并设定目标面数完成重拓扑。模型已上线腾讯游戏 LAP、Miora、WorkRally、腾讯云 TokenHub 与智能体开发平台 ADP。\n\n**口径提示：** 速度、精度与四边面占比均为腾讯自测案例数据；发稿时没有针对任意美术风格是否达到生产可用的独立评测。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 8,
+      "timeAgo": 26,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Fully Implantable Mandarin Speech Brain-Computer Interface Enters Registered Trial",
+        "excerpt": "NeuroXess and Huashan Hospital began a GCP trial for severe speech impairment, reporting 94.7 percent real-time Mandarin decoding without LLM assistance.",
+        "content": "**Trial start:** NeuroXess says its implantable brain-computer interface speech restoration system has begun a GCP registered clinical trial at Huashan Hospital affiliated with Fudan University. The trial is led by Mao Ying and involves hospitals in Shanghai, Jiangxi, Jiangsu and Tianjin, with data intended for a Class III medical device registration filing in China.\n\n**Target condition:** The system addresses severe speech impairment caused by stroke or ALS. Estimates cited put China's stroke-related severe speech impairment population at about eight million. It records neural signals tied to intended articulation and decodes them into speech output.\n\n**Design and results:** The device is fully implantable with no transcutaneous leads, an internal battery and wireless charging. A layered algorithm handles articulation-intent detection, syllable and tone decoding, and language-model assisted correction. The company says latest interim research reaches 94.7 percent real-time Mandarin decoding accuracy and 112 characters per minute without LLM assistance, and that Shanghai and Fuzhou participants held cross-region silent conversation. Earlier peer-reviewed work in Science Advances reported 71.2 percent and 49.6 characters per minute.\n\n**Caveats:** Performance figures are company-disclosed interim research, not trial endpoints. The registered trial is still evaluating safety and efficacy; the product is not approved for market."
+      },
+      "zh": {
+        "title": "国产全植入言语脑机接口进入注册临床",
+        "excerpt": "脑虎科技与华山医院启动 GCP 试验，披露无需大模型辅助的汉语实时解码准确率 94.7%。",
+        "content": "**试验启动：** 脑虎科技宣布其植入式脑机接口言语功能代偿系统在复旦大学附属华山医院启动 GCP 注册临床试验，由毛颖教授团队主导，联合上海、江西、江苏、天津等地医院，数据将用于国内三类医疗器械注册申报。\n\n**适用人群：** 系统面向脑卒中、渐冻症等导致的严重言语功能障碍。报道引用的估算显示，国内脑卒中所致严重言语功能障碍患者约 800 万。系统采集主动尝试说话时的构音相关神经信号并解码为语言输出。\n\n**设计与结果：** 系统全植入、体表无经皮连接线，配内置电池与无线充电。算法分构音意图识别、音节与声调解码、语言模型辅助处理三层。公司称最新阶段性研究在无需大模型辅助解码时，实时汉语准确率达 94.7%、速率 112 字每分钟，并实现上海与福州两地受试者跨地域实时静默对话。此前发表于《科学进展》的同行评议研究为 71.2% 与 49.6 字每分钟。\n\n**口径提示：** 性能数字为公司披露的阶段性研究，不是注册临床终点。试验仍在评价安全性与有效性，产品尚未获批上市。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 8,
+      "timeAgo": 25,
+      "date": "2026-12-10",
+      "en": {
+        "title": "AI Agents plus Atomic Model Yield 12 Experimentally Verified Superconductors up to 16.8 K",
+        "excerpt": "A Renmin University and CAS Institute of Physics team says it set a public record for AI-assisted superconductor discovery, with full data still to be published.",
+        "content": "**Result:** A team from Renmin University's Gaoling School of Artificial Intelligence, led by Huang Wenbing, together with Jin Shifeng's group at the Institute of Physics of the Chinese Academy of Sciences, reports 12 previously unreported superconducting compositions verified by real synthesis and measurement. The highest measured critical temperature is 16.8 K.\n\n**Method:** The workflow combines a large language model for literature reasoning, retrieval and task planning with an atomic-scale model for property prediction, stability assessment and crystal structure generation. Researchers then select candidates and run synthesis and measurement, forming a closed loop from prediction to experimental verification.\n\n**Comparison:** Representative earlier AI-assisted superconductor studies verified new materials with a highest measured critical temperature around 9 K. An earlier ElementsClaw effort from the same academic ecosystem screened about 2.4 million crystals in 28 GPU hours and verified four new superconductors, with a top temperature of 6.5 K.\n\n**Caveats:** The team says technical details and complete experimental data will be published in a later paper, so this specific 12-material result has not yet appeared in a peer-reviewed paper. Temperature is measured under ambient pressure according to the team's report."
+      },
+      "zh": {
+        "title": "人大高瓴团队用 AI 实验验证 12 种新超导材料",
+        "excerpt": "团队称最高临界温度 16.8 K，刷新 AI 辅助超导发现的公开实验纪录，完整数据待发表。",
+        "content": "**结果：** 中国人民大学高瓴人工智能学院黄文炳团队联合中国科学院物理研究所金士锋团队，累计通过真实合成与测量验证了 12 种此前未报道具有超导性的材料配方，最高实测临界温度 16.8 K。\n\n**方法：** 团队将大语言模型的知识推理、文献检索与任务规划能力，和原子大模型的性质预测、稳定性评估与晶体结构生成能力结合，由研究人员筛选候选并开展实验，形成从 AI 预测到合成验证的完整闭环。\n\n**对照：** 此前有代表性的 AI 辅助超导发现研究中，经真实实验验证的新材料最高实测临界温度约 9 K。同一学术生态早期的 ElementsClaw 工作曾用 28 GPU 小时筛选约 240 万种晶体并验证 4 种新材料，最高 6.5 K。\n\n**口径提示：** 团队表示技术细节与完整实验数据将在后续论文系统发表，本次 12 种材料的结果尚无同行评议论文；据团队报告，温度是在常压下测得。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 8,
+      "timeAgo": 27,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Galbot Reports One Million Hours of Autonomous Industrial Robot Operation",
+        "excerpt": "The Chinese robotics company disclosed 500 industrial scenarios and a 99 percent stable delivery rate at its 2026 ecosystem conference.",
+        "content": "**Disclosure:** At its 2026 global ecosystem conference on December 9, Galbot said its industrial robots have accumulated one million hours of fully autonomous operation across 500 industrial scenarios, with a 99 percent stable delivery rate. It also showed the Galbot ET1 service robot and its first full-size humanoid.\n\n**Technology stack:** Founder and CTO Wang He described the AstraBrain system, including a World Action Model for cross-embodiment generalisation, an adaptive real-machine reinforcement learning algorithm said to cut dance tuning from weeks to under ten minutes, and RoboPSer dexterous manipulation. The company reports 98 percent success across 500 real-machine pen-spinning tests in ten task types.\n\n**Deployment data:** The new Galbot Store Plus+ kiosk product is deployed in more than 230 locations across 60 Chinese cities. The company cites one store with over 10,000 holiday visits and 150,000 yuan of revenue in seven days. Counterpoint Research data cited at the conference puts global humanoid shipments above 16,000 units in the third quarter of 2026 and above 38,000 in the first three quarters, with Galbot at 5 percent, fifth place.\n\n**Caveats:** Hours, scenario count, delivery rate and store revenue are company-reported, with no published counting method or disclosure of human intervention. Shipment figures measure units shipped, not verified deployments."
+      },
+      "zh": {
+        "title": "银河通用披露工业机器人累计自主作业 100 万小时",
+        "excerpt": "公司在生态大会报告 500 个工业场景与 99% 稳定交付率，同时首秀全尺寸人形机器人。",
+        "content": "**披露内容：** 12 月 9 日，银河通用在 2026 全球生态大会上表示，其工业机器人累计全自主作业时长达 100 万小时，落地 500 个工业场景，稳定交付率 99%。大会还展示银河星仔 Galbot ET1，并首次揭晓新一代全尺寸人形机器人。\n\n**技术体系：** 创始人兼 CTO 王鹤介绍银河星脑 AstraBrain，包括面向跨本体泛化的世界动作模型、可将复杂舞蹈调试周期从数周缩短到十分钟内的跨本体自适应真机强化学习算法，以及灵巧操作技术 RoboPSer。公司称十项转笔任务累计 500 次真机测试平均成功率 98%。\n\n**落地数据：** 新一代银河太空舱已覆盖全国 60 座城市、230 多个点位；公司援引单店国庆访问人数破万、7 天流水超 15 万元。大会引用的 Counterpoint 数据显示，2026 年三季度全球人形机器人出货超 1.6 万台，前三季度累计超 3.8 万台，银河通用以 5% 份额位列第五。\n\n**口径提示：** 作业时长、场景数、交付率与门店流水均为公司自报，未披露统计方法与是否含人工介入；出货量为发货口径，不等于实际部署。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 7,
+      "timeAgo": 23,
+      "date": "2026-12-10",
+      "en": {
+        "title": "NVIDIA Lets Partners Build Bigger RTX Spark Desktops for Always-On Local Agents",
+        "excerpt": "The 140-watt chip stays the same; larger chassis are meant to fit quiet fans and sustain performance for long-running local inference.",
+        "content": "**What changed:** On December 9 NVIDIA told TechPowerUp and other outlets that OEM partners are not limited to NUC-sized enclosures for RTX Spark desktops. Cases can grow to roughly the size of Valve's Steam Machine. This is a response to press questions, not a new product launch; RTX Spark was introduced at Computex 2026.\n\n**Hardware:** Current first-wave designs from Asus, MSI, Dell and Mechanical Revolution are about 150 mm square with the SoC locked at 140 W. RTX Spark combines a TSMC 3 nm Grace CPU using Arm v9.2, with 10 Cortex-X925 and 10 Cortex-A725 cores, and a Blackwell RTX GPU with up to 48 SMs and 6,144 CUDA cores. NVIDIA cites 1 petaflop of FP4 AI compute and up to 128 GB of unified memory.\n\n**Why size matters:** A larger case leaves room for 80 mm or 120 mm replaceable quiet fans, improving sustained clock behaviour and noise during long local agent or inference runs. Reports differ on local model scale: NVIDIA material is cited for a 120-billion-parameter model with one-million-token context, while some media say 200-billion-class models.\n\n**Caveats:** Enlarging the chassis does not change memory capacity or peak compute. The 1 petaflop and model-size figures are vendor specifications and media restatements, not independent benchmarks."
+      },
+      "zh": {
+        "title": "英伟达松绑 RTX Spark 桌面机尺寸，为常驻本地智能体留散热余量",
+        "excerpt": "芯片规格不变，放大的机箱主要为容纳静音风扇并提升长时间推理的稳定性。",
+        "content": "**变化：** 12 月 9 日，英伟达回应 TechPowerUp 等媒体提问时表示，OEM 厂商不必把 RTX Spark 桌面机局限在 NUC 大小，机箱可做到接近 Valve Steam Machine 的体积。这是对媒体提问的回应，不是新品发布；RTX Spark 于 2026 年 Computex 首次推出。\n\n**硬件：** 华硕、微星、戴尔与机械革命的首批机型约为 150 毫米见方，SoC 功耗锁定 140 瓦。RTX Spark 由台积电 3 纳米工艺的 Grace CPU（Arm v9.2，10 个 Cortex-X925 加 10 个 Cortex-A725）与 Blackwell 架构 RTX GPU（最多 48 组 SM、6144 个 CUDA 核心）组成。英伟达给出 FP4 算力 1 petaflop、统一内存最高 128GB。\n\n**尺寸意义：** 更大机箱可容纳 80 或 120 毫米可更换静音风扇，在长时间挂机智能体或推理任务中改善持续性能与噪音。媒体对可运行模型规模口径不一：英伟达资料被引为 1200 亿参数、百万 token 上下文，部分报道则称 2000 亿参数级别。\n\n**口径提示：** 机箱变大不改变内存容量与峰值算力；1 petaflop 与模型规模均为厂商规格和媒体转述，不是独立实测。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 8,
+      "timeAgo": 30,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Microsoft Open-Sources Sico-GUI, a Qwen3.5-Based Model That Drives Android Screens",
+        "excerpt": "Four MIT-licensed models from 0.8B to 9B keep prompts and screenshots on device, but the best one completes 61.5 percent of AndroidWorld tasks.",
+        "content": "**Release:** In early December Microsoft released Sico-GUI, a family of local GUI agents for Android in 0.8B, 2B, 4B and 9B sizes. The models are fine-tuned from Alibaba's Qwen3.5 rather than Microsoft's own Phi Silica or MAI, and are published on Hugging Face under MIT licence, subject to the base model terms.\n\n**How it works:** The model takes an instruction, interaction history and a screen capture, then emits structured actions such as tap, scroll, type and answer. Prompts and screenshots stay on the device. The training loop, described as data-model co-evolution, turns successful trajectories into new tasks and training data, including correction tasks for failures. Microsoft reports 149,400 training samples after seven rounds, using eight H20 GPUs for about 1.5 days.\n\n**Benchmark:** On AndroidWorld, which covers 116 tasks across 20 apps, the 9B model rose from 45.4 percent to 61.5 percent success, the 4B from 37.4 to 54.3 percent, and the 2B from 12.1 to 41.1 percent. The 0.8B model reports 29.0 percent against a 12.4 percent base.\n\n**Caveats:** These are simulated-environment results; Microsoft has not reported real-device testing. The models are not installable Android apps, require extra setup, and still suffer misreads, accumulated multi-step errors and false completion reports. The company advises human supervision."
+      },
+      "zh": {
+        "title": "微软开源 Sico-GUI：基于 Qwen3.5 的端侧安卓操作模型",
+        "excerpt": "四款 MIT 许可模型本地处理截图与指令，9B 在 AndroidWorld 完成 61.5% 任务。",
+        "content": "**发布：** 12 月初微软发布 Sico-GUI 本地 GUI 智能体家族，含 0.8B、2B、4B 与 9B 四种规格。底座不是微软自家的 Phi Silica 或 MAI，而是阿里 Qwen3.5；模型在 Hugging Face 以 MIT 协议开放，同时需遵循底座模型授权条款。\n\n**工作方式：** 模型接收指令、历史轨迹与实时截图，输出点击、滑动、输入、跳转或回答等结构化动作，提示词与截图均留在设备侧。训练采用数据与模型共进化：成功轨迹被转为新任务与训练数据，错误处则生成纠错任务。微软称七轮迭代后训练样本达 149400 条，用 8 张 H20 训练约 1.5 天。\n\n**基准结果：** 在覆盖 20 款应用、116 项任务的 AndroidWorld 中，9B 版本成功率由 45.4% 升至 61.5%，4B 由 37.4% 升至 54.3%，2B 由 12.1% 升至 41.1%；0.8B 为 29.0%，底座为 12.4%。\n\n**口径提示：** 结果来自虚拟环境，微软未报告真机测试。这些模型不是可直接安装的安卓应用，需额外配置；仍存在画面误读、多步误差累积与任务未完成却误报的情况，官方建议人工监督部署。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 8,
+      "timeAgo": 28,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Colossal-AI Maker Luchen Tech Raises at a 7.1 Billion Yuan Valuation",
+        "excerpt": "Eleven investors including OPPO back a domestic-chip AI infrastructure strategy focused on model and token factories.",
+        "content": "**Round:** Luchen Tech, also known as HPC-AI Tech, announced a new financing round with a post-money valuation of 7.1 billion yuan, reported on December 8 and 9. Eleven institutions participated, including OPPO, Sinnet and ChineseAll. The company describes the round as B+. The amount raised was not disclosed.\n\n**Business:** Founded in 2021, Luchen develops the open-source distributed training framework Colossal-AI and the open video model Open-Sora. It says the new capital will go toward AI infrastructure based on domestic chips, described as a model factory and a token factory, aimed at improving training and inference efficiency on domestic hardware and supplying private models and tokens.\n\n**Track record:** Founder You Yang is a computer science professor at the National University of Singapore. Prior investors include Sequoia China, Sinovation Ventures, Lanchi Ventures and others across eight rounds. In an August interview You said the company's peak daily token output had approached one trillion.\n\n**Caveats:** Valuation and investor list come from the company announcement and media reports. No audited revenue or customer contract data accompanied the announcement, and the daily token figure is a founder statement, not an independently verified volume measure."
+      },
+      "zh": {
+        "title": "潞晨科技完成新一轮融资，投后估值 71 亿元",
+        "excerpt": "OPPO、光环新网等 11 家机构参投，资金投向基于国产芯片的模型工厂与 Token 工厂。",
+        "content": "**融资：** 潞晨科技（HPC-AI Tech）宣布完成新一轮融资，投后估值 71 亿元人民币，消息于 12 月 8 日至 9 日披露。共有 11 家机构参投，包括 OPPO、光环新网、中文在线；公司将其称为 B+ 轮，融资金额未披露。\n\n**业务：** 公司成立于 2021 年，是开源分布式训练框架 Colossal-AI 与开源视频模型 Open-Sora 的开发主体。融资后将专注基于国产芯片的 AI 基础设施，即模型工厂与 Token 工厂，提升国产算力平台上的训练与推理效率，提供私有模型与 Token 供给。\n\n**背景：** 创始人尤洋是新加坡国立大学计算机系教授，此前八轮融资的投资方包括红杉中国、创新工场、蓝驰创投等。尤洋今年 8 月接受采访时称，公司单日最高 Token 输出已接近万亿。\n\n**口径提示：** 估值与投资方来自公司公告及媒体报道，未同时披露经审计收入或客户合同数据；单日万亿 Token 为创始人表述，不是独立核验的业务量指标。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1617791160536-598cf32026fb?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 9,
+      "timeAgo": 29,
+      "date": "2026-12-10",
+      "en": {
+        "title": "Kunlun Wanwei Unifies Speech, Music and Sound Effects in SkyAudio",
+        "excerpt": "The model covers 74 editing functions and 400-plus languages, and the company open-sources a 2,220-sample audio editing benchmark.",
+        "content": "**Release:** On December 9 Kunlun Wanwei released SkyAudio, which it calls the first model unifying audio understanding, generation and editing. Speech, music, sound effects and ambience share one representation. Text prompts can specify dialogue, emotion and timed sound events to produce a complete soundscape; a single speech generation runs up to five minutes.\n\n**Editing:** The model lists 74 editing functions across signal and space, soundscape and effects, music, speech, and structure and timing. Inputs allow one source audio plus up to three references. Editing is designed to change only the named portion while preserving speaker identity and surrounding audio. It supports more than 400 languages and language variants and 26 Chinese dialects.\n\n**Evaluation:** Using the Hugging Face Open TTS Leaderboard protocol, the company reports 0.66 percent English word error rate, 0.46 percent Chinese character error rate and 0.56 percent average on Seed-TTS, plus 2.32 percent average transcription error on nine-language CV3-Eval. On MMAE it reports instruction following 50.61 percent, content consistency 84.56 percent and strict all-criteria 10.40 percent. It also open-sourced SkyAudio-EditBench with 74 tasks and 2,220 samples, where it passes 90.32 percent.\n\n**Caveats:** All scores are company-reported and several come from its own benchmark. A video dubbing pipeline evaluated internally on 1,254 lines reported 99.3 percent of line onsets within 0.2 seconds. Independent replication had not been published at press time."
+      },
+      "zh": {
+        "title": "昆仑万维发布 SkyAudio：语音、音乐与音效统一建模",
+        "excerpt": "覆盖 74 种编辑功能、400 多种语言，并开源含 2220 个样例的音频编辑基准。",
+        "content": "**发布：** 12 月 9 日，昆仑万维发布 SkyAudio，称其为首个全音频场景理解、生成、编辑一体化模型。语音、音乐、音效与环境声共用一套表示；文字描述可指定对白、情绪与带时间码的声音事件，直接生成完整声景，单次语音最长支持 5 分钟。\n\n**编辑能力：** 模型列出信号与空间、声景与音效、音乐、语音、结构与时序五大类共 74 项编辑功能，输入支持 1 段源音频与最多 3 段参考音频，目标是只改被点名部分、保留说话人音色与其余内容。语音生成覆盖 400 多种语言及语言变体、26 种中文方言。\n\n**评测：** 按 Hugging Face Open TTS 协议，公司报告 Seed-TTS 英文词错率 0.66%、中文字错率 0.46%、双语平均 0.56%，九语种 CV3-Eval 平均转写错误率 2.32%。MMAE 上指令遵循 50.61%、内容一致性 84.56%、严格全项达标 10.40%。同时开源 SkyAudio-EditBench，含 74 项任务、2220 个样例，通过率 90.32%。\n\n**口径提示：** 上述成绩均为公司披露，部分来自其自建基准。视频配音链路的内部评测覆盖 1254 句，99.3% 的台词起始时间与原片相差不超过 0.2 秒；发稿时尚无独立复现结果。"
+      }
+    }
+  ]
+}
