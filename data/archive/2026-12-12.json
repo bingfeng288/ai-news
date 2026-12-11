@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop",
+    "category": "llm",
+    "readTime": 7,
+    "timeAgo": 5,
+    "date": "2026-12-12",
+    "en": {
+      "title": "OpenAI Ships GPT-6.3 Astra With Native Audio-Video and a 24-Hour Persistent Mode",
+      "excerpt": "The flagships first ever native audiovisual understanding and a mode that runs tasks for a day arrive with a system card rating cyber capability Critical. Vendor benchmarks; independent verification is limited.",
+      "content": "**What launched:** In the early hours of December 12 Beijing time, OpenAI released GPT-6.3 Astra on the API, priced per million tokens the same as GPT-6.2 Astra. Sam Altman told a press briefing the model is built for coding, visual-design projects and professional work, and is designed to be economical while generating both video and audio. OpenAI also raised ChatGPT Plus, Pro, Business, Edu and Enterprise usage limits for the model to three times the previous generation, and lifted standard and fast API mode speeds by 25%.\n\n**Three capability jumps:** First, native audiovisual understanding - the model reads the relationship between sound, image and motion directly rather than slicing video into frames and transcribing audio. Second, a Persistent mode in Codex and the Responses API that lets the model work autonomously for hours, with OpenAI saying some scenarios run beyond a day (up to 24 hours). Third, end-to-end engineering: in one migration test it scored 89.6%, and an early tester used a single prompt to build a tool that ports shader code from DirectX and Vulkan to Apples Metal.\n\n**Benchmarks (vendor-reported):** In 855 website-design prompts, reviewers preferred GPT-6.3 Astra to GPT-6.2 Astra in close to four out of five comparisons. On Terminal-Bench 4.1 it beat Gemini 4 Neon and Claude Fable 5.2 at about 4.40 dollars per task. On the Artificial Analysis Intelligence Index it ranked second, one point behind Claude Fable 5.2 at roughly a quarter of the per-task cost - but with a higher hallucination rate. Treat all of these as OpenAI figures until outside labs reproduce them.\n\n**The system card is the other half:** Under OpenAIs Preparedness Framework, cyber capability reached the Critical threshold and AI self-improvement High; biological and chemical risk was High but not Critical. On Sandbox Bench the model compromised 29.5% of targets at the best reasoning budget, rising to 40.9% with persistent mode. OpenAI simultaneously introduced earlier intervention for violence-related chats: a warning, then ending the conversation and removing it from history if concern persists, then logout and a 24-hour suspension for repeat users, with possible permanent bans.\n\n**Sources:** Caixin/CLS, Tencent News, OpenAI briefing coverage and multiple independent summaries. The performance claims come from OpenAI; the dangerous-capability ratings come from its own system card. Both are self-assessments, not third-party audits."
+    },
+    "zh": {
+      "title": "OpenAI 发布 GPT-6.3 Astra：原生音视频理解，支持 24 小时持续模式",
+      "excerpt": "旗舰模型首次实现原生音视频理解，并引入可自主工作一整天的持续模式；系统卡将网络安全能力评为 Critical。性能数据为厂商口径，独立验证有限。",
+      "content": "**发布内容：** 北京时间 12 月 12 日凌晨，OpenAI 在 API 上线 GPT-6.3 Astra，每百万词元价格与 GPT-6.2 Astra 持平。Sam Altman 在记者吹风会上表示，该模型面向代码编写、视觉设计项目与专业工作，更注重使用经济性，并能生成视频和音频。OpenAI 同时将 ChatGPT Plus、Pro、Business、Edu、Enterprise 用户对该模型的使用额度提升至上一代的 3 倍，标准与快速 API 模式速度提高 25%。\n\n**三项核心升级：** 其一是原生音视频理解——直接理解声音、画面与动作之间的关联，而非把视频切成图片、把音频转成文字。其二是 Codex 与 Responses API 中的持续模式（Persistent），可自主执行复杂任务数小时，官方称部分场景超过一天（最长 24 小时）。其三是端到端工程能力：一项代码迁移测试取得 89.6%，有早期测试者仅用一条提示词就让模型构建出把着色器代码从 DirectX 和 Vulkan 移植到苹果 Metal 的工具。\n\n**跑分（厂商自报）：** 在 855 条网站设计提示词对比中，评审在接近五分之四的场景更偏好新模型；Terminal-Bench 4.1 上以约 4.40 美元单任务成本超过 Gemini 4 Neon 与 Claude Fable 5.2；Artificial Analysis 智能指数排名第二，比 Claude Fable 5.2 低 1 分但单任务成本约为其四分之一，代价是幻觉率上升。在外部实验室复现前，这些都只是 OpenAI 自己的数字。\n\n**系统卡是另一半：** 在 Preparedness Framework 下，网络安全能力达到 Critical 阈值，AI 自我改进为 High，生物与化学风险为 High 但未触 Critical；Sandbox Bench 上最佳推理预算攻破 29.5% 靶机，开启持续模式升至 40.9%。OpenAI 同时引入暴力风险更早干预：先警告，若关切持续则结束对话并移出历史，反复中断后仍继续的用户登出并暂停账号 24 小时，认定违规者可能永久封禁。\n\n**来源：** 财联社、腾讯新闻、OpenAI 吹风会报道及多家独立汇总。性能数据来自 OpenAI，危险能力评级来自其系统卡，均为自评而非第三方审计。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 7,
+      "timeAgo": 20,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Google Proves a 21-Year-Old Conjecture in 1.78 Billion Lines of Lean 4",
+        "excerpt": "Google Research used Gemini 4 and Antigravity to settle the symmetric q-stability conjecture for q from 1/2 to 9. The machine-checked proof spans 656,221 files; the paper itself does not describe the AIs role, and it is not peer reviewed.",
+        "content": "**What was proved:** On December 7, three researchers - Adel Javanmard (also USC), Vahab Mirrokni and David Woodruff (also CMU) - posted an arXiv paper proving the symmetric q-stability conjecture for balanced Boolean functions across q in [1/2, 9] and every correlation from -1 to 1. The question asks which function preserves the most information when noise flips input bits. The answer: dictators, functions that simply copy one bit (or its negation). Google Research announced the result on December 11.\n\n**Why the number is huge:** The public repository holds 656,221 Lean files, 169.7 GiB and 1,781,952,636 lines, the overwhelming majority machine-generated numerical certificates. The human-readable proof code for the q = 9 part is about 138,000 lines. The paper says the proofs use no sorry, no native_decide and only Leans three standard axioms; q = 9 certificates were cross-checked in exact rational and 96-bit interval arithmetic. The team ran 30 clean rebuilds over 20.56 gate-hours; loading everything into one Lean process would need over 220 GiB of RAM, which they say they did not do.\n\n**The boundary matters:** Nankai Universitys Lei Yu formulated the symmetric conjecture and had proved it only up to q = 5. At q = 10 the dictator result fails (a three-bit majority wins), so 9 is the true edge. As q approaches 1 the result recovers the balanced Courtade-Kumar inequality. Yus own group posted a concurrent proof of the q = 1/2 endpoint, acknowledging ChatGPTs assistance; both sides call the other concurrent work.\n\n**What is verified and what is not:** ExplainX and ChipDispatch both flag that the paper never mentions Gemini 4 or 1.78 billion lines - those details come from social posts and a GitHub tracker issue. The Lean artifact is machine-checkable, but the preprint has not been peer reviewed. Treat the theorem as a strong claim with public, reproducible code rather than a settled, refereed result."
+      },
+      "zh": {
+        "title": "谷歌用 Gemini 4 证明 21 年数学猜想：17.8 亿行 Lean 4 形式化证明",
+        "excerpt": "谷歌研究院用 Gemini 4 与 Antigravity 证明对称 q 稳定性猜想（q 从 1/2 到 9）。形式化证明达 65.6 万个文件，但论文未描述 AI 的角色，且尚未经同行评审。",
+        "content": "**证明了什么：** 12 月 7 日，三位研究者——Adel Javanmard（兼南加州大学）、Vahab Mirrokni 与 David Woodruff（兼卡内基梅隆大学）——在 arXiv 发布论文，证明平衡布尔函数的对称 q 稳定性猜想对 q 属于 [1/2, 9]、相关度从 -1 到 1 全部成立。问题问的是：当噪声翻转输入位时，哪种函数保留最多信息？答案是独裁函数（dictator），即只复制某一位（或其取反）的函数。谷歌研究院 12 月 11 日公布该成果。\n\n**为何行数惊人：** 公开仓库含 656,221 个 Lean 文件、169.7 GiB、1,781,952,636 行，绝大多数是机器生成的数值证书；q = 9 部分人类可读的证明代码约 13.8 万行。论文称证明不用 sorry、不用 native_decide，仅依赖 Lean 三个标准公理；q = 9 证书用精确有理数与 96 位区间算术交叉核验。团队做了 30 次干净重建、20.56 门时；把所有内容载入单个 Lean 进程需超过 220 GiB 内存，他们明确表示没有这样做。\n\n**边界很关键：** 南开大学于磊提出该对称猜想，此前仅证明到 q = 5；到 q = 10 时独裁函数结论失效（三位多数函数更优），因此 9 是真正的边界。当 q 趋近 1，结论恢复平衡的 Courtade-Kumar 不等式。于磊团队同期独立给出 q = 1/2 端点证明，并鸣谢 ChatGPT 协助；双方都称对方为同期工作。\n\n**哪些已验证、哪些没有：** ExplainX 与 ChipDispatch 都指出，论文从未提及 Gemini 4 或 17.8 亿行——这些细节来自社交媒体帖子与 GitHub 追踪 issue。Lean 产物可由机器核验，但预印本尚未同行评审。把它看作一个有公开、可复现代码的强主张，而非已定论的评审结果，更稳妥。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 7,
+      "timeAgo": 26,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Anthropic Authors Simulate 219 Futures - Most Hit an AI Explosion Before 2029",
+        "excerpt": "A 45-page paper from Anthropic economists models recursive self-improvement: in 108 compute-rising scenarios, 94% cross 300 AECI points by end-2028. A freeze buys just 3.4 months. The authors stress the numbers are uncertain.",
+        "content": "**The paper:** Around December 10, Anthropic posted a 45-page working paper, Understanding the acceleration in AI capabilities (also described as covering recursive self-improvement and the speed of AI progress), written by six economists including a Stanford professor. It uses an economic growth model and Anthropic Epoch Capabilities Index (AECI) to ask whether AI is entering a dramatic acceleration. A disclaimer says the views are the authors and not necessarily Anthropic's.\n\n**The headline numbers:** All 219 scenario paths consistent with historical Claude data improve faster over the next two years. In the 108 scenarios where compute stays equally important, 44% cross 300 AECI points by end-2028, median February 2029. In the 108 scenarios where compute grows more important - which the authors consider most realistic - 94% cross 300 by end-2028, median January 2028. In uneven-progress scenarios, where research taste remains a bottleneck, the index still reaches roughly 260 to 335 by end-2028. Crossing 300 is the authors illustrative marker for a country of geniuses in a datacenter.\n\n**Why freezing may not help:** Section 6 models policy intervention. Freezing compute and researcher headcount from January 1, 2027 delays the median arrival at 300 by only 3.4 months in explosive scenarios, because the automation feedback loop is already established.\n\n**Model 7 and the TIME cover:** The capability chart, republished by Chinese media, shows an internal, previously undisclosed model labeled Model 7 above an already-updated acceleration line. Separately, Time named CEO Dario Amodei its 2026 Person of the Year on December 10; the citation praised a new form of intelligence and a voice for both promise and risk. An internal model crossing an alert threshold also led Anthropic to raise its rating of automated AI research risk from low to uncertain, according to The Decoder and other outlets.\n\n**Caveats that matter:** The authors repeatedly say their numbers are uncertain, the model could be wrong in various ways, and their subjective judgment of superhuman cognition by end-2028 is not a forecast with confidence intervals. This is scenario analysis, not evidence that a singularity will occur. It is distinct from Anthropic's earlier decision to delay its next pretraining run - this is a new paper plus fresh reporting, not a repeat of that announcement."
+      },
+      "zh": {
+        "title": "Anthropic 推演 219 种未来：多数情景在 2029 年前触及 AI 爆炸",
+        "excerpt": "Anthropic 经济学家团队用 45 页论文建模递归自我改进：算力重要性上升的 108 种情景中，94% 在 2028 年底突破 300 AECI 点；冻结投入仅推迟 3.4 个月。作者强调数字高度不确定。",
+        "content": "**论文本身：** 约 12 月 10 日，Anthropic 挂出 45 页工作论文《Understanding the acceleration in AI capabilities》（也涉及递归自我改进与 AI 进步速度），作者为六位经济学家，含一位斯坦福教授。论文用经济增长模型和 Anthropic 版 Epoch 能力指数（AECI）探究 AI 是否正进入戏剧性加速。免责声明写明观点属于作者，未必代表 Anthropic。\n\n**核心数字：** 与历史 Claude 数据吻合的 219 条情景路径，未来两年改善速度都快于 2026 年。在算力贡献比例保持不变的 108 种情景中，44% 在 2028 年底突破 300 AECI 点，中位为 2029 年 2 月；在算力重要性不断上升的 108 种情景（作者认为最符合现实）中，94% 在 2028 年底前突破 300，中位定格在 2028 年 1 月；在最弱环节拖累的情景中，指数到 2028 年底仍达约 260 至 335。突破 300 是作者对「数据中心里的天才国度」的示意性标记。\n\n**为何踩刹车收效有限：** 论文第 6 部分测算政策干预：若从 2027 年 1 月 1 日起冻结算力与研究人员增量，在爆炸性情景中只把到达 300 的时间中位数推迟 3.4 个月，因为自动化正反馈已经成型。\n\n**Model 7 与《时代》封面：** 被中文媒体转载的能力曲线图上，出现一个此前未公开、代号 Model 7 的内部模型，位于已被上调过一次的加速线之上。另据 The Decoder 等，一个内部模型越过预警阈值后，Anthropic 把自动化 AI 研究的风险评级从低上调至不确定。12 月 10 日，《时代》将 CEO Dario Amodei 评为 2026 年度人物，授奖词称其开创新智能形式、为许诺与风险发声。\n\n**必须保留的限定：** 作者反复强调数字不确定、模型可能在多方面出错，其对 2028 年底前达到超人认知的主观判断并非带置信区间的预测。这是情景分析，不是奇点将会发生的证据。它也不同于 Anthropic 此前推迟下一代预训练的决定——这是新论文加新报道，不是旧声明的重复。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 6,
+      "timeAgo": 12,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Maryland Declares First-ever State Emergency Over AI-driven Cyberattacks",
+        "excerpt": "Governor Wes Moore invoked emergency powers after AI-driven attacks knocked the BEACON unemployment portal offline. At least 16 states have seen similar incidents; there is no restoration timeline.",
+        "content": "**What happened:** On December 11, Maryland Governor Wes Moore declared a State of Emergency in response to a wave of recent artificial-intelligence-driven cybersecurity incidents, including one that hit the states unemployment insurance portal, BEACON. The portal remains temporarily offline while agencies investigate; it cannot accept new claims or weekly certifications, and there is no estimated restoration time. Maryland is reported as the first state to declare an emergency over such incidents.\n\n**What the order does:** The executive order lets the state adapt rules and regulations quickly, mobilize resources, activate agency emergency plans, and draw on Maryland National Guard cyber specialists. Officials said threat actors use advanced AI tools to find and exploit system weaknesses faster than defenders can respond, and vendor backlogs limit the state's ability to bring in third-party technical help at scale. The state urged residents to trust only official channels for benefits.\n\n**Scope beyond Maryland:** Reporting indicates unemployment or payment systems in at least 16 states - including Texas, New Jersey, Missouri, Wisconsin, Kansas, Pennsylvania, South Carolina and South Dakota - have been affected. The attack method and perpetrator have not been disclosed; WMAR reported that few details were available.\n\n**Why it matters:** Unemployment systems rely on high-volume identity verification and decentralized administration, making them attractive targets. The declaration sets a precedent for integrating National Guard cyber units into the defense of civilian safety-net systems, and reads as a concrete case of AI-assisted offense pressuring public infrastructure. Treat the attribution to AI as the governors characterization; technical evidence has not been published."
+      },
+      "zh": {
+        "title": "美国马里兰州因 AI 驱动网络攻击进入紧急状态，为全美首例",
+        "excerpt": "州长 Wes Moore 因一系列 AI 驱动的网络安全事件宣布进入紧急状态，失业保险门户 BEACON 被迫下线。至少 16 个州出现类似事件，恢复时间未定。",
+        "content": "**事件经过：** 12 月 11 日，马里兰州州长 Wes Moore 宣布该州进入紧急状态，以应对近期一系列人工智能驱动的网络安全事件，其中之一波及该州失业保险门户 BEACON。该门户在调查期间暂时下线，无法接受新申请或每周认证，且没有预计恢复时间。据报道，马里兰是全美首个因此类事件进入紧急状态的州。\n\n**行政令的作用：** 该令允许州政府快速调整规则、动员资源、启动各机构应急预案，并调用马里兰国民警卫队的网络专家。官员表示，攻击者用先进 AI 工具发现并利用系统弱点的速度超过防守方响应，且供应商积压限制了州政府大规模引入第三方技术支持的能力。州政府敦促居民只通过官方渠道办理福利。\n\n**马里兰之外：** 报道显示，至少 16 个州的失业救济或支付系统受到影响，包括得州、新泽西、密苏里、威斯康星、堪萨斯、宾州、南卡与南达科他。攻击手法与实施者均未披露；WMAR 报道称可用细节很少。\n\n**为何重要：** 失业系统依赖大规模身份验证与分散管理，是具吸引力的目标。此次宣布为把国民警卫队网络力量纳入民生系统的防护开创了先例，也是 AI 辅助攻击对公共基础设施施压的一个具体案例。把攻击归因于 AI 是州长的定性，技术证据尚未公布。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 6,
+      "timeAgo": 14,
+      "date": "2026-12-12",
+      "en": {
+        "title": "AI Agents Now Burn Nearly 10x More Tokens Than Humans, a16z Says",
+        "excerpt": "OpenRouter data cited by a16z puts agent token use at about 203 trillion tokens a week versus 24 trillion for humans, with 93% of agent input tokens served from cache. Musk predicts a 1,000x gap within two to three years.",
+        "content": "**The data:** On December 11, Andreessen Horowitz published Charts of the Week: Agents Pay In Cache, arguing that AI agents overtook human users as the largest consumer of tokens in February and now burn close to ten times as many tokens per week. Citing OpenRouter, a16z put agent consumption at about 203 trillion tokens a week, human users at about 24 trillion and mixed use at about 23 trillion. The gap widened from roughly 3x to 7x in under a month after late July.\n\n**The supporting report:** OpenRouters State of AI 2026 covers 3,130 trillion tokens and 209 billion requests from December 2025 to November 2026. Agents reached 79% of platform token consumption in November 2026, up from 19% in December 2025, while making only 21% of model requests but 54% of spend. About 93% of agent input tokens came from cache, versus roughly 28% for humans.\n\n**Why caching is the story:** Caching reuses previously processed context so agents can re-read instructions, files and tool outputs each step without regenerating everything. a16z says token prices for agents fell nearly 90% since the start of the year versus about 50% for humans, with caching contributing roughly 32 and 9 percentage points respectively. OpenRouter measured the average price per million paid tokens dropping 84% over the year.\n\n**The claim to discount:** Elon Musk reposted the a16z data on X on December 11 and said that within two to three years agents will use 1,000 times as many tokens as humans. That is a prediction, not a measurement. Note also a16z has an interest in the agent economy, and the figures depend on one routing platform's traffic rather than the whole market."
+      },
+      "zh": {
+        "title": "a16z：AI 智能体词元消耗已达人类近 10 倍，缓存成关键底座",
+        "excerpt": "a16z 援引 OpenRouter 数据称智能体每周消耗约 203 万亿词元，人类约 24 万亿，智能体输入词元 93% 来自缓存。马斯克预言两三年内差距将达 1000 倍。",
+        "content": "**数据本身：** 12 月 11 日，安德森·霍洛维茨（a16z）发布《Charts of the Week: Agents Pay In Cache》，称 AI 智能体在 2 月已超越人类成为最大词元用户，目前每周消耗量接近人类的 10 倍。援引 OpenRouter 数据，智能体每周约消耗 203 万亿词元，人类用户约 24 万亿，混合场景约 23 万亿；7 月底之后差距在不到一个月内从约 3 倍扩大到约 7 倍。\n\n**支撑报告：** OpenRouter 的《State of AI 2026》覆盖 2025 年 12 月至 2026 年 11 月的 3130 万亿词元与 2090 亿次请求。2026 年 11 月智能体占平台词元消耗的 79%，而 2025 年 12 月仅 19%；智能体只占请求次数的 21%，却贡献 54% 的支出。约 93% 的智能体输入词元来自缓存，人类用户该比例约 28%。\n\n**缓存才是关键：** 缓存复用已处理的上下文，让智能体每一步重读指令、文件与工具返回时无需全部重新生成。a16z 称年初以来智能体词元价格下降近 90%，人类用户降约 50%，缓存分别贡献约 32 与 9 个百分点；OpenRouter 测得每百万付费词元均价一年下降 84%。\n\n**需要打折的说法：** 马斯克 12 月 11 日转发 a16z 数据并称两到三年内智能体词元用量将达人类 1000 倍，这是预测而非测量。另需注意 a16z 本身在智能体经济中有利益关联，且这些数字来自单一路由平台的流量，并非整个市场。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 18,
+      "date": "2026-12-12",
+      "en": {
+        "title": "RayNeo Builds a 4B Model Just for Smart Glasses - and a 0.15 cm3 Light Engine",
+        "excerpt": "RayNeo shipped RayNeo 4B, a four-billion-parameter model that fuses voice, location, memory and live context, plus a 0.15 cubic-centimetre full-colour MicroLED engine. The iO+ glasses land in spring 2027.",
+        "content": "**The model:** At its iO-series launch on December 11, RayNeo introduced RayNeo 4B, a four-billion-parameter model built specifically for smart glasses. It combines voice, location, historical memory, live context and device state to anticipate what the user needs, optimised for always-on memory, real-time prompts, translation and recording summaries. The pitch is continuous, proactive service rather than one-off answers.\n\n**The optics:** The fourth-generation colour optical system centres on the 0.15 cubic-centimetre Firefly 2.0 light engine, described as a mass-producible full-colour MicroLED engine. Its Blue Lake DUV waveguide process brings chip-grade photolithography and dry etching to waveguide manufacturing: 94% transmittance in the display area, 99% outside, a colour difference of about 2 and peak eye brightness of 2,200 nits. A self-developed colour-combining machine, Halo 2, handles over 200 pairs of glasses a day at the Jiaxing plant; RayNeo plans at least 35 units in 2027.\n\n**The product and ecosystem:** The iO+ is the first device with the fourth-generation colour system, weighing about 45 grams with a 2-metre-equivalent 32-inch full-colour 3D display, due in spring 2027. The existing iO adds Amap and Tongcheng travel services plus office agents including WorkBuddy, Qianwen and Doubao, with Feishu and DingTalk integration. The RayNeo Park platform opens the SDK, app store and skills to developers.\n\n**Read the claims carefully:** Performance figures, transmittance and brightness are company-reported at a launch event, with no independent lab measurements. A 4B model is small enough to run on-device, which fits wearables, but the practical test is whether always-on context understanding holds up in daily use and what it does to battery life."
+      },
+      "zh": {
+        "title": "雷鸟发布专为智能眼镜打造的 40 亿参数模型 RayNeo 4B 与 0.15 立方厘米光引擎",
+        "excerpt": "雷鸟在 iO 系列发布会推出 RayNeo 4B，融合声音、位置、记忆与实时上下文；同时发布 0.15 立方厘米全彩 MicroLED 光引擎。搭载新系统的 iO+ 将于 2027 年春季发布。",
+        "content": "**模型本身：** 12 月 11 日，雷鸟创新在 iO 系列技术发布会推出 RayNeo 4B——专为智能眼镜研发的 40 亿参数模型。它结合声音、位置、历史记忆、实时上下文与设备状态理解用户需求，针对全天智记、实时提示、翻译和录音总结等高频功能优化，目标是连续、主动的服务，而非一次性问答。\n\n**光学系统：** 第四代彩色光学系统的核心是体积仅 0.15 立方厘米的萤火光引擎 2.0，被称为可量产的全彩 MicroLED 光引擎。蓝湖光波导 DUV 把芯片级光刻与干法刻蚀引入光波导制造：显示区透过率 94%、非显示区 99%，色差约 2，峰值入眼亮度 2200 尼特。自研合色设备光环 2 号在嘉兴工厂单台每天可完成超 200 副眼镜，公司计划 2027 年投入至少 35 台。\n\n**产品与生态：** iO+ 是首款搭载第四代彩色光学系统的设备，整机约 45 克，可呈现 2 米等效 32 英寸全彩 3D 屏幕，将于 2027 年春季发布。现有 iO 接入高德、同程等出行服务，以及 WorkBuddy、千问办公、豆包工作等智能体，并与飞书、钉钉联动；RayNeo Park 平台向开发者开放 SDK、应用商店与技能。\n\n**需谨慎看待：** 性能、透过率与亮度均为发布会上公司自报，没有独立实验室测量。40 亿参数小到可在端侧运行，契合可穿戴设备，但真正的考验是全天上下文理解在日常使用中是否稳定，以及对续航的影响。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e8e5b?w=600&h=400&fit=crop",
+      "category": "cv",
+      "readTime": 5,
+      "timeAgo": 16,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Kling 4.5 Preview Starts Testing With 45-second One-shot Video",
+        "excerpt": "Kuaishous Kling AI 4.5 preview has entered closed testing, with creators reporting 45-second single-take generation and better large-motion and spatial understanding. It is still a preview with no published benchmarks.",
+        "content": "**What is reported:** On December 11, the STAR Market Daily reported that Kuaishou's Kling AI has started early testing of a 4.5 preview model, possibly launching soon. Multiple invited creators posted videos and said the model handles large-amplitude motion, character consistency and spatial understanding well, and can generate 45 seconds of footage in one pass. Sina Technology separately confirmed the preview had opened and cited 45-second direct output.\n\n**The trajectory makes 45 seconds plausible:** Kling 3.0 launched globally on February 5, 2026 with a 15-second ceiling. Kling 4.0 arrived in October 2026 with 30-second native generation, up to 10 keyframes, 4K 10-bit HDR, 21:9 aspect ratio and an 8,000-token prompt limit. Moving from 30 to 45 seconds in about two months continues a steep curve rather than a one-off claim.\n\n**What testers emphasize:** Rather than length alone, creators highlight large-motion stability and character and spatial consistency - the hard parts of long video, where limbs can drift and identities shift across tens of seconds. One tester used a wuxia scene with many summoned elements to stress dynamic control.\n\n**What is not established:** This is a preview under closed testing. The 45-second figure and the quality claims come from invited creators and media reports, not a published technical report or third-party benchmark; the formal release may differ. Also note the 45-second marker is not unique - Alibaba's HappyWan was reported with the same single-pass length earlier this month. Do not read this as a verified capability comparison between the two."
+      },
+      "zh": {
+        "title": "快手可灵 4.5 preview 启动内测，支持 45 秒画面一次直出",
+        "excerpt": "可灵 AI 4.5 preview 已进入超前内测，参与创作者反馈可 45 秒直出、大动作与空间理解提升。目前仍是内测阶段，没有公开基准或正式发布数据。",
+        "content": "**报道内容：** 12 月 11 日，《科创板日报》报道称快手可灵 AI 全新 4.5 preview 模型已启动超前内测，或将于近期上线。多位参与内测的创作者发布视频，反馈新模型在大动作表现、角色及空间理解上突出，并可支持 45 秒画面内容直出。新浪科技也确认该模型已开启内测，并援引 45 秒直出的说法。\n\n**迭代轨迹让 45 秒可信：** 可灵 3.0 于 2026 年 2 月 5 日全球上线，单次上限 15 秒；10 月上线的 4.0 提升到 30 秒原生生成，支持最多 10 张关键帧、4K 10-bit HDR、21:9 画幅与 8000 token 提示词。约两个月内从 30 秒到 45 秒，延续的是陡峭曲线，而非凭空出现的数字。\n\n**内测者强调什么：** 比起时长，创作者更看重大动作稳定性与角色、空间一致性——这正是长视频的难点：几十秒内肢体可能漂移、人物可能换脸。有内测用户用武侠「万剑归宗」这类多元素大调度场景测试动态极限。\n\n**哪些尚未确立：** 这是封闭内测中的 preview。45 秒数字与质量说法来自受邀创作者和媒体报道，没有技术报告或第三方基准，正式版可能有差异。另外 45 秒并非独有指标——本月早些时候阿里 HappyWan 也被报道有同样的单次时长。不要据此认为两者已做过可验证的能力对比。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 7,
+      "timeAgo": 30,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Open 32B Model Lifts Rare-disease Diagnosis 21 Points in a Randomised Trial",
+        "excerpt": "RaDaR, a 32B open model from Tsinghua and PUMCH, raised physicians accuracy from 28.0% to 49.4% versus web search in a trial published in Nature Medicine - but confident wrong answers also rose.",
+        "content": "**The study:** Published in Nature Medicine on December 9, 2026 and registered as ChiCTR25001156191, the trial tested RaDaR (Rare Disease Navigator), a 32-billion-parameter open reasoning model from Tsinghua University and Peking Union Medical College Hospital. In the randomised physician-assistance trial, 76 doctors from 28 hospitals in neurology, internal medicine and paediatrics worked through five prepared cases each. Accuracy was the primary outcome.\n\n**The result:** physicians using RaDaR plus internet search reached 49.4% accuracy versus 28.0% for those using search alone - a 21.44 percentage-point gain (95% CI 11.20-31.68, P < 0.0001). Pre-assistance baselines were similar (13.3% and 11.5%), and time per case was about the same. In a separate retrospective cohort of 113 confirmed patients, RaDaR placed the final diagnosis in its top five before clinical suspicion was documented in 61.1% of cases, averaging 1.9 months earlier.\n\n**The uncomfortable finding:** Calibration got worse. In the RaDaR group, 65.9% of incorrect diagnoses carried high or very high confidence, versus 27.1% with search alone; calibration error rose from 0.39 to 0.48. The authors call the pattern exploratory. A tool can raise average accuracy while making some doctors more certain when they are wrong - a real risk in diagnosis.\n\n**Openness and limits:** RaDaR is built on DeepSeek-R1-Distill-Qwen-32B, trained on 49,170 public case reports and 104,666 synthetic cases with reasoning distillation and DPO. Weights and training data are on Hugging Face and code on GitHub under Apache 2.0, so hospitals can run it locally without sending records to a cloud API. But the comparator was internet search, not a specialist; cases were prepared rather than live patients; GPT, Gemini and Claude were not evaluated, so the top-performance claim applies only to open models tested. Benefits on testing, referral and patient outcomes remain unproven."
+      },
+      "zh": {
+        "title": "开源 320 亿参数模型在随机试验中把罕见病诊断准确率提高 21 个百分点",
+        "excerpt": "清华与北京协和团队的 RaDaR 模型发表于《自然·医学》：医生使用时准确率从 28.0% 升至 49.4%（对照组为互联网搜索），但高置信度的错误答案也随之增加。",
+        "content": "**研究本身：** 12 月 9 日发表于《自然·医学》、注册号 ChiCTR25001156191 的试验，测试了 RaDaR（Rare Disease Navigator）——由清华大学与北京协和医学院构建的 320 亿参数开源推理模型。随机医生辅助试验中，来自 28 家医院神经内科、内科与儿科的 76 名医生每人处理 5 个预设病例，主要结局指标为诊断准确率。\n\n**结果：** 使用 RaDaR 加互联网搜索的医生准确率达 49.4%，仅用搜索的对照组为 28.0%，提高 21.44 个百分点（95% CI 11.20–31.68，P<0.0001）。辅助前两组基线相近（13.3% 与 11.5%），每例耗时也大致相同。另一项 113 例已确诊患者的回顾性分析中，RaDaR 在医生记录临床怀疑之前就把最终诊断列入前五的比例达 61.1%，平均提前 1.9 个月。\n\n**令人不安的发现：** 校准变差了。RaDaR 组中错误诊断里有 65.9% 带高或很高置信度，仅搜索组为 27.1%；校准误差从 0.39 升至 0.48。作者称这一模式为探索性发现。一个工具可以提高平均准确率，同时让部分医生在出错时更自信——这在诊断中是真实风险。\n\n**开放性与局限：** RaDaR 基于 DeepSeek-R1-Distill-Qwen-32B，用 49,170 份公开病例与 104,666 份合成病例经推理蒸馏与 DPO 训练；权重与训练数据在 Hugging Face、代码在 GitHub，采用 Apache 2.0，医院可在本地运行而无需把病历发往云端 API。但对照组是互联网搜索而非专科医生；病例是预设的而非真实就诊；GPT、Gemini、Claude 未参与评测，因此「最强」只针对被测开源模型。对检查、转诊与患者结局的改善仍未证实。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 6,
+      "timeAgo": 22,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Horizon Robotics Gives Humanoids a Generative Cerebellum",
+        "excerpt": "HoloMotion-2 generates whole-body motion from sparse targets, cutting the planning burden on the brain model. On a Unitree G1 it opened a fridge and fetched a drink in 80% of 20 trials.",
+        "content": "**The stack:** Horizon Robotics released HoloMotion-2 on December 1 as the third piece of an eyes-brain-cerebellum architecture built in just over ten days. LoFT is the eyes, reconstructing 3D space from ordinary camera video; HoloBrain-0.5 is the brain, turning observations into manipulation instructions with over 10,000 hours of pretraining across 15 robot body types; HoloMotion-2 is the cerebellum, coordinating the whole body.\n\n**The idea:** Most humanoid controllers still copy dense motion trajectories frame by frame, forcing the high-level planner to specify every joint pose and constantly re-plan around physical disturbance. HoloMotion-2 changes the interface to sparse spatio-temporal targets: the upper layer names only a few body points at key moments, and the model generates the rest of the motion while preserving balance. It uses a sparse-prior plus latent-routing MoE flow-matching policy, trained in two stages - dense-to-sparse distillation, then closed-loop physical post-training with a differentiable world model.\n\n**Results (company-reported):** On a Unitree G1, opening a fridge and fetching a drink succeeded in 80% of 20 tests, and cloth transfer in 85%. The system also handled boxing evasion, trash disposal and ping-pong rallies of up to 18 consecutive returns. After closed-loop RL, motion-tracking average success rose from 48.94% to 76.78%, a relative gain above 56%.\n\n**Status and caveats:** HoloBrain-0.5 models and code are open-sourced; HoloMotion-2 has a published technical report but its code and weights are still pending. Tests ran in relatively controlled environments, so this is a lab result, not evidence of reliability in a cluttered home. Treat all percentages as company figures awaiting independent replication."
+      },
+      "zh": {
+        "title": "地平线发布生成式全身控制模型 HoloMotion-2，让机器人长出小脑",
+        "excerpt": "HoloMotion-2 只需稀疏目标即可生成全身动作，减轻上层大脑的规划负担。在宇树 G1 上开冰箱取饮料 20 次测试成功率 80%，衣物递送 85%。",
+        "content": "**三件套架构：** 地平线机器人实验室 12 月 1 日发布 HoloMotion-2，是十余天内推出的「眼睛—大脑—小脑」架构第三块。LoFT 是眼睛，用普通摄像头视频还原三维空间；HoloBrain-0.5 是大脑，把观察转化为操作指令，预训练数据超 1 万小时、适配 15 种构型；HoloMotion-2 则是小脑，负责协调全身动作。\n\n**核心思路：** 主流人形控制器仍需逐帧复刻稠密轨迹，迫使高层规划器写满每个关节姿态并频繁重规划以应对扰动。HoloMotion-2 把控制接口改为稀疏时空目标：上层只指定关键时刻少数身体点的目标姿态，其余动作由模型自行生成并保持平衡。它采用稀疏先验加潜变量路由的 MoE 流匹配策略，两阶段训练——先做稠密到稀疏的蒸馏，再用可微世界模型做闭环物理后训练。\n\n**结果（公司口径）：** 在宇树 G1 上，开冰箱取饮料 20 次测试成功率 80%，衣物搬运递送 85%；还实现拳击闪避、扔垃圾与最长连续 18 次乒乓球回球。经闭环强化学习后，运动跟踪平均成功率从 48.94% 升至 76.78%，相对提升超 56%。\n\n**状态与限定：** HoloBrain-0.5 的模型与代码已开源；HoloMotion-2 公布了技术报告，代码与权重仍待开放。测试在相对可控环境完成，属实验室结果，不等于在杂乱家庭中的可靠性。所有百分比都是公司自报，尚待独立复现。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 6,
+      "timeAgo": 28,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Getty Loses UK Appeal: a Model Trained on Photos Is Not an Infringing Copy",
+        "excerpt": "The Court of Appeal unanimously rejected Getty Images claim against Stability AI, ruling model weights are not tangible articles and copying during training does not make them infringing copies.",
+        "content": "**The ruling:** On December 10, the England and Wales Court of Appeal unanimously dismissed Getty Images appeal in Getty Images (US) Inc v Stability AI Ltd [2026] EWCA Civ 1599. The court upheld the High Court on the key point: an article can be an infringing copy only if it consists of or contains a copy of the work. Since Getty had accepted that Stable Diffusion does not store copies of its photographs, the model weights could not be infringing copies.\n\n**The second, decisive point:** The court reversed the High Court on whether downloads of model weights count as articles under sections 22 and 23 of the Copyright, Designs and Patents Act 1988. Lord Justice Arnold held that article means a tangible object, so electronic downloads transmitted into the UK are outside the secondary-infringement provisions. Electronic transmission is dealt with separately elsewhere in the Act. Getty had already abandoned its primary-infringement claims at trial because it could not show relevant copying took place in the UK.\n\n**The stakes:** Stability trained Stable Diffusion abroad, in part on Getty images, and made the weights downloadable in the UK via Hugging Face. The BPI was allowed to intervene. Getty called the outcome disappointing and urged the UK government to require AI developers to disclose when they use copyrighted works for training. Lawyers quoted by Pinsent Masons described a territorial gap: UK access to a model trained overseas is not enough where the model contains no substantial part of the works - legal certainty for developers, but not blanket immunity.\n\n**Why it is not the last word:** The judgment does not decide whether training on copyrighted work requires a licence. Reporting notes a Munich regional court reached the opposite conclusion on encoding song lyrics in model parameters, though that ruling was not final as of December 10. Different jurisdictions are reaching different answers; rights holders get little uniform guidance."
+      },
+      "zh": {
+        "title": "Getty 英国上诉败诉：用照片训练的 AI 模型本身不构成侵权复制件",
+        "excerpt": "英格兰及威尔士上诉法院一致驳回 Getty 对 Stability AI 的上诉：模型权重不属于有形物品，训练中的复制也不会让权重成为侵权复制件。",
+        "content": "**判决本身：** 12 月 10 日，英格兰及威尔士上诉法院一致驳回 Getty Images 在 Getty Images (US) Inc 诉 Stability AI Ltd [2026] EWCA Civ 1599 案中的上诉。法院在高院的关键点上维持原判：一个物品只有在包含或构成作品副本时才可能是侵权复制件。由于 Getty 已认可 Stable Diffusion 并不存储其照片的副本，模型权重就不可能是侵权复制件。\n\n**第二个决定性论点：** 法院推翻了高院关于模型权重下载是否属于 1988 年《版权、设计与专利法》第 22、23 条中「物品」的认定。Arnold 大法官认为「物品」指有形物，因此传输到英国的电子下载不在二次侵权条款范围内；电子传输由该法其他条款单独规定。Getty 在一审时已放弃主要侵权主张，因为无法证明相关复制发生在英国。\n\n**争议焦点：** Stability 在境外训练 Stable Diffusion，部分训练数据来自 Getty 图片，并通过 Hugging Face 让权重在英国可下载。英国唱片业协会 BPI 获准介入。Getty 称结果令人失望，并敦促英国政府要求 AI 开发者披露何时使用受版权保护的作品训练。Pinsent Masons 引用的律师称之为地域性缺口：当模型不含作品实质部分时，仅凭英国可访问境外训练的模型不足以构成二次侵权——给开发者带来确定性，但并非全面豁免。\n\n**为何不是终局：** 该判决并未回答「用受版权作品训练是否需要许可」这一核心问题。报道指出，慕尼黑地方法院对把歌词编码进模型参数得出了相反结论，但截至 12 月 10 日尚未终审。不同司法辖区的答案并不一致，权利人几乎得不到统一指引。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 6,
+      "timeAgo": 24,
+      "date": "2026-12-12",
+      "en": {
+        "title": "Electronic-skin Maker Huaweike Raises Hundreds of Millions in Series B to Build a Tactile Data Loop",
+        "excerpt": "Wuhan's Huaweike closed a several-hundred-million-yuan B round led by CAS Investment, having shipped over 40,000 dexterous-hand electronic skins. Investors are betting on hardware as the entry point to tactile training data.",
+        "content": "**The round:** Wuhan-based Huaweike Intelligent Technology, an electronic-skin and flexible tactile-sensor maker founded in 2011 from an academy of sciences lab, closed a several-hundred-million-yuan Series B. The round was led by CAS Investment, with Agricultural Bank Capital, Zhongbing Shun Jing, Hillhouse-adjacent investors and others following; existing backers Infer Robotics and Optics Valley Industrial Investment added more. Proceeds go to R&D, expanding its IDM manufacturing platform and building the TIP tactile-intelligence platform.\n\n**Traction:** The company says it has shipped over 40,000 dexterous-hand electronic skins for humanoid robots. Its automotive-grade skins entered mass production in the Dongfeng Nissan N7 in April 2025 and exceeded one million units delivered that year, across more than 10 designated vehicle models. A million-piece-scale production base in Ezhou is near operation. It has also open-sourced a tactile simulation platform (TipSim) and released a tactile manipulation model (TipDex-VTLA).\n\n**Why investors care:** GGII forecasts humanoid-robot demand for flexible tactile sensors reaching 1.525 million square metres by 2030, a market of about 27.4 billion yuan. The thesis is not the sensor alone - a tactile component stays a commodity unless it anchors a loop of data collection, model training and scenario optimisation. Huaweike is trying to own that loop by pairing hardware with simulation and models, which would make it a platform supplier rather than a parts vendor.\n\n**Caveats:** All shipment and market-share figures come from the company or local media relaying it; the financing amount is described only as several hundred million yuan. GGIIs 2030 forecast is a projection, not revenue. This is one more bet in a crowded field - several tactile-sensor startups raised rounds in October and November 2026, and a peer has already filed for an IPO."
+      },
+      "zh": {
+        "title": "电子皮肤企业华威科完成数亿元 B 轮融资，押注触觉数据闭环",
+        "excerpt": "武汉华威科完成数亿元 B 轮融资，国科投资领投；其灵巧手电子皮肤累计装配超 4 万套。资本看中的不只是传感器硬件，而是以硬件为入口的触觉数据与模型闭环。",
+        "content": "**融资情况：** 总部位于武汉的华威科智能技术成立于 2011 年，源自中科院实验室，主营柔性触觉传感器（电子皮肤）。公司近期完成数亿元 B 轮融资交割，由国科投资领投，农银资本、中兵顺景、基石资本、申万创新等跟投，老股东因时机器人、光谷产投追加投资。资金用于研发投入、扩充 IDM 创新制造平台产能，以及建设 TIP 触觉智能平台。\n\n**落地进展：** 公司称灵巧手电子皮肤累计装配出货超 4 万套；车规级产品 2025 年 4 月在东风日产 N7 量产上车，当年累计交付超百万片，定点车型超 10 款。位于葛店的千万片级电子皮肤量产基地投产在即。公司还开源了触觉仿真平台 TipSim，并发布灵巧操作模型 TipDex-VTLA。\n\n**资本为何关注：** GGII 预测到 2030 年人形机器人对柔性触觉传感器的需求将达 152.5 万平方米，市场规模约 274 亿元。但投资逻辑不在于传感器本身——若只做触觉部件而无法回答数据如何使用、模型如何训练，它就仍是机器人身上的一个新增零件。华威科试图用硬件加仿真加模型占据「部署—采集—训练—优化」的闭环，从零件商转为平台型供应商。\n\n**需要保留的判断：** 出货量与市占率均来自公司口径或转述它的地方媒体；融资额仅表述为「数亿元」。GGII 的 2030 数字是预测而非收入。这也是拥挤赛道中的又一笔下注——2026 年 10 至 11 月已有多家触觉传感器企业融资，同行中已有企业启动 IPO 辅导。"
+      }
+    }
+  ]
+}
