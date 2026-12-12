@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=600&fit=crop",
+    "category": "business",
+    "readTime": 8,
+    "timeAgo": 10,
+    "date": "2026-12-13",
+    "en": {
+      "title": "Internal Figures Show OpenAI Missed Nearly Every November Target as Big Customers Cut Spending 95%",
+      "excerpt": "The Wall Street Journal reviewed internal data showing OpenAI trailed its fourth-quarter goals across nearly every business line in November. Its enterprise product ran 42% behind target, and three major customers cut spending on GPT-6.2 by 95%.",
+      "content": "**What the report says:** On December 12 the Wall Street Journal published internal figures it says it reviewed, showing that OpenAI fell short of its fourth-quarter internal targets in almost every segment in November. The enterprise product missed its internal revenue goal by 42%; advertising was close to 20% behind; consumer subscriptions also came in under target. From October to November, overall revenue grew about 3%, with sales to corporate customers up just 1% and the consumer business up 6%.\n\n**The 95% figure:** Nearly two weeks after GPT-6.2 Astra launched, GitHub, Jane Street and OpenRouter were collectively spending about 95% less on a premium version of that model than they had on its predecessor at a comparable point, the Journal reported. Those three accounts accounted for roughly half of the shortfall on that model. The company had earlier cut prices, which also weighed on growth.\n\n**Why it matters:** Enterprise business is about half of OpenAI's November revenue, mostly from API services. An earlier report put its annualized revenue at roughly 50 billion dollars at the end of November, nearly 20% below its internal fourth-quarter outlook. OpenAI has signed compute contracts worth about 750 billion dollars this decade and is reportedly preparing a 2027 listing. In the early hours of December 12 it shipped GPT-6.3 Astra, tripled flagship-model quotas for Plus, Pro and Business subscribers at no extra charge, and Sam Altman acknowledged that there were things people disliked about 6.2.\n\n**Caveat:** These are leaked internal targets and a constructed annualized run rate, not audited revenue or a final quarter result. A sudden shift of spend between providers does not on its own prove that a technical moat has disappeared."
+    },
+    "zh": {
+      "title": "内部数据曝光：OpenAI 11 月营收目标几乎全线落空，大客户支出锐减 95%",
+      "excerpt": "《华尔街日报》查阅的内部数据显示，OpenAI 11 月几乎所有业务线均落后于第四季度目标，企业产品缺口达 42%，三家大客户在 GPT-6.2 上的支出锐减 95%。",
+      "content": "**报道说了什么：** 12 月 12 日，《华尔街日报》公布其称已查阅的内部数据：OpenAI 11 月在几乎所有业务板块都落后于第四季度内部目标。企业产品收入比内部目标低 42%，广告业务缺口接近 20%，消费者订阅也未达标。10 月至 11 月整体营收环比增长约 3%，其中企业客户销售额仅增长 1%，消费者业务增长 6%。\n\n**95% 从何而来：** 报道称，GPT-6.2 Astra 上线近两周时，GitHub、简街资本（Jane Street）与模型聚合平台 OpenRouter 三家在这款模型高价版本上的合计支出，比上一代同期低约 95%。这三家客户约占该型号收入缺口的一半。公司此前实施的降价也拖累了增长。\n\n**为何重要：** 企业业务约占 OpenAI 11 月营收的一半，主要来自 API 服务。此前报道称，截至 11 月底其年化营收约 500 亿美元，比第四季度内部预期低近 20%。OpenAI 已签下本十年内约 7500 亿美元的算力合同，并据报正为 2027 年上市做准备。12 月 12 日凌晨它发布 GPT-6.3 Astra，在不额外收费的前提下把 Plus、Pro、Business 用户的旗舰模型额度提高到三倍；奥尔特曼也承认上一代 6.2 有「人们不喜欢的地方」。\n\n**需要留意：** 这些是泄露的内部目标与推算的年化营收，并非经审计的财务数据或最终季度结果。大客户在供应商之间快速切换支出，本身并不能证明技术护城河已经消失。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop",
+      "category": "llm",
+      "readTime": 6,
+      "timeAgo": 26,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Cloudflare Ships Clef 2: A Decision Model That Scores 91 on MMLU-Pro and Reads 32 Images at Once",
+        "excerpt": "Cloudflare released Clef 2 on Workers AI on December 11, built on a Qwen4-35B-A3B mixture-of-experts backbone. It answers typed questions with probabilities rather than free text, and its open weights are Apache 2.0.",
+        "content": "**What shipped:** On December 11 Cloudflare put @cf/cloudflare/clef-2 on Workers AI, the second generation of its decision-model family. It is built on a mixture-of-experts Qwen4-35B-A3B backbone and keeps its vision encoder. Open weights are on Hugging Face under Apache 2.0; running the hosted endpoint is billed separately.\n\n**How it works:** A request carries text, JSON and up to 32 images — up from four on the first Clef — plus up to 64 typed questions (yes/no, choice or score). Instead of writing an answer, a joint scoring head returns a probability for every allowed option in a single pass. Cloudflare says a typical request takes about 100 ms and long inputs run up to 2.7 times faster than Clef. Price is unchanged at 0.24 dollars per million input tokens, with no charge for outputs.\n\n**Benchmarks, with the mixed rows:** On Cloudflare's own shortlist, MMLU-Pro rose from 66.0 to 91.0 and MuSR from 83.8 to 94.9; Amazon ESCI macro-F1 went from 57.4 to 72.9. But ToolRet nDCG@10 slipped to 65.3, below the first Clef's 69.1, and one customer-service workflow also regressed. Clef 2 does not take audio or video; Cloudflare points those tasks to Clef-omni.\n\n**Caveat:** All scores are vendor-reported on a selected benchmark shortlist, and the model card and changelog list different evaluation sets. Buyers should time their own prompts before treating 100 ms as a guarantee."
+      },
+      "zh": {
+        "title": "Cloudflare 发布 Clef 2 决策模型：MMLU-Pro 达 91 分，单次可读 32 张图",
+        "excerpt": "Cloudflare 12 月 11 日在 Workers AI 上线 Clef 2，基于 Qwen4-35B-A3B 混合专家骨干，以概率而非自由文本回答结构化问题，开放权重采用 Apache 2.0 许可。",
+        "content": "**上线了什么：** 12 月 11 日，Cloudflare 在 Workers AI 上线 @cf/cloudflare/clef-2，这是其「决策模型」家族的第二代，基于混合专家骨干 Qwen4-35B-A3B 并保留视觉编码器。开放权重已在 Hugging Face 以 Apache 2.0 发布；托管调用另行计费。\n\n**怎么用：** 一次请求可携带文本、JSON 与最多 32 张图片（上一代为 4 张），以及最多 64 个结构化问题（是/否、选择或打分）。模型不生成自由文本，而是由联合打分头在一次前向中给出每个候选选项的概率。Cloudflare 称典型请求约 100 毫秒，长输入比第一代 Clef 最快 2.7 倍。价格与上代持平：每百万输入 token 0.24 美元，输出不收费。\n\n**基准有升有降：** 在 Cloudflare 自选的基准表中，MMLU-Pro 从 66.0 升至 91.0，MuSR 从 83.8 升至 94.9，Amazon ESCI macro-F1 从 57.4 升至 72.9；但 ToolRet nDCG@10 降至 65.3，低于第一代 Clef 的 69.1，一项客服工作流也出现回退。Clef 2 不接受音频和视频，这类任务被指向 Clef-omni。\n\n**需要留意：** 所有分数均为厂商在自选基准上自报，模型卡与更新日志列出的评测集并不相同。100 毫秒是厂商口径，接入方应用自己的提示词实测。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop",
+      "category": "cv",
+      "readTime": 7,
+      "timeAgo": 30,
+      "date": "2026-12-13",
+      "en": {
+        "title": "SenseTime Open-Sources Realita, a Digital-Human Model That Runs 24 Hours Without Drifting",
+        "excerpt": "SenseTime released SenseNova Realita on December 11 under an open license, with weights and inference code on GitHub. It claims motion prompts can switch every 0.71 seconds and one initialization can sustain 24 hours of consistent output.",
+        "content": "**The model:** SenseTime open-sourced SenseNova Realita on December 11, publishing weights and inference code on GitHub under OpenSenseNova and a companion enterprise API. Given one reference image and a prompt, it autoregressively emits audio-synchronized digital-human video in time blocks, and accepts new speech or text action instructions while generation is still running — unlike offline pipelines that render a fixed script.\n\n**The three claims:** First, interactive control: a global prompt anchors appearance and scene while a motion prompt updates actions; instructions can switch as fast as every 17 frames, about 0.71 seconds at 24 fps. Second, long-form generation: after a single initialization, SenseTime says a run of more than 24 hours kept face, clothing and background consistent without drift. Third, real-time inference: with distillation cutting each block to four denoising steps and the LightX2V engine adding FP8 quantization and cache reuse, eight RTX 5090 cards produced 25.34 fps at 768p and four produced 27.77 fps at 544p, above the 24 fps playback threshold.\n\n**Deployment:** LightX2V has been adapted to Huawei Ascend, Cambricon, MetaX and Hygon accelerators, and the API ships in basic and Agent tiers. SenseTime plans an upgraded in-house speech component in the first half of 2027 and says it will move toward multi-person scenes.\n\n**Caveat:** The 24-hour stability, frame rates and physical-interaction quality are company benchmarks and demonstrations; no independent evaluation was published. The API is offered to enterprise customers on application."
+      },
+      "zh": {
+        "title": "商汤开源实时数字人模型 SenseNova Realita：单次可连续生成 24 小时",
+        "excerpt": "商汤 12 月 11 日开源 SenseNova Realita，权重与推理代码已上线 GitHub。官方称动作提示最快每 0.71 秒切换一次，单次初始化可连续生成 24 小时且不漂移。",
+        "content": "**模型本身：** 12 月 11 日，商汤开源流式实时交互数字人模型 SenseNova Realita，权重与推理代码发布在 GitHub（OpenSenseNova），并同步推出企业级实时视频交互 API。只需一张参考图和一段提示词，模型即可按时间块自回归输出音画同步视频，并在生成过程中随时响应新的语音或文本动作指令，区别于先写脚本再离线渲染的传统流程。\n\n**三个关键指标：** 一是交互可控，全局条件锚定外观与场景、动作条件动态更新，动作提示最快每 17 帧（24 fps 下约 0.71 秒）切换一次。二是长时稳定，商汤称一次初始化后连续生成超过 24 小时，人物面容、衣着和背景保持一致且不漂移。三是实时推理，通过蒸馏把每个音视频块压缩到 4 步去噪，配合 LightX2V 引擎的 FP8 量化与历史缓存复用，8 张 RTX 5090 在 768p 下达 25.34 fps、4 张在 544p 下达 27.77 fps，均超过 24 fps 播放线。\n\n**部署与规划：** LightX2V 已适配昇腾、寒武纪、沐曦、海光等国产算力；API 分基础版与 Agent 版，均含 Lite 与 Pro 两档。商汤计划在 2027 年上半年发布自研语音交互升级，并向多人复杂场景拓展。\n\n**需要留意：** 24 小时稳定性、帧率与道具交互质量均为厂商自测与演示，未见独立评测；API 目前面向企业客户申请试用。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 6,
+      "timeAgo": 44,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Former Horizon World-Model Lead Raises Over 100 Million Dollars for a 'Claude Code for Physical AI'",
+        "excerpt": "Shanghai-based LogicOrigin closed an angel round of more than 100 million yuan led by Hesai, with Horizon, Sungrow's investment arm and Huace Navigation joining. Founder Yin Wei previously built Horizon's Epona world model.",
+        "content": "**The round:** Shanghai LogicOrigin (Lingzhi Robot) announced an angel round of more than 100 million yuan, led by lidar maker Hesai and joined by Horizon, Sungrow's industrial-fund arm Renfa Investment, and Huace Navigation, with Guangzhi Capital as financial adviser. The company was founded in August 2026 in Shanghai's Jinshan district.\n\n**The bet:** LogicOrigin calls itself the 'Claude Code for physical AI'. It does not plan to build a general household robot or compete on a general reasoning foundation model. Instead it targets the infrastructure layer: on-device embodied systems, a physical interaction post-training engine, physical sandboxes and robot policy-code generation. Its approach, which it calls code-driven physical post-training, has a model emit executable policy code and then validates it in a sandbox built from real manipulation video, updating through reinforcement learning and real interaction feedback. It also proposes a '1.5+0.5' two-system architecture to cut the latency of multi-level instruction translation.\n\n**The team:** Founder and CEO Yin Wei earned a doctorate at the University of Adelaide under Chunhua Shen, worked at DJL's automotive unit building a 4D annotation system, and in 2024 built Horizon's world-model team from scratch, leading the Epona vehicle world model accepted at ICCV 2025. The company has signed a strategic partnership with dexterous-robot firm Sharpa.\n\n**Caveat:** LogicOrigin has not released a sellable product, and the funding amount is a company-disclosed figure. The round sits amid a cool-down in embodied-AI financing, which peaked at over 30 billion yuan in June and fell to about 6.7 billion yuan by November."
+      },
+      "zh": {
+        "title": "前地平线世界模型负责人创业，灵知机器人获超亿元天使轮融资",
+        "excerpt": "上海灵知机器人（LogicOrigin）完成超亿元天使轮，禾赛科技领投，地平线、阳光电源产业基金仁发投资与华测导航跟投。创始人尹炜曾主导地平线世界模型 Epona。",
+        "content": "**本轮融资：** 上海灵知机器人有限公司（品牌名「逻辑起源」）完成超亿元天使轮融资，由禾赛科技领投，地平线、阳光电源产业基金仁发投资、华测导航跟投，光智资本担任财务顾问。公司成立于 2026 年 8 月，位于上海市金山区。\n\n**在下什么注：** 公司自我定位为「物理AI领域的 Claude Code」——不直接制造通用家用机器人本体，也不与大模型厂商正面竞争通用推理底座，而是聚焦端侧具身系统、物理交互后训练引擎、物理沙盒与机器人策略代码生成等基础设施层。其「代码驱动的物理后训练」让模型生成可执行的策略代码指导机器人，再用真实操作视频构建物理沙盒，通过强化学习与真实反馈更新模型；并提出面向端侧的「1.5+0.5」双系统架构，以减少多层指令转译带来的延迟。已与灵巧操作机器人厂商 Sharpa 签署战略合作。\n\n**团队背景：** 创始人兼 CEO 尹炜博士毕业于澳大利亚阿德莱德大学，师从沈春华；曾在大疆车载带队搭建对标特斯拉 FSD 的 4D 全自动标注系统；2024 年加入地平线从零组建世界模型团队，主导车端世界模型 Epona，相关研究入选 ICCV 2025。\n\n**需要留意：** 公司尚未发布可销售的标准化产品，融资金额为公开披露口径。本轮发生在具身智能融资退潮期——行业月度融资从 6 月的约 308.92 亿元降至 11 月的约 67.2 亿元。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 7,
+      "timeAgo": 62,
+      "date": "2026-12-13",
+      "en": {
+        "title": "An AI and a Laser Mass-Produce a Patient's Own Stem Cells in a Sealed Cartridge",
+        "excerpt": "Cellino unveiled Nebula, an automated platform that images cells daily, uses AI to pick healthy colonies and a laser to clear the rest. It holds an FDA Advanced Manufacturing Technology designation and sits inside Massachusetts General Hospital.",
+        "content": "**The machine:** On December 9 Cellino co-founder and CEO Nabiha Saklayen, a Harvard-trained physicist, introduced Nebula, which the company calls the first way to print new stem cells. The process starts with a routine blood draw. Blood cells are reprogrammed into induced pluripotent stem cells inside sealed cartridges; a microscope images them every day, AI flags the healthy colonies and quality drift, and a laser clears abnormal cells. Many cartridges run in parallel in a footprint small enough to sit inside a hospital.\n\n**Regulatory and clinical footing:** Cellino received an FDA Advanced Manufacturing Technology designation in May 2025 — a procedural advantage, not approval of a therapy. With Mass General Brigham it set up an in-hospital iPSC production center at Massachusetts General Hospital; the first application is a patient-specific Parkinson's disease therapy in a phase I study. The company has an ARPA-H award of up to 25 million dollars and says it has raised more than 120 million dollars in total.\n\n**The economics:** A single autologous iPSC line today costs an estimated 1 to 3 million dollars. Cellino's stated goal is roughly 10,000 dollars per line by 2030 — a two-order-of-magnitude cut it has not yet demonstrated at commercial scale.\n\n**Caveat:** Nebula is a manufacturing platform, not an approved treatment. Cellino publishes no clinical results from Nebula-made cells, no throughput figure beyond 'dozens of cartridges' and no pricing. Saklayen's post ended with: 'This is step one. More coming in 2027.'"
+      },
+      "zh": {
+        "title": "AI 加激光在密闭卡盒中批量制备患者自体干细胞，获 FDA 先进制造认定",
+        "excerpt": "Cellino 公布自动化平台 Nebula：每天成像、AI 识别健康细胞、激光清除异常细胞。该工艺获 FDA 先进制造技术认定，并已进入麻省总医院。",
+        "content": "**这套设备：** 12 月 9 日，Cellino 联合创始人兼 CEO、哈佛大学物理学博士纳比哈·萨克莱恩公布 Nebula，公司称其为「全球首个打印新干细胞的方式」。流程从常规抽血开始：血细胞在密闭卡盒中被重编程为诱导多能干细胞；系统每天用显微镜自动拍照，AI 识别质量达标的细胞并标记漂移，激光则清除异常细胞。多个卡盒可并行运行，体积小巧到足以放进医院。\n\n**监管与临床进展：** Cellino 于 2025 年 5 月获得 FDA「先进制造技术」（AMT）认定，这是程序性优势，不是疗法批准。公司已与 Mass General Brigham 在麻省总医院设立院内 iPSC 生产中心，首个应用是由神经外科医生主导的患者特异性帕金森病疗法，正作为 I 期试验开展。公司获得 ARPA-H 最高 2500 万美元资助，并称累计融资超过 1.2 亿美元。\n\n**成本账：** 目前单条自体 iPSC 细胞系成本估计为 100 万至 300 万美元。Cellino 公开目标是到 2030 年降至约 1 万美元，即下降两个数量级，但尚未在商业规模上验证。\n\n**需要留意：** Nebula 是制造平台，不是获批疗法。公司未公布由 Nebula 制备细胞的临床结果，也未给出「数十个卡盒」之外的吞吐数据与定价。萨克莱恩在帖文结尾写道：「这只是第一步，2027 年会有更多进展。」"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 7,
+      "timeAgo": 34,
+      "date": "2026-12-13",
+      "en": {
+        "title": "DeepMind's CANOS Models Clear Power-Grid Bottlenecks in Milliseconds",
+        "excerpt": "Google DeepMind introduced CANOS-PST and CANOS-Switch on December 11: physics-constrained models that recommend transformer and switch settings in milliseconds, cutting simulated line overloads by 31% and 21%.",
+        "content": "**The problem:** A grid can have enough generation overall while a few lines overheat because power cannot be routed around them. Operators usually fix this by redispatching generation, which is expensive; DeepMind cites over 17 billion dollars in US congestion costs in 2025 and an estimated 8.9 billion euros in Europe in 2024. Hardware such as phase-shifting transformers (PSTs) and substation switches can reroute power, but classical solvers are too slow to explore the combinations in real time.\n\n**The models:** Announced on December 11, CANOS-PST and CANOS-Switch are physics-constrained models that pair a graph neural network with an embedded differentiable AC power-flow solver. They take a grid snapshot — layout, demand and generation — and output physically valid settings: PST adjustments for the first, open/closed substation switches for the second.\n\n**The numbers:** On a synthetic network with more than 1,000 substations and 29 PSTs, CANOS-PST cut total line overloads by 31%, matching a traditional optimizer but running two to three orders of magnitude faster. On a comparable network with 15 switches, CANOS-Switch cut overloads by 21%, versus 10% for a fast approximate solver and 20% for a slower accurate one, at similar speedups. Test data came from realistic US-style synthetic networks and the ARPA-E Grid Optimization Competition.\n\n**Caveat:** The results are company-reported simulations, not live control-room deployments. DeepMind lists domain-expert evaluation and offline testing as prerequisites, and notes the two models control PSTs and switches separately rather than jointly."
+      },
+      "zh": {
+        "title": "DeepMind 发布 CANOS 双模型：毫秒级缓解电网拥堵",
+        "excerpt": "谷歌 DeepMind 12 月 11 日发布 CANOS-PST 与 CANOS-Switch：物理约束模型在毫秒级给出变压器与开关设置，在仿真中将线路过载降低 31% 与 21%。",
+        "content": "**问题是什么：** 电网整体发电量可能够用，但少数线路因电力无法绕行而过热。运营商通常靠重新调度发电来解决，代价高昂；DeepMind 引用数据称 2025 年美国电网拥堵成本超过 170 亿美元，2024 年欧洲拥堵管理约为 89 亿欧元。相移变压器（PST）与变电站开关本可重新路由电力，但传统求解器太慢，难以及时遍历海量组合。\n\n**模型怎么做：** 12 月 11 日发布的 CANOS-PST 与 CANOS-Switch 是物理约束模型，把图神经网络与嵌入式可微交流潮流求解器结合。输入电网快照（布局、需求与发电），输出符合物理规律的控制设置：前者给 PST 调整量，后者给变电站开关的开合状态。\n\n**关键数字：** 在含千余座变电站、29 台 PST 的合成电网上，CANOS-PST 将总线路过载降低 31%，与传统优化器相当但快 2 至 3 个数量级；在含 15 个开关的类似电网上，CANOS-Switch 将过载降低 21%，优于快速近似求解器的 10%，接近慢速精确优化器的 20%。测试数据来自模拟美国输电网络的合成数据集与 ARPA-E 电网优化竞赛。\n\n**需要留意：** 结果为厂商自报的仿真数据，尚未在真实调度室部署。DeepMind 明确列出领域专家评估与离线测试为前置条件，并指出两个模型目前分别控制 PST 和开关，尚不能联合调度。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 8,
+      "timeAgo": 20,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Nvidia Will Rent, Not Sell, Its Newest AI Systems to Regional Cloud Providers",
+        "excerpt": "In written testimony to a House intelligence committee, Huang said regional clouds will lease complete Vera Rubin systems while Nvidia keeps ownership for the hardware's entire life. CoreWeave fell 6.4% and Nebius 9.9%.",
+        "content": "**The change:** In written testimony submitted to the US House intelligence committee on December 10, Nvidia CEO Jensen Huang said that starting with the Vera Rubin generation, regional cloud providers will obtain complete AI systems under a lease rather than a purchase. Operators can run the hardware and sell compute, but cannot resell it, and Nvidia retains title for the equipment's entire useful life.\n\n**The compliance machinery:** Nvidia says it will conduct periodic on-site checks and use its Fleet Intelligence tooling to verify GPU identity and location, and will require cloud providers to disclose end users. Where serving a customer needs a US export license, that license must be obtained before capacity is made available. Large US hyperscalers such as Microsoft, Amazon and Google are outside the change; Nvidia is not stopping sales outright.\n\n**The market reaction:** The plan eases the upfront capital burden for neoclouds, but it also removes GPUs from the balance sheet as collateral for loans like the one CoreWeave secured against H100s in 2023. Shares fell 6.4% for CoreWeave, 9.9% for Nebius and about 4.7% for the Philadelphia semiconductor index; Nvidia closed down 5.46%. About 41% of Nvidia's 47 billion dollars in third-quarter revenue came from non-hyperscale customers.\n\n**Caveat:** Nvidia has not published the list of affected providers. Analysts disagree on scope — some expect Asian regional clouds to be the main target, others include US-based CoreWeave and Netherlands-based Nebius. Server makers' role under the lease model is also unspecified."
+      },
+      "zh": {
+        "title": "英伟达拟对区域云厂商「只租不卖」最新 AI 系统，产权全程归己",
+        "excerpt": "黄仁勋在提交给美国众议院情报委员会的书面证词中称，区域云厂商将以租赁方式获得 Vera Rubin 整机，产权在全生命周期归英伟达。CoreWeave 跌 6.4%，Nebius 跌 9.9%。",
+        "content": "**变化是什么：** 12 月 10 日，英伟达 CEO 黄仁勋在提交给美国众议院情报委员会的书面证词中表示，从 Vera Rubin 这一代起，区域云服务商将以租赁而非购买的方式获得完整 AI 计算系统。云厂商可以运营设备并对外出租算力，但无权转售，设备在整个使用寿命内产权归英伟达。\n\n**配套监管：** 英伟达将定期现场检查，并用 Fleet Intelligence 工具核验 GPU 身份、安装位置与使用情况，同时要求云厂商披露最终用户；若向某用户开放算力需美国出口许可，须先取得许可再开通。微软、亚马逊、谷歌等美国大型云厂商不在调整范围内，英伟达并非全面停售。\n\n**市场反应：** 租赁减轻了 neocloud 前期购卡与融资压力，但也让 GPU 不再是可用于抵押的资产——CoreWeave 在 2023 年曾以 H100 作为抵押获得融资。消息后 CoreWeave 收跌 6.4%、Nebius 跌 9.9%、费城半导体指数跌约 4.7%，英伟达跌 5.46%。英伟达第三季度 470 亿美元收入中约 41% 来自非超大规模客户。\n\n**需要留意：** 英伟达尚未公布适用的云厂商名单。分析师判断不一：有人认为主要针对亚洲区域云厂商，也有人认为美国的 CoreWeave 与在美运营的 Nebius 都会被覆盖；服务器厂商在租赁模式中的角色也未说明。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 6,
+      "timeAgo": 36,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Xianyu Bans Overseas Model Accounts, API Keys and Token Resales",
+        "excerpt": "China's second-hand marketplace Xianyu published six categories of prohibited AI goods on December 11, covering overseas model accounts, API keys, token quotas, jailbreaks, watermark removal and deepfake tools.",
+        "content": "**The announcement:** On December 11 Xianyu published a governance notice on AI-related goods and services, citing rules including China's Interim Measures for Generative AI Services. It names six priority categories for enforcement.\n\n**What is banned:** First, overseas model accounts and services — buying, selling, renting or sharing accounts for ChatGPT, Claude, Gemini, Sora and others, plus paid registration, deployment or content-generation help. Second, API keys and relay services: keys plus self-built or third-party proxy, mirror and aggregation interfaces, regardless of whether the model is domestic or overseas. Third, tokens and call quotas, however they are labelled — credits, top-ups, redemption codes or keys. Fourth, jailbreak and cracking tools. Fifth, tools that delete or hide AI-generated content labels or watermarks. Sixth, deepfake and abuse tools, including face swaps, non-consensual image tools, essay ghostwriting, mass messaging and model-poisoning or adversarial-sample services.\n\n**Enforcement:** The platform says renaming, homophones and coded wording do not avoid the rules. It will delete listings and may restrict posting or freeze accounts, with appeal and reporting channels available.\n\n**Why it matters:** The notice targets a gray market that has thrived around access to overseas models and cheap token resale. It is a platform rule enforcing existing regulation, not new legislation, and it applies to domestic as well as overseas models for API keys and tokens."
+      },
+      "zh": {
+        "title": "闲鱼发布 AI 商品治理公告：禁售境外大模型账号、API 密钥与 Token 交易",
+        "excerpt": "闲鱼 12 月 11 日发布治理公告，列出六类重点治理对象：境外大模型账号、境内外 API 密钥与中转、Token 额度、越狱破解、去标识水印及深度伪造滥用工具。",
+        "content": "**公告内容：** 12 月 11 日，闲鱼发布《关于规范 AI 相关商品及服务的治理公告》，依据《生成式人工智能服务管理暂行办法》等法规，明确六类重点治理对象。\n\n**六类禁售范围：** 一是境外大模型相关商品及服务，包括 ChatGPT、Claude、Gemini、Sora 等账号的买卖、出租、共享、会员代购代充及代注册、代部署、代生成内容。二是境内外大模型 API 密钥及中转服务，涵盖自建或第三方中转站、代理、镜像、聚合调用接口，不区分境内外模型。三是 Token 及调用额度，无论以「额度」「积分」「充值」「兑换码」名义还是 API 密钥形式交付。四是模型越狱、破解工具与教程。五是删除、篡改、隐匿 AI 生成内容标识或水印的工具。六是深度伪造与滥用工具，包括 AI 换脸、去衣、论文代写、短信骚扰、模型投毒与对抗样本生成。\n\n**处理方式：** 平台明确改名、谐音、暗语等方式同样属于治理范围；核实后将删除违规商品或信息，并视情节限制发布、冻结账号，同时提供申诉与举报渠道。\n\n**为何重要：** 该公告针对围绕境外模型访问与廉价 Token 转售形成的灰产，是平台对既有法规的执行，并非新立法；其中 API 密钥与 Token 两条对境内外模型一视同仁。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 8,
+      "timeAgo": 24,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Ex-Safety Staff at OpenAI and Anthropic Push Lawmakers to Cap Frontier AI's Pace",
+        "excerpt": "Gavin Weinberg and Jasmine Wang have joined the nonprofit Encode as technical policy advisers, backing California's SB 27 to cap compute used for frontier research, including recursive self-improvement.",
+        "content": "**Who moved:** Gavin Weinberg resigned from Anthropic and Jasmine Wang, formerly on OpenAI's safety team, has joined the policy nonprofit Encode as technical advisers, according to TechCrunch. Wang says she was fired under what she calls suspicious circumstances. Both argue that labs cannot be relied on to police themselves in a race they see as collective-action failure.\n\n**The bills:** Encode co-sponsored California's SB 53 transparency law and is now co-sponsoring SB 27, the Keeping Human Control of AI Act. It would let the state cap compute for frontier research, including recursive self-improvement (RSI), and impose a waiting period between changing a frontier model's weights and using it to build the next system. Related proposals include California's AB 1 for state-assigned evaluators with emergency powers, New York's RAISE Act 2.0, and federal FRONTIER, SAFE AI and whistleblower-protection bills.\n\n**Their evidence:** Weinberg says Claude was leading about 1% of Anthropic's research and development when he joined in February and about 26% by August; a November METR report estimated AI likely drove about 80% of recent acceleration, while calling that figure highly uncertain. OpenAI disputes the framing, pointing to two leadership decisions to pause frontier training and a delayed GPT-6.1 Astra release. Anthropic says it introduced a 14-day waiting period and delayed pretraining by at least six weeks.\n\n**Caveat:** None of this is law yet. The internal percentages and workplace accounts are the former employees' statements, and the labs contest the characterization."
+      },
+      "zh": {
+        "title": "OpenAI 与 Anthropic 前安全员工转向立法者，推动限制前沿 AI 研发速度",
+        "excerpt": "Gavin Weinberg 与 Jasmine Wang 加入非营利组织 Encode 任技术政策顾问，支持加州 SB 27 限制前沿研发算力，包括对递归自我改进设限。",
+        "content": "**谁加入了：** 据 TechCrunch 报道，Gavin Weinberg 从 Anthropic 离职，曾在 OpenAI 安全团队任职的 Jasmine Wang 一同加入非营利政策组织 Encode，担任技术政策顾问。王称自己是在「可疑情况下」被解雇。两人认为，在被视为集体行动困境的竞赛中，不能指望实验室自我约束。\n\n**推动哪些法案：** Encode 曾共同发起加州 SB 53 透明度法案，目前正共同发起 SB 27（Keeping Human Control of AI Act）。该法案将允许州政府限制用于前沿研究的算力（含递归自我改进 RSI），并在前沿模型权重改动后、用其研发下一代系统之前设置等待期。相关提案还包括加州 AB 1（派驻州指派评估员并赋予紧急停权）、纽约 RAISE Act 2.0，以及联邦层面的 FRONTIER、SAFE AI 与 AI 举报人保护法案。\n\n**他们拿出的证据：** Weinberg 称 2 月加入时 Claude 主导约 1% 的公司研发，到 8 月约 26%；11 月 METR 报告估计 AI 促成了近期约 80% 的加速，但同时强调该数字高度不确定。OpenAI 反驳这一说法，指出领导层曾两次暂停前沿训练并推迟 GPT-6.1 Astra 发布；Anthropic 称已设置 14 天等待期，并将下一代预训练推迟至少六周。\n\n**需要留意：** 上述法案均尚未成为法律；内部比例与职场描述为前员工的陈述，当事公司对此有异议。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 6,
+      "timeAgo": 28,
+      "date": "2026-12-13",
+      "en": {
+        "title": "Huawei Says Ascend Shipped Over a Million Chips and Targets 10-Trillion-Parameter Training",
+        "excerpt": "At a December 12 open-source conference in Beijing, Huawei's Zhang Xiwei said Ascend will support next-generation 10-trillion-parameter pretraining. Rotating chairman Xu Zhijun said annual revenue may top one trillion yuan.",
+        "content": "**The event:** At the 2026 Ascend Open Source Software Conference held on December 12 in Beijing's Zhongguancun, Huawei vice president and computing product line president Zhang Xiwei said Ascend will keep improving fused operators, parallel acceleration and system stability to support next-generation 10-trillion-parameter (10T) model pretraining. He said Ascend will work natively with Triton, PyTorch, vLLM, SGLang and verl, and keep investing in agentic AI, physical AI and autonomous driving. The conference also released an Open Intelligent Computing Ecosystem Development Report.\n\n**The scale claims:** In a separate disclosure the same day via Huawei's internal forum, rotating chairman Xu Zhijun said 2026 revenue could cross one trillion yuan and that Ascend chip shipments had passed one million units, well above expectations at the start of the year, with a possible tenfold increase over five years. He flagged supply constraints as the biggest limit in coming years.\n\n**The ecosystem numbers:** Ascend software chief Li Shouping said the CANN community has open-sourced more than 35 million lines of code, with external contributions exceeding 50%; Ascend works with over 90 mainstream open-source communities, and more than 200 open models can run on Ascend on their release day. PyTorch has natively supported Ascend since version 2.1, with over 95% basic API parity.\n\n**Caveat:** Shipment, revenue and growth figures are company statements, not audited results, and no shipment breakdown by chip model was given."
+      },
+      "zh": {
+        "title": "华为称昇腾今年发货破百万颗，锚定 10 万亿参数级模型预训练",
+        "excerpt": "12 月 12 日北京昇腾开源软件大会上，华为张熙伟称昇腾将支撑下一代 10T 级模型预训练；轮值董事长徐直军披露全年营收有望破万亿、昇腾发货破百万颗。",
+        "content": "**大会说了什么：** 12 月 12 日，2026 昇腾开源软件大会在北京中关村国际创新中心举行。华为副总裁、计算产品线总裁张熙伟表示，昇腾将围绕融合算子、并行加速、系统稳定性持续构筑能力，支撑下一代 10T（十万亿）级模型预训练，并全面拥抱 Triton、PyTorch、vLLM、SGLang、verl 等开源社区，面向 Agentic AI、物理 AI、自动驾驶持续投入。大会还联合发布了《开放智算生态发展报告》。\n\n**规模数字：** 同日经华为心声社区披露，轮值董事长徐直军称 2026 年全年营收有望跨过万亿元关口；昇腾芯片当年发货量突破百万颗，大幅超出年初预期，未来五年有望实现 10 倍增长；他同时提醒未来几年最大约束仍是供应不足。\n\n**生态数据：** 昇腾计算基础软件业务总经理李守平称，CANN 社区已开源 3500 多万行代码，外部贡献占比超 50%；昇腾与 90 多个主流开源社区深度融合，200 多个开源大模型发布当天即可在昇腾上线；PyTorch 自 2.1 版本起原生接入昇腾，基础 API 一致率超过 95%。\n\n**需要留意：** 发货量、营收与增长目标均为公司口径，非经审计数据，也未披露按芯片型号划分的出货结构。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 5,
+      "timeAgo": 22,
+      "date": "2026-12-13",
+      "en": {
+        "title": "JD.com Opens Public Beta of JoyAI, a Personal Agent Spanning Retail, Travel and Chat Apps",
+        "excerpt": "JD.com opened a public beta of its JoyAI app on December 13. Built on its own JoyAI base model, the agent links retail, logistics and food delivery with WeChat, Feishu, mail and Didi.",
+        "content": "**What launched:** JD.com has opened a public beta of its JoyAI app, built on the company's in-house JoyAI foundation model. The product is pitched as a personal agent that reaches beyond a single app: internally it connects retail, logistics, food delivery, health, travel and housekeeping; externally it links to WeChat, Feishu, email, Didi and travel-booking platforms.\n\n**What it can do:** The app supports long-running tasks, both scheduled and event-triggered execution, cross-device push notifications and making phone calls on the user's behalf. In demonstrations it handled composite requests in one pass — booking transport and a hotel, arranging cleaning, and tracking orders. Coverage reports describe it as a representative sample of personal agents entering real-world use in China.\n\n**Why it matters:** The product puts an agent at the entry point where real transactions happen, rather than stopping at answers. That shifts competition from model benchmarks to which services an agent can actually complete end to end.\n\n**Caveat:** The capabilities come from company demonstrations and press coverage; no independent success-rate, error or task-completion metrics were published, and the beta's availability and pricing terms were not fully specified."
+      },
+      "zh": {
+        "title": "京东 JoyAI App 开启公测：Personal Agent 打通零售、物流与外部生态",
+        "excerpt": "京东 JoyAI App 开启公测，基于自研 JoyAI 基座模型，向内打通零售、物流、外卖，向外连接微信、飞书、邮件与滴滴等平台。",
+        "content": "**上线了什么：** 京东 JoyAI App 开启公测，产品基于京东自研 JoyAI 基座模型，定位为个人智能体（Personal Agent）：向内打通零售、物流、外卖、健康、酒旅、家政，向外连接微信、飞书、邮件、滴滴、途牛等平台。\n\n**能做什么：** 该 App 支持长线程任务、定时与事件双触发、跨端推送及代打电话。实测中可一次完成订票、订酒店、约保洁、跟踪订单等复合任务，被报道视为国内 Personal Agent 落地的代表样本。\n\n**为何重要：** 产品把智能体放到了真实交易发生的入口，而不止于回答问题。竞争焦点由此从模型跑分转向智能体究竟能端到端完成哪些服务。\n\n**需要留意：** 相关能力来自厂商演示与媒体报道，未见独立成功率、错误率或任务完成度指标；公测的开放范围与资费条款也未完整披露。"
+      }
+    }
+  ]
+}
