@@ -1,0 +1,202 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=600&fit=crop",
+    "category": "policy",
+    "readTime": 8,
+    "timeAgo": 8,
+    "date": "2026-12-14",
+    "en": {
+      "title": "Meta Blocks General-Purpose AI Assistants From WhatsApp Business API on December 14",
+      "excerpt": "Meta began cutting third-party general-purpose AI agents off the WhatsApp Business API on December 14 in the US and most countries, while its own Muse assistant expands. The UK CMA opened an antitrust probe on December 9.",
+      "content": "**What changed:** Starting December 14, Meta is enforcing a rule that bars general-purpose AI assistants from the WhatsApp Business API in the United States and most other countries. Instinct, a viral personal-assistant agent with millions of active users, is the first named casualty. Its founder Noah Shinn announced the cutoff on X on December 10. Access remains in Europe, Brazil and Turkey — the regions where regulators have pressed Meta hardest.\n\n**The timing:** The cutoff lands exactly as Meta rolls out its own competing agent, Muse, across Facebook, Messenger, Instagram and WhatsApp. The underlying policy is not new: Meta changed its Business API terms in October 2025 to prohibit third-party general-purpose assistants. What is new is the visible enforcement. A Meta spokesperson said general-purpose AI assistants are not permitted on the Business API, and disputed the idea that the API is a core distribution channel for chatbots.\n\n**Regulatory backdrop:** The European Commission earlier this year ordered Meta to allow third-party AI chatbots on WhatsApp. The UK Competition and Markets Authority opened an investigation on December 9 into whether the block breaches competition law, and may impose interim access for rival agents. Meta reported 3.64 billion daily active people across its apps in Q3 and 64.601 billion dollars in revenue.\n\n**What to watch:** Instinct has already launched a standalone Android app, an early-test iOS version, and integrations with Signal, Telegram and Google Messages via RCS. Shinn says affected users can carry over memory, connected accounts and in-progress tasks. The incident is a concrete test of whether messaging platforms can favour their own AI agents while facing open-access demands from regulators."
+    },
+    "zh": {
+      "title": "Meta 12 月 14 日起禁止通用 AI 助手接入 WhatsApp 商业接口，英国启动反垄断调查",
+      "excerpt": "Meta 自 12 月 14 日起在美国及多数国家屏蔽第三方通用 AI 助手使用 WhatsApp 商业接口，自家 Muse 却全面扩张；英国 CMA 已于 12 月 9 日立案调查。",
+      "content": "**变了什么：** 自 12 月 14 日起，Meta 在美国及多数国家执行新规，禁止通用型 AI 助手使用 WhatsApp 商业 API。走红的个人助理智能体 Instinct 成为首个被点名对象，其创始人诺亚·辛恩（Noah Shinn）12 月 10 日在 X 上公布了这一限制。Instinct 拥有数百万活跃用户。欧洲、巴西、土耳其三个监管施力最多的地区仍保留接入。\n\n**时间点很微妙：** 封锁生效之际，Meta 正把自家竞品智能体 Muse 铺开到 Facebook、Messenger、Instagram 与 WhatsApp。政策本身并不新：Meta 早在 2025 年 10 月就修改商业 API 条款，禁止第三方通用助手；新的是这次公开执行。Meta 发言人表示通用 AI 助手不获准使用商业 API，并反驳监管方将这些聊天机器人视为 API 主要分发渠道的说法。\n\n**监管背景：** 欧盟委员会今年早些时候已要求 Meta 允许第三方 AI 聊天机器人进入 WhatsApp。英国竞争与市场管理局（CMA）12 月 9 日立案，调查该封锁是否违反竞争法，并可能要求临时向竞品开放。Meta 三季度披露旗下应用日活 36.4 亿、营收 646.01 亿美元。\n\n**需要留意：** Instinct 已推出独立安卓应用、早期测试的 iOS 版本，并通过 RCS 接入 Signal、Telegram 与谷歌 Messages。辛恩称受影响用户可带走记忆、已连接账户与进行中的任务。此事正检验：在监管要求开放的压力下，消息平台能否既偏袒自家 AI 智能体又不触犯竞争法。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop",
+      "category": "cv",
+      "readTime": 7,
+      "timeAgo": 30,
+      "date": "2026-12-14",
+      "en": {
+        "title": "Ai2 Open-Sources Molmo 3: A Compact Vision Model That Judges Distance Better Than Gemini",
+        "excerpt": "The Allen Institute for AI released 4B and 8B versions of Molmo 3 with code, weights and full training data. On point-distance estimation it scores 83 percent versus 62 percent for Gemini 4 Argon, per Ai2's own technical report.",
+        "content": "**What shipped:** On December 12 the Allen Institute for AI (Ai2) released Molmo 3, an open vision model built for 3D spatial reasoning. It comes in 4-billion and 8-billion-parameter versions, and Ai2 published code, weights and the full training data on Hugging Face and GitHub — not just the weights. It is the final release in its four-part Beyond the Model series.\n\n**What it can do:** Molmo 3 reports distances in metres, judges which way a surface faces, matches the same point across camera views and flags when a point is occluded. It can mark an object with a point, trace its outline or draw a 3D bounding box, and does segmentation without a separate helper model such as Meta SAM. A feature called DoPoints overlays step-by-step instructions on a photo; its training set took 552 human annotators.\n\n**The benchmarks:** Ai2's technical report puts single-point distance accuracy at 83 percent, against 62 percent for Gemini 4 Argon. On distance between two points, the 8B model scores 76.0 and the 4B 77.3, versus 58.3 for Gemini and 55.2 for GPT-6 Astra. On surface orientation, Molmo 3 8B reaches 74.7 percent, narrowly ahead of specialist model Metric3D v2 at 72.4 percent.\n\n**What to watch:** The picture is not uniformly favourable. Gemini 4 Argon still beats Molmo 3 at marking and cutting out objects, and specialist models lead on established benchmarks such as NYUv2. Ai2 says general capabilities are retained from Molmo 2 but long-video performance slips slightly. In robot-control tests, a MolmoBot arm built on Molmo 3 picked and placed objects more reliably than the original, especially on harder spatial tasks. All figures are Ai2's own measurements."
+      },
+      "zh": {
+        "title": "艾伦研究所开源 Molmo 3：小尺寸视觉模型测距胜过 Gemini，3D 空间理解成亮点",
+        "excerpt": "艾伦人工智能研究所 12 月 12 日开源 Molmo 3，提供 4B 与 8B 两版并公开代码、权重与完整训练数据。厂商技术报告称单点测距准确率 83%，高于 Gemini 4 Argon 的 62%。",
+        "content": "**发布了什么：** 12 月 12 日，艾伦人工智能研究所（Ai2）发布面向 3D 空间理解的开源视觉模型 Molmo 3，提供 40 亿（4B）与 80 亿（8B）两个参数版本。Ai2 在 Hugging Face 与 GitHub 公开了代码、权重和完整训练数据，而不只是权重。这是其「Beyond the Model」系列四连发的最后一件。\n\n**能做什么：** Molmo 3 能以米为单位输出距离，判断表面朝向，跨多个相机视角匹配同一个点并标记遮挡，还能用点标记物体、描出轮廓或画 3D 包围框，且不依赖 SAM 这类独立分割模型。其 DoPoints 功能可把操作步骤直接画在照片上，训练集由 552 名人工标注者完成。\n\n**基准表现：** 据 Ai2 技术报告，单点测距准确率 83%，Gemini 4 Argon 为 62%；两点间距离任务上，8B 得 76.0、4B 得 77.3，高于 Gemini 的 58.3 与 GPT-6 Astra 的 55.2；表面朝向任务上 8B 达 74.7%，略胜专用模型 Metric3D v2 的 72.4%。\n\n**需要留意：** 结果并非全面占优。Gemini 4 Argon 在物体标记与抠图两项仍更强，专用模型在 NYUv2 等成熟基准上领先。Ai2 承认保留 Molmo 2 通用能力的同时，长视频任务略有退步。机器人实测中，搭载 Molmo 3 的 MolmoBot 机械臂在较难空间任务上成功率高于原版。上述数字均为厂商自报。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
+      "category": "llm",
+      "readTime": 7,
+      "timeAgo": 48,
+      "date": "2026-12-14",
+      "en": {
+        "title": "BAAI and Peking University Release StreamDLM, the First Diffusion-Language Streaming Video Model",
+        "excerpt": "StreamDLM comes in 4B and 8B sizes and uses a diffusion backbone for live video understanding. The team reports first-token latency under 101 ms and adaptation to nine chip types, with several wins on five streaming benchmarks.",
+        "content": "**What shipped:** Beijing Academy of Artificial Intelligence (BAAI) and Peking University released StreamDLM, described as the first streaming video-understanding model built on a diffusion language model. It comes in 4B and 8B sizes. Instead of patching the autoregressive route, the team feeds a block-diffusion model — which predicts multiple tokens in one step — directly into continuously arriving video frames.\n\n**How it works:** The backbone splits its cache into two tracks: an observation history for incoming frames and user questions, and an answer history for the model's own replies. Three mechanisms — a pre-answer gate, block-level context management and shared-context packing — enable proactive alerts, real-time interruption and long-range memory. Roughly 600,000 long-session streaming examples were used for training.\n\n**The numbers:** In unquantised BF16 single-card tests, StreamDLM-4B hits 97.5 ms first-token latency, 194.4 tokens per second and 19.0 GB peak memory; the 8B variant reaches 100.9 ms, 139.1 tokens per second and 28.3 GB. The team reports several firsts across five public streaming video benchmarks and a 16.4-percentage-point lead on proactive response. Through the FlagOS stack, the model was adapted to nine chips including Ascend 910B and 910C, MetaX C550, T-Head and NVIDIA A100.\n\n**What to watch:** All benchmarks and latency figures come from the team's own tests, not independent evaluation. The next stated steps are cutting the visual-memory footprint, adding smaller on-device and larger sizes, and extending the parallel architecture to real-time audio and ambient sound."
+      },
+      "zh": {
+        "title": "智源联合北大发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型",
+        "excerpt": "StreamDLM 提供 4B 与 8B 两版，用扩散骨干做实时视频理解。团队称首字延迟低于 101 毫秒、适配 9 款芯片，并在五大流式基准上取得多项第一。",
+        "content": "**发布了什么：** 北京智源人工智能研究院联合北京大学发布 StreamDLM，号称业内首个基于扩散语言模型的流式视频理解模型，提供 4B 与 8B 两个尺寸。团队跳出自回归路线的反复修补，把支持单步并行生成多个 token 的块扩散模型直接引入持续涌入的视频帧。\n\n**怎么做到的：** 模型在统一骨干内把缓存拆成两轨——将持续进入的画面与提问写入「观测历史」，把自身回复存入「回答历史」，让「看」与「说」互不阻塞。预回答门控、块级上下文管理、共享上下文打包三项机制，打通主动提醒、实时打断与长程记忆；训练用到近 60 万条长会话流式数据。\n\n**实测数据：** 在未量化的原生 BF16 单卡实测中，4B 版首字延迟 97.5 毫秒、吞吐 194.4 tokens/s、峰值显存 19.0 GB；8B 版为 100.9 毫秒、139.1 tokens/s、28.3 GB。团队称在五大公开流式视频基准上拿下多项第一，主动响应领先 16.4 个百分点。借助 FlagOS 技术栈，模型已完成昇腾 910B/910C、沐曦 C550、平头哥及英伟达 A100 等 9 款芯片适配。\n\n**需要留意：** 上述基准与延迟均为团队自测，尚无独立评测。下一步方向是压低视觉记忆显存开销、扩展更小端侧与更大参数版本，并把并行架构延伸到实时音频与环境声感知。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "readTime": 6,
+      "timeAgo": 22,
+      "date": "2026-12-14",
+      "en": {
+        "title": "UBTech's Walker S3 Humanoid Rehearses Rescue Work in Hazardous Simulated Environments",
+        "excerpt": "UBTech released a training video on December 13 showing Walker S3 humanoids scouting, delivering supplies and helping carry a stretcher through narrow, dusty, low-light conditions. The company frames it as simulation-based validation, not real firefighting.",
+        "content": "**What was shown:** On December 13 UBTech released a documentary video of its new Walker S3 humanoid in rescue training. Multiple units navigated a simulated hazardous environment — narrow passages, heavy dust and sharply fluctuating light — performing reconnaissance, emergency supply delivery and assisted casualty transfer. They demonstrated a kneeling brace to form a human ladder and synchronised stretcher lifting with human rescuers.\n\n**Hardware and software:** Walker S3 uses a more human-like hip structure with 332 degrees of waist rotation for tight spaces, high-rigidity cross-shaft joints and 7-degree-of-freedom arms. A nine-camera distributed panoramic array and a self-developed 3-megapixel stereo system lift recognition accuracy by 46 percent, the company says. Onboard compute reaches 2,070 TOPS, reported as five to six times the previous generation. A VLA model, pure-vision spatial intelligence, a Co-Agent swarm network 3.0 and a Thinker-RSI self-evolution framework handle perception and multi-robot task splitting. Millisecond-level automatic emergency braking supports advance scouting.\n\n**Physical specs:** The robot weighs 59.3 kg using aerospace-grade lightweight materials, runs up to eight hours and supports 30-second hot-swap battery changes.\n\n**What to watch:** UBTech explicitly frames this as simulated, structured training to validate human-robot coordination and gather real-condition data, not deployment in a live high-rise fire. All accuracy and compute figures are company claims; there is no independent success-rate benchmark for the rescue tasks."
+      },
+      "zh": {
+        "title": "优必选 Walker S3 人形机器人在高危模拟环境完成救援实战训练",
+        "excerpt": "优必选 12 月 13 日发布 Walker S3 救援训练纪实：多台机器人在狭窄、粉尘、光照剧变的模拟环境中探路、投送物资、协同抬担架。公司强调这是模拟验证，非真实火场。",
+        "content": "**展示了什么：** 12 月 13 日，优必选发布新一代人形机器人 Walker S3 的救援训练纪实视频。多台机器人进入高仿真的高危模拟环境，在狭窄通道、粉尘弥漫、光照剧烈波动等条件下执行探路勘察、应急物资投送与受困人员转运，并展示屈膝顶撑搭人梯、与救援人员同步抬担架等动作。\n\n**本体与算法：** Walker S3 采用更拟人的髋关节结构，腰部支持 332 度旋转以适应狭窄空间，配高刚性十字轴关节与 7 自由度双臂。9 目分布式全景视觉矩阵加自研 300 万像素双目立体视觉，公司称识别精度提升 46%；端侧算力达 2070 TOPS，据称为上一代的 5 至 6 倍。VLA 大模型、纯视觉空间智能、Co-Agent 群脑网络 3.0 与 Thinker-RSI 自进化框架负责感知与多机任务拆解，毫秒级 AEB 主动避障支持先行探路。\n\n**整机参数：** 机身采用航空级轻量化材料，重 59.3 公斤，续航最长 8 小时，支持 30 秒热插拔换电。\n\n**需要留意：** 优必选明确表示这是模拟化、结构化的救援训练，用于验证复杂高危场景下的人机协同并采集实测数据，并非投入真实高层火灾现场。识别精度、算力等均为公司口径，救援任务没有独立成功率基准。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "readTime": 6,
+      "timeAgo": 72,
+      "date": "2026-12-14",
+      "en": {
+        "title": "FDA Clears Phase I Trial for MRANK-106, MindRank's Second AI-Designed First-in-Class Drug",
+        "excerpt": "MindRank said on December 10 the FDA cleared a Phase I study of MRANK-106 with MD Anderson, targeting relapsed AML and high-risk MDS. It is an oral dual WEE1/YES1 inhibitor designed with the company's AI platform.",
+        "content": "**What was cleared:** On December 10, AI-native drug developer MindRank announced that the US FDA had cleared a Phase I clinical study of MRANK-106, run with the University of Texas MD Anderson Cancer Center. The investigator-initiated trial will enroll patients with relapsed or refractory acute myeloid leukemia and high-risk myelodysplastic syndromes. It will assess safety, tolerability, the recommended Phase II dose and preliminary anti-tumour activity in the United States.\n\n**What the drug is:** MRANK-106 is a first-in-class oral dual WEE1/YES1 inhibitor designed with MindRank's MAP engine. The company used its PharmKG knowledge graph to identify YES1 as a target synergistic with WEE1, then its Molecule Pro platform to design molecules hitting both. It is the company's second AI-designed first-in-class candidate to reach the clinic.\n\n**The preclinical claim:** MindRank says preclinical data show roughly tenfold greater tumour-cell inhibition than Zentalis candidate ZN-c3, with a tissue-to-plasma concentration ratio of 120 to 1. It was named a preclinical candidate in November 2023 and received FDA clearance for solid-tumour studies in March 2025; this Phase I expands it to blood cancers.\n\n**What to watch:** The tenfold comparison and 120-to-1 ratio are company-reported preclinical figures, not clinical outcomes. Phase I is primarily a safety and dose-finding study, so efficacy in patients remains unproven. MindRank says it holds four INDs and more than 30 multimodal candidates; those are also company disclosures."
+      },
+      "zh": {
+        "title": "德睿智药第二款 AI 设计新药 MRANK-106 获 FDA 批准 I 期临床",
+        "excerpt": "德睿智药 12 月 10 日宣布，与 MD 安德森癌症中心合作的 MRANK-106 I 期研究获 FDA 批准，面向复发难治性 AML 与高危 MDS。该药为 AI 设计的口服 WEE1/YES1 双靶点抑制剂。",
+        "content": "**获批了什么：** 12 月 10 日，AI 原生药物研发公司德睿智药（MindRank）宣布，其与德克萨斯大学 MD 安德森癌症中心合作的 MRANK-106 I 期临床研究获美国 FDA 批准。这项由研究者发起的试验面向复发或难治性急性髓系白血病（AML）及高危骨髓增生异常综合征（MDS）患者，将在美国评估安全性、耐受性、II 期推荐剂量并探索初步抗肿瘤活性。\n\n**药物是什么：** MRANK-106 是同类首创的口服 WEE1/YES1 双靶点抑制剂，由德睿智药自研 MAP 药物设计引擎开发。公司先用 PharmKG 知识图谱筛选出与 WEE1 协同的靶点 YES1，再用 Molecule Pro 平台设计可同时抑制两个靶点的小分子。这是该公司第二款进入临床的 AI 设计同类首创候选药。\n\n**临床前说法：** 公司称临床前数据显示，MRANK-106 对肿瘤细胞的抑制活性约为 Zentalis 候选药 ZN-c3 的 10 倍，组织与血浆浓度比达 120 比 1。该药 2023 年 11 月被确认为临床前候选化合物，2025 年 3 月获 FDA 许可开展实体瘤研究，此次 I 期把适应症扩展到血液肿瘤。\n\n**需要留意：** 10 倍抑制活性与 120 比 1 浓度比均为公司自报的临床前数据，不是临床结果。I 期以安全性和剂量探索为主，患者疗效尚未得到验证。公司称已手握 4 个 IND 与 30 多个多模态候选药，同属公司披露口径。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "readTime": 7,
+      "timeAgo": 60,
+      "date": "2026-12-14",
+      "en": {
+        "title": "Gates Calls Trump's Nvidia Board Intervention Very Unusual and Says Huang Is Not Irreplaceable",
+        "excerpt": "In a December 11 CNBC interview, Bill Gates said direct government pressure on Nvidia's board was very unusual and that Jensen Huang, while excellent, is not irreplaceable. Congressional scrutiny of the administration's role is widening.",
+        "content": "**What he said:** In a December 11 interview with CNBC's Andrew Ross Sorkin, Microsoft co-founder Bill Gates criticised the Trump administration's involvement in Nvidia's board decisions as very unusual. Trump has publicly said he spoke directly and indirectly with board members and took credit for securing Jensen Huang's return as CEO. Gates said a Republican administration directly telling a corporate board what to do is not how things should work, while noting he did not know the full details.\n\n**On Huang:** Gates said Huang has done a superb job but is not irreplaceable, pointing to Amazon, Google, Microsoft and AMD as companies that have also made strong progress. He argued Nvidia should clarify a succession plan so the company can transition smoothly if its CEO's health forces a change, and asked whether the board would restructure reporting lines.\n\n**The wider context:** Huang had stepped down from the CEO, president and director roles amid a matter that raised national-security questions, then returned in a unanimous board vote after the administration's involvement. Gates also warned that AI is intensifying cyberattacks, saying events could eventually happen every week.\n\n**What to watch:** Congressional scrutiny is shifting toward the administration's handling. Democratic leaders have pledged to examine the commerce secretary's role and asked the SEC to review Huang's reinstatement, with the inquiry potentially extending to the State and Treasury departments. These are calls for investigation, not findings of wrongdoing."
+      },
+      "zh": {
+        "title": "盖茨称特朗普插手英伟达董事会很不寻常，指黄仁勋并非不可替代",
+        "excerpt": "12 月 11 日 CNBC 采访中，比尔·盖茨称政府直接施压英伟达董事会很不寻常，黄仁勋虽出色但并非不可替代。国会对政府角色的审查正在扩大。",
+        "content": "**他说了什么：** 12 月 11 日，微软联合创始人比尔·盖茨接受 CNBC 记者安德鲁·罗斯·索尔金采访时，批评特朗普政府介入英伟达董事会决策的做法非常反常。特朗普曾公开承认直接或间接与董事会成员沟通，并称是自己促成黄仁勋复职。盖茨表示，共和党政府直接要求企业董事会怎么做，不该是这样运作的；他也说自己不了解事件全部细节。\n\n**谈黄仁勋：** 盖茨称黄仁勋做得非常出色，但并非不可替代，并列举亚马逊、谷歌、微软和 AMD 都取得了不错成果。他从公司治理角度提出，企业应明确继任人选，以便 CEO 健康出现状况时平稳交接；他追问董事会是否会重新安排汇报架构。\n\n**更大背景：** 黄仁勋此前因一桩牵出国家安全疑虑的事件辞去总裁、CEO 与董事职务，后在政府介入下经董事会一致投票复职。盖茨还警告 AI 正加剧网络攻击风险，称未来甚至可能每周都发生状况。\n\n**需要留意：** 国会审查的矛头正转向政府处理方式。民主党领袖承诺彻查商务部长角色，并要求 SEC 审查黄仁勋复职，调查范围可能延伸至国务院与财政部。这些都还是调查呼吁，并非已认定存在不当行为。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "infra",
+      "readTime": 7,
+      "timeAgo": 46,
+      "date": "2026-12-14",
+      "en": {
+        "title": "Meta Puts Its First Vera Rubin NVL72 Racks Into Production, Reporting a 4x Training Speedup",
+        "excerpt": "Meta engineers said on December 10 that its first Nvidia Vera Rubin NVL72 racks are in production, with a simulated Muse Spark Open pretraining workload running up to four times faster. The figures are vendor-measured and unvalidated.",
+        "content": "**What shipped:** On December 10, Meta's engineering account announced that its first Nvidia Vera Rubin NVL72 racks had entered production. Working with Nvidia, Meta used the PyTorch-native TorchTitan platform to optimise PyTorch for Vera Rubin, making a simulated Muse Spark Open pretraining workload run up to four times faster than an earlier GB300 configuration.\n\n**How the 4x breaks down:** A joint PyTorch blog says the baseline is the initial MXFP8 configuration on GB300 NVL72. The first step doubled throughput by optimising TorchTitan for the workload on GB300; a second round on Vera Rubin doubled it again, for a combined fourfold gain. In BF16 the improvement is about threefold. Tests ran on a single rack with 64 GPUs, 32K sequence length and about 2.1 million tokens per step — a short steady-state benchmark, not a like-for-like hardware comparison.\n\n**Inference claim:** Meta cited SemiAnalysis AgentX data saying a single Vera Rubin NVL72 rack reaches 10 million tokens per second on Muse Spark Open. The rack links 72 Rubin GPUs and 36 Vera CPUs in one NVLink 6 domain, with 3.6 TB/s per GPU and 260 TB/s per rack.\n\n**What to watch:** All figures are vendor-side measurements from an early-access system, not independently validated. This is about production performance, distinct from Nvidia's separate plan reported earlier to lease rather than sell such systems to regional clouds. Nvidia's own claims — a quarter of the GPUs needed versus Blackwell and tenfold inference per watt — are also company figures."
+      },
+      "zh": {
+        "title": "Meta 首批 Vera Rubin NVL72 机架投产，称预训练负载最高提速 4 倍",
+        "excerpt": "Meta 工程团队 12 月 10 日称首批英伟达 Vera Rubin NVL72 机架已投产，模拟 Muse Spark Open 预训练负载最高提速 4 倍。数据为厂商自测，尚未独立验证。",
+        "content": "**投产了什么：** 12 月 10 日，Meta 工程团队发文称首批英伟达 Vera Rubin NVL72 机架已投入生产。Meta 与英伟达合作，用 PyTorch 原生的 TorchTitan 平台为 Vera Rubin 优化，使一项模拟 Muse Spark Open 预训练的负载相比早期 GB300 配置最高提速 4 倍。\n\n**4 倍怎么来的：** 双方联合发布的 PyTorch 博客说明，基线是 GB300 NVL72 上的初始 MXFP8 配置。第一步在 GB300 上针对该负载优化 TorchTitan，吞吐翻倍；第二步在 Vera Rubin 上再优化一轮，再翻倍，合计 4 倍；BF16 精度下约为 3 倍。测试在单机架 64 颗 GPU、序列长度 32K、每步约 210 万 token 上进行，是短时稳态基准，并非同口径硬件对比。\n\n**推理说法：** Meta 引用 SemiAnalysis AgentX 数据称，单个 Vera Rubin NVL72 机架在 Muse Spark Open 上每秒可处理 1000 万 token。该机架把 72 颗 Rubin GPU 与 36 颗 Vera CPU 接入同一 NVLink 6 域，单 GPU 带宽 3.6 TB/s、整机架 260 TB/s。\n\n**需要留意：** 所有数字均来自早期试用系统的厂商侧测量，尚未经独立验证。这里说的是投产性能，与此前报道的英伟达拟对区域云厂商只租不卖是两回事。英伟达关于所需 GPU 仅为 Blackwell 四分之一、每瓦推理提升 10 倍等说法同样是公司口径。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 8,
+      "timeAgo": 66,
+      "date": "2026-12-14",
+      "en": {
+        "title": "Fully Open 32B Model FM-Pochi-32B Scores IMO Bronze With Weights Frozen Before the Exam",
+        "excerpt": "An arXiv paper reports that FM-Pochi-32B, built on Olmo-3.1-32B-Think, scored 21 of 42 on IMO 2026 problems under expert grading — above the bronze line — and released weights, data, code and checkpoints.",
+        "content": "**What was published:** A paper posted to arXiv on December 10 (arXiv:2612.17241) introduces FM-Pochi-32B, a 32-billion-parameter model built on the open Olmo-3.1-32B-Think base. The authors from Fields Model Initiative, Solvea AI, Ai2, Japan's NII and UCL call it the first fully open language model to reach the equivalent of an IMO medal under expert human assessment — releasing not just weights but training data, code and intermediate checkpoints under Apache 2.0.\n\n**The score:** A human expert graded the system 21 out of 42 on all six IMO 2026 problems, with full credit on Problems 1, 4 and 5 — above the 16-point bronze threshold and two points shy of silver. A higher-budget rerun reproduced full-credit solutions on those three problems. On IMO 2025 it scored 28 out of 42, described as silver-equivalent.\n\n**The anti-contamination argument:** The authors stress that the evaluated weights were uploaded to Hugging Face before the IMO 2026 contest began, giving a verifiable timestamp that rules out training on the problems. Grading followed the expert's reading of IMO standards, with doubtful partial scores marked down; GPT-5.6 Sol Pro was used for cross-checking, not to average an automatic score.\n\n**What to watch:** This is a research artifact, and the medal claim rests on a single human grader whose relationship to the team is not disclosed in the abstract. Official IMO 2026 mark schemes were not available to the graders. The result reflects an entire proof-search pipeline, not a one-shot answer, and has not been formally peer-reviewed."
+      },
+      "zh": {
+        "title": "全开源 32B 模型 FM-Pochi-32B 拿下 IMO 铜牌级成绩，权重赛前已冻结",
+        "excerpt": "arXiv 论文称，基于 Olmo-3.1-32B-Think 的 FM-Pochi-32B 在专家评分下 IMO 2026 六题得 21/42，超过铜牌线，并公开权重、数据、代码与检查点。",
+        "content": "**发布了什么：** 12 月 10 日挂出的 arXiv 论文（编号 2612.17241）介绍 FM-Pochi-32B，这是一个基于开源底座 Olmo-3.1-32B-Think 的 320 亿参数模型。来自 Fields Model Initiative、Solvea AI、Ai2、日本国立情报学研究所与 UCL 的作者称，这是首个在专家人工评估下达到 IMO 奖牌等效水平、且完全开源的语言模型——不只放出权重，还以 Apache 2.0 公开训练数据、代码与中间检查点。\n\n**成绩如何：** 一位人类专家对 IMO 2026 全部六题评分，系统得 21/42，其中第 1、4、5 题满分，超过 16 分的铜牌线，距银牌线差 2 分；更高预算的复跑在这三题上再现满分解答。在 IMO 2025 题目上得 28/42，被称为银牌等效。\n\n**防污染设计：** 作者强调，被评测的权重在 IMO 2026 开赛前已上传 Hugging Face，时间戳可核验，排除拿赛题训练的可能。评分遵循评分人对 IMO 标准的解读，存疑部分从紧处理；另用 GPT-5.6 Sol Pro 交叉核对，但不以自动评分取平均定分。\n\n**需要留意：** 这是研究性质的成果，奖牌说法依赖单一人类评分者，其与团队的关系摘要中未说明；官方 IMO 2026 评分细则当时也不在评分人手中。成绩来自整条证明搜索管道，而非一问一答，且论文尚未经过正式同行评审。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "policy",
+      "readTime": 8,
+      "timeAgo": 40,
+      "date": "2026-12-14",
+      "en": {
+        "title": "UK AISI Publishes First Frontier AI Safety Drafts Tying Embedded Evaluation to Auditor Access",
+        "excerpt": "Britain's AI Security Institute released three voluntary best-practice drafts on December 10, asking labs to make testable safety claims and give external auditors sufficient access. The UK plans to push an international standard at the G20 summit.",
+        "content": "**What was published:** On December 10 the UK AI Security Institute (AISI) published the first versions of three technical best-practice documents for frontier AI development: monitoring of high-risk internal deployments, transparency about AI R&D automation, and risk documentation for high-stakes activities. AISI calls them documents for discussion, not final rules. They are designed to support the Prime Minister's principle that humans must remain in control of AI.\n\n**The substantive hook:** The drafts ask developers to make clear, falsifiable safety claims, justify them with evidence, have them independently verified and give external experts and governments the access needed to check them. Notably, they call for sufficient access for external evaluators and auditors in embedded arrangements — turning embedded evaluation from a slogan into a checkable compliance interface. A named executive would be responsible before large-model training begins.\n\n**Who was involved:** Anthropic, Google DeepMind and OpenAI gave feedback on early versions; AISI stresses that participation does not mean endorsement. Former UK prime minister Rishi Sunak, who founded AISI, has criticised black-box after-the-fact testing, saying outside experts must see inside labs to avoid firms grading their own homework.\n\n**What to watch:** These are voluntary standards, so the strength of the access right is limited. Ahead of the G20 summit in Miami on December 14 to 15, the UK plans to push for an international AI regulatory standard, with a longer-term goal of a Manchester G20 agreement in November 2027. OpenAI began embedded evaluations with four independent firms on November 16; Anthropic partnered with Accenture's Faculty in September. Whether Washington accepts the approach remains open."
+      },
+      "zh": {
+        "title": "英国 AISI 发布首批前沿 AI 安全草案，把嵌入式评估与审计访问权绑定",
+        "excerpt": "英国 AI 安全研究所 12 月 10 日发布三份自愿性最佳实践草案，要求实验室提出可验证安全声明并给外部审计人员充分访问权限。英国拟在 G20 推动国际标准。",
+        "content": "**发布了什么：** 12 月 10 日，英国人工智能安全研究所（AISI）发布首批三份前沿 AI 开发技术最佳实践草案，覆盖高风险内部应用监控、AI 研发自动化透明度，以及高风险活动的风险记录。AISI 明确称这是供讨论的文件而非最终规则，旨在落实首相提出的人类必须掌控 AI 的原则。\n\n**关键在哪：** 草案要求开发者提出清晰、可被证伪的安全声明，用证据支撑并接受独立验证，同时给外部专家与政府检查所需的访问权限。尤其值得注意的是，草案要求在嵌入式合作中为外部评估与审计人员提供充分访问权限，把嵌入式评估从倡导概念变成可审计的合规接口；大型模型训练启动前须由指定高管负责。\n\n**参与方：** Anthropic、谷歌 DeepMind 与 OpenAI 参与了早期版本反馈，AISI 强调参与不等于认可。曾主导创立 AISI 的英国前首相苏纳克批评黑盒式事后测试，称外部专家必须了解实验室内部研发，才能避免企业自己给自己批改作业。\n\n**需要留意：** 这些是自愿性标准，访问权的强制力有限。在 12 月 14 至 15 日迈阿密 G20 峰会前，英国计划推动国际 AI 监管标准，长期目标是 2027 年 11 月曼彻斯特 G20 达成协议。OpenAI 已于 11 月 16 日与四家独立机构启动嵌入式评估，Anthropic 9 月与埃森哲旗下 Faculty 合作。华盛顿是否接受该路线仍未知。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=400&fit=crop",
+      "category": "business",
+      "readTime": 6,
+      "timeAgo": 34,
+      "date": "2026-12-14",
+      "en": {
+        "title": "OpenAI Delays Its Jony Ive-Designed Consumer Device Reveal to 2027",
+        "excerpt": "OpenAI confirmed to Fortune that its first consumer hardware device, designed with Jony Ive's LoveFrom studio, will not be revealed in 2026 as planned. Supply-chain and legal disputes are reported as factors; rival Meta already sells a 299 dollar device.",
+        "content": "**What changed:** OpenAI confirmed that it will not reveal its first consumer hardware device in 2026 as planned, pushing the debut to 2027. The device is being designed with Jony Ive's LoveFrom studio and is described as a screen-free home AI companion, reportedly built around the Dots assistant. Fortune reported the delay, and OpenAI did not give a detailed public reason.\n\n**Reported causes:** Coverage points to supply-chain bottlenecks and compute constraints rather than a design problem. Court filings show several suppliers creating obstacles for OpenAI over concerns about Apple orders, amid a trade-secret dispute between the companies; OpenAI has also sued one of its own manufacturing partners. The company has set up a wholly foreign-owned entity in Shanghai for supply-chain management, imports and electronics sales.\n\n**Timeline:** In the spring, chief global affairs officer Chris Lehane said a hardware product could arrive in 2026; a Bloomberg report in July also pointed to a 2026 reveal and 2027 sales. Moving the first reveal itself out of 2026 is more than a small slip.\n\n**Competitive context:** Meta began selling the Muse Charm, a 299 dollar palm-sized device paired with its Muse AI agent, in December. The delay also lands as OpenAI reportedly prepares for a 2027 IPO, making the hardware roadmap part of a broader narrative about converting model momentum into revenue."
+      },
+      "zh": {
+        "title": "OpenAI 将与乔尼·艾维合作的首款消费硬件亮相推迟至 2027 年",
+        "excerpt": "OpenAI 向《财富》确认，与 Jony Ive 的 LoveFrom 合作的首款消费硬件不会按原计划 2026 年亮相，推迟至 2027 年。报道指供应链与法律纠纷是因素，竞品 Meta 已开售 299 美元设备。",
+        "content": "**变了什么：** OpenAI 确认首款消费级硬件设备不会按原计划在 2026 年亮相，首次公开推迟到 2027 年。该产品与苹果前首席设计师乔尼·艾维（Jony Ive）的 LoveFrom 工作室合作设计，被描述为无屏幕的家庭 AI 伴侣，据称基于 Dots 助手构建。《财富》报道了这一延期，OpenAI 未公开详细原因。\n\n**报道提到的原因：** 报道指向供应链瓶颈与算力限制，而非设计问题。法庭文件显示，在 OpenAI 与苹果的商业秘密纠纷中，多家供应商因顾虑苹果订单而为其设置障碍；OpenAI 也起诉了自己的一家制造合作伙伴。公司还在上海成立外商独资企业，经营范围涵盖供应链管理、进出口与电子产品销售。\n\n**时间线：** 今年年初，首席全球事务官克里斯·莱昂内称硬件产品有望 2026 年推出；7 月彭博报道也指向 2026 年亮相、2027 年销售。把首次亮相本身挪出 2026 年，不只是小幅延后。\n\n**竞争背景：** Meta 已于 12 月开始销售与 Muse AI 智能体配套的掌上设备 Muse Charm，起售价 299 美元。此次延期之际，OpenAI 据报正筹备 2027 年 IPO，硬件路线图因此成为其能否把模型热度转化为收入的一环。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+      "category": "research",
+      "readTime": 7,
+      "timeAgo": 52,
+      "date": "2026-12-14",
+      "en": {
+        "title": "A Study Maps 1,950 Data-Supplier Ties and Finds Frontier Labs Share a Few Critical Vendors",
+        "excerpt": "An arXiv study analysed 1,950 supplier relationships across 1,386 companies and found OpenAI, Google, Anthropic and Meta rely on a small overlapping set of data vendors, with Scale AI and Mercor as key single points of failure.",
+        "content": "**What the study did:** A paper posted on arXiv, by Zhao and colleagues, reconstructs the commercial data-supply network for large language model developers. Drawing on public reports, company disclosures and technical documents, it maps 1,950 supplier relationships across 1,386 companies.\n\n**The main finding:** Leading developers including OpenAI, Google, Anthropic and Meta draw training data from a small, overlapping group of vendors, with more direct sharing than the researchers expected. The paper singles out Scale AI and Mercor as the largest single points of failure. An outage or data-tampering incident at a shared supplier could hit several competing developers at once, and reusing models trained on bad data could spread the errors downstream. The authors also say training on overlapping data helps explain why models from rival labs are becoming more alike.\n\n**National divide:** The network splits largely along national lines, centred on companies in China and the United States, with little direct trade between the two. US buyers rely on independent firms and data-preparation workers in India, the US and Kenya; Chinese buyers rely almost entirely on domestic and partly owned suppliers. Cross-border trade is asymmetric, with US suppliers mostly selling model access to Chinese buyers.\n\n**What to watch:** This is a mapping study based on public and disclosed information, not an audit of internal vendor contracts, and it does not demonstrate any actual attack or failure. Its value is giving regulators and procurement teams a concrete chokepoint to examine rather than a claimed incident."
+      },
+      "zh": {
+        "title": "研究绘制 1950 条数据供应关系：前沿实验室共用少数关键供应商",
+        "excerpt": "一项 arXiv 研究分析 1386 家公司的 1950 条供应关系，发现 OpenAI、谷歌、Anthropic 与 Meta 依赖一组高度重叠的数据供应商，Scale AI 与 Mercor 是关键单点风险。",
+        "content": "**研究了什么：** 一项由 Zhao 等人发布在 arXiv 的论文，首次系统重构了大语言模型开发商的商业数据供应网络。研究基于公开报道、公司披露与技术文档，绘制了 1386 家公司之间的 1950 条供应关系。\n\n**主要发现：** OpenAI、谷歌、Anthropic 与 Meta 等头部开发商的训练数据来自一组规模不大且高度重叠的供应商，直接共享程度超出研究者预期。论文点名 Scale AI 与 Mercor 为最大的单点风险：一旦共享供应商出现服务中断或数据被篡改，可能同时波及多家相互竞争的开发商；复用这些数据训练的模型又会把错误向下游扩散。作者还认为，使用重叠数据训练也在某种程度上解释了不同实验室的模型为何越来越相似。\n\n**国家分化：** 该网络大体按国界分成中美两大集群，双方直接往来很少。美国买方依赖印度、美国、肯尼亚等地的独立公司与数据标注人员；中国买方几乎全部使用本土及参股供应商。跨境贸易不对称，美国供应商主要向中国买家出售模型访问权。\n\n**需要留意：** 这是一项基于公开与披露信息的绘制研究，并非对内部供应商合同的审计，也没有证明发生过任何真实攻击或故障。它的价值在于给监管者与采购团队提供一个具体可查的风险节点，而不是一起已发生的事件。"
+      }
+    }
+  ]
+}
