@@ -1,5 +1,6 @@
 // ===== Auth UI =====
 import { t } from "./i18n-integration.js";
+import { escapeHtml } from "../utils.js";
 
 let authMode = "login";
 
@@ -13,7 +14,7 @@ export function updateAuthUI() {
     userMenu.style.display = "block";
     document.getElementById("user-email").textContent = window.currentUser.email;
     document.getElementById("user-avatar").textContent =
-      window.currentUser.email[0].toUpperCase();
+      (window.currentUser.email || "U")[0].toUpperCase();
     const checkbox = document.getElementById("subscription-checkbox");
     if (checkbox && window.currentProfile) {
       checkbox.checked = window.currentProfile.is_subscribed;
@@ -36,11 +37,11 @@ export function renderNewsletterSection() {
   if (window.currentUser && window.currentProfile) {
     const subscribed = window.currentProfile.is_subscribed;
     container.innerHTML = `
-      <h2 class="newsletter-title">${t("sections.newsletter")}</h2>
-      <p class="newsletter-desc">${subscribed ? t("auth.subscribed") : t("auth.notSubscribed")}</p>
+      <h2 class="newsletter-title">${escapeHtml(t("sections.newsletter"))}</h2>
+      <p class="newsletter-desc">${escapeHtml(subscribed ? t("auth.subscribed") : t("auth.notSubscribed"))}</p>
       <div class="newsletter-status">
-        <button class="newsletter-btn" id="newsletter-toggle-btn">
-          ${subscribed ? t("auth.unsubscribeBtn") : t("auth.subscribeBtn")}
+        <button type="button" class="newsletter-btn" id="newsletter-toggle-btn">
+          ${escapeHtml(subscribed ? t("auth.unsubscribeBtn") : t("auth.subscribeBtn"))}
         </button>
       </div>
     `;
@@ -49,17 +50,17 @@ export function renderNewsletterSection() {
       ?.addEventListener("click", async () => {
         const btn = document.getElementById("newsletter-toggle-btn");
         btn.disabled = true;
-        await window.toggleSubscription(!window.currentProfile.is_subscribed);
+        if (window.toggleSubscription) await window.toggleSubscription(!window.currentProfile.is_subscribed);
         btn.disabled = false;
         updateAuthUI();
       });
   } else {
     container.innerHTML = `
-      <h2 class="newsletter-title">${t("sections.newsletter")}</h2>
-      <p class="newsletter-desc">${t("sections.newsletterDesc")}</p>
+      <h2 class="newsletter-title">${escapeHtml(t("sections.newsletter"))}</h2>
+      <p class="newsletter-desc">${escapeHtml(t("sections.newsletterDesc"))}</p>
       <form class="newsletter-form" id="newsletter-form">
-        <input type="email" class="newsletter-input" placeholder="${t("sections.emailPlaceholder")}" />
-        <button type="submit" class="newsletter-btn">${t("sections.subscribe")}</button>
+        <input type="email" class="newsletter-input" placeholder="${escapeHtml(t("sections.emailPlaceholder"))}" required autocomplete="email" />
+        <button type="submit" class="newsletter-btn">${escapeHtml(t("sections.subscribe"))}</button>
       </form>
     `;
     document
@@ -99,6 +100,7 @@ export function openAuthModal(mode) {
   }
 
   modal.style.display = "flex";
+  document.getElementById("auth-email")?.focus();
 }
 
 export function closeAuthModal() {
@@ -113,6 +115,9 @@ export function initAuthUI() {
   document.getElementById("auth-modal-close")?.addEventListener("click", closeAuthModal);
   document.getElementById("auth-modal")?.addEventListener("click", (e) => {
     if (e.target === e.currentTarget) closeAuthModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAuthModal();
   });
 
   document.getElementById("auth-switch-link")?.addEventListener("click", () => {
@@ -169,16 +174,16 @@ export function initAuthUI() {
   });
 
   document.getElementById("subscription-checkbox")?.addEventListener("change", async (e) => {
-    await window.toggleSubscription(e.target.checked);
+    if (window.toggleSubscription) await window.toggleSubscription(e.target.checked);
     renderNewsletterSection();
   });
 
   document.getElementById("email-lang-select")?.addEventListener("change", async (e) => {
-    await window.updateEmailLanguage(e.target.value);
+    if (window.updateEmailLanguage) await window.updateEmailLanguage(e.target.value);
   });
 
   document.getElementById("logout-btn")?.addEventListener("click", () => {
-    window.signOut();
+    if (window.signOut) window.signOut();
   });
 }
 

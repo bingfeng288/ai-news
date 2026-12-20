@@ -8,6 +8,9 @@ export const config = {
 };
 
 export default async function handler(req, res) {
+  if (!process.env.CRON_SECRET) {
+    return res.status(500).json({ error: "CRON_SECRET not configured" });
+  }
   const authHeader = req.headers.authorization;
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return res.status(401).json({ error: "Unauthorized" });
@@ -66,6 +69,8 @@ export default async function handler(req, res) {
   }
 }
 
+const escapeHtml = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
 function renderEmailHtml(newsData, lang, siteUrl) {
   const articles = [newsData.featured, ...newsData.articles].slice(0, 6);
   const date = newsData.featured.date;
@@ -96,11 +101,11 @@ function renderEmailHtml(newsData, lang, siteUrl) {
         <td style="padding: 16px 0; border-bottom: 1px solid #eee;">
           <h3 style="margin: 0 0 8px; font-size: 16px; color: #1a1a2e;">
             <a href="${siteUrl}/#/article/${a.id}" style="color: #6366f1; text-decoration: none;">
-              ${d.title}
+              ${escapeHtml(d.title)}
             </a>
           </h3>
           <p style="margin: 0; font-size: 14px; color: #666; line-height: 1.5;">
-            ${d.excerpt}
+            ${escapeHtml(d.excerpt)}
           </p>
         </td>
       </tr>`;

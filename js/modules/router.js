@@ -3,6 +3,7 @@ import * as state from "./state.js";
 import { t } from "./i18n-integration.js";
 import { renderHero, renderNewsGrid, renderCategories, renderDetailPage, showHomePage } from "./views.js";
 import { loadEdition } from "./data.js";
+import { escapeHtml, isValidEditionDate, FALLBACK_IMAGE } from "../utils.js";
 import { getReadHistory } from "./history.js";
 
 export function handleRoute() {
@@ -48,46 +49,46 @@ export async function renderHistoryPage() {
     <div class="history-page">
       <div class="section">
         <div class="section-header">
-          <h2 class="section-title">${t("history.title")}</h2>
+          <h2 class="section-title">${escapeHtml(t("history.title"))}</h2>
         </div>
 
         <div class="history-section">
-          <h3 class="history-section-title">${t("history.pastEditions")}</h3>
+          <h3 class="history-section-title">${escapeHtml(t("history.pastEditions"))}</h3>
           ${
             editions.length > 0
               ? `<div class="edition-grid">
                   ${editions
                     .map(
                       (ed) => `
-                    <div class="edition-card" onclick="loadEdition('${ed.date}')">
+                    <div class="edition-card" onclick="loadEdition('${escapeHtml(ed.date)}')">
                       <div class="edition-card-header">
-                        <span class="edition-date">${ed.date}</span>
-                        <span class="edition-count">${t("history.editionArticles").replace("{n}", ed.count)}</span>
+                        <span class="edition-date">${escapeHtml(ed.date)}</span>
+                        <span class="edition-count">${escapeHtml(t("history.editionArticles").replace("{n}", ed.count ?? 0))}</span>
                       </div>
-                      <button class="edition-view-btn">${t("history.viewEdition")}</button>
+                      <button type="button" class="edition-view-btn">${escapeHtml(t("history.viewEdition"))}</button>
                     </div>
                   `
                     )
                     .join("")}
                 </div>`
-              : `<p class="history-empty">${t("history.emptyEditions")}</p>`
+              : `<p class="history-empty">${escapeHtml(t("history.emptyEditions"))}</p>`
           }
         </div>
 
         <div class="history-section">
-          <h3 class="history-section-title">${t("history.recentlyRead")}</h3>
+          <h3 class="history-section-title">${escapeHtml(t("history.recentlyRead"))}</h3>
           ${
             readHistory.length > 0
               ? `<div class="history-grid">
                   ${readHistory
                     .map(
                       (h) => `
-                    <div class="history-card" onclick="navigateToArticle(${h.id})">
-                      <img src="${h.image}" alt="${h.title}" class="history-card-image" loading="lazy">
+                    <div class="history-card" tabindex="0" role="link" onclick="navigateToArticle(${h.id}, '${escapeHtml(h.date || "")}')" onkeydown="if(event.key==='Enter')navigateToArticle(${h.id}, '${escapeHtml(h.date || "")}')">
+                      <img src="${escapeHtml(h.image || FALLBACK_IMAGE)}" alt="${escapeHtml(h.title)}" class="history-card-image" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
                       <div class="history-card-content">
-                        <span class="card-category">${t("categories." + h.category)}</span>
-                        <h4>${h.title}</h4>
-                        <p>${h.excerpt}</p>
+                        <span class="card-category">${escapeHtml(t("categories." + h.category))}</span>
+                        <h4>${escapeHtml(h.title)}</h4>
+                        <p>${escapeHtml(h.excerpt)}</p>
                         <span class="history-card-date">${h.date || ""}</span>
                       </div>
                     </div>
@@ -95,8 +96,8 @@ export async function renderHistoryPage() {
                     )
                     .join("")}
                 </div>
-                <button class="history-clear-btn" onclick="clearReadHistory(); renderHistoryPage();">${t("history.clearHistory")}</button>`
-              : `<p class="history-empty">${t("history.emptyHistory")}</p>`
+                <button type="button" class="history-clear-btn" onclick="clearReadHistory(); renderHistoryPage();">${escapeHtml(t("history.clearHistory"))}</button>`
+              : `<p class="history-empty">${escapeHtml(t("history.emptyHistory"))}</p>`
           }
         </div>
       </div>
@@ -107,6 +108,7 @@ export async function renderHistoryPage() {
 }
 
 export async function handleLoadEdition(date) {
+  if (!isValidEditionDate(date)) return;
   const data = await loadEdition(date);
   if (!data) return;
 
@@ -121,13 +123,14 @@ export async function handleLoadEdition(date) {
   renderNewsGrid(data.articles);
   renderCategories();
 
+  document.querySelector(".edition-banner")?.remove();
   const hero = document.getElementById("hero-content");
   if (hero) {
     const banner = document.createElement("div");
     banner.className = "edition-banner";
     banner.innerHTML = `
-      <span>${t("history.viewingEdition")} ${date}</span>
-      <button class="edition-banner-btn" onclick="backToLatest()">${t("history.backToLatest")}</button>
+      <span>${escapeHtml(t("history.viewingEdition"))} ${escapeHtml(date)}</span>
+      <button type="button" class="edition-banner-btn" onclick="backToLatest()">${escapeHtml(t("history.backToLatest"))}</button>
     `;
     hero.parentNode.insertBefore(banner, hero);
   }

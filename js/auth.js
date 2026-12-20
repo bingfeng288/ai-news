@@ -1,15 +1,17 @@
-/* global supabase, updateAuthUI, currentLang */
+/* global supabase, updateAuthUI */
 /* exported initAuth, signUp, signIn, signOut, toggleSubscription, updateEmailLanguage, currentUser, currentProfile */
 // Supabase Auth Module
 const config = window.__APP_CONFIG__ || {};
 const SUPABASE_URL = config.SUPABASE_URL;
 const SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY;
 
-if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-  console.error("Missing Supabase config. Copy config.template.js to js/config.js and fill in your values.");
+const supabaseClient =
+  SUPABASE_URL && SUPABASE_ANON_KEY && typeof supabase !== "undefined"
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+if (!supabaseClient) {
+  console.error("Supabase unavailable (missing config or CDN). Auth features disabled.");
 }
-
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
 let currentProfile = null;
@@ -23,6 +25,7 @@ function syncAuthState() {
 }
 
 async function initAuth() {
+  if (!supabaseClient) { updateAuthUI(); return; }
   try {
     const {
       data: { session },
@@ -61,6 +64,7 @@ async function loadProfile() {
 }
 
 async function signUp(email, password) {
+  if (!supabaseClient) return { data: null, error: new Error("Auth unavailable") };
   const { data, error } = await supabaseClient.auth.signUp({
     email,
     password,
@@ -69,6 +73,7 @@ async function signUp(email, password) {
 }
 
 async function signIn(email, password) {
+  if (!supabaseClient) return { data: null, error: new Error("Auth unavailable") };
   const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password,
@@ -77,7 +82,7 @@ async function signIn(email, password) {
 }
 
 async function signOut() {
-  await supabaseClient.auth.signOut();
+  if (supabaseClient) await supabaseClient.auth.signOut();
   currentUser = null;
   currentProfile = null;
   syncAuthState();
@@ -85,11 +90,11 @@ async function signOut() {
 }
 
 async function toggleSubscription(subscribe) {
-  if (!currentUser) return { error: "Not authenticated" };
+  if (!supabaseClient || !currentUser) return { error: "Not authenticated" };
   const updates = {
     is_subscribed: subscribe,
     subscribed_at: subscribe ? new Date().toISOString() : null,
-    language: currentLang || "en",
+    language: (typeof window !== "undefined" && window.__currentLang) || localStorage.getItem("lang") || "en",
   };
   const { data, error } = await supabaseClient
     .from("profiles")
@@ -103,7 +108,7 @@ async function toggleSubscription(subscribe) {
 }
 
 async function updateEmailLanguage(lang) {
-  if (!currentUser) return { error: "Not authenticated" };
+  if (!supabaseClient || !currentUser) return { error: "Not authenticated" };
   const { data, error } = await supabaseClient
     .from("profiles")
     .update({ language: lang })

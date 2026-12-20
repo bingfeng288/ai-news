@@ -2,97 +2,110 @@
 import * as state from "./state.js";
 import { t } from "./i18n-integration.js";
 import { recordRead } from "./history.js";
-import { findArticle as findArticlePure, filterArticlesByDate } from "../utils.js";
+import {
+  findArticle as findArticlePure,
+  filterArticlesByDate,
+  filterArticlesByCategory,
+  escapeHtml,
+  localized,
+  buildContentHtml,
+  FALLBACK_IMAGE,
+} from "../utils.js";
+
+const imgTag = (src, alt, cls, loading = "lazy") =>
+  `<img src="${escapeHtml(src || FALLBACK_IMAGE)}" alt="${escapeHtml(alt || "")}" class="${cls}" loading="${loading}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">`;
+
+const metaItems = (article) => `
+  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(article.readTime ?? "")} ${t("time.minRead")}</span>
+  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(article.timeAgo ?? "")} ${t("time.hoursAgo")}</span>`;
 
 export function renderHero(article) {
   const hero = document.getElementById("hero-content");
   if (!hero) return;
-
-  const data = article[state.currentLang];
+  if (!article) {
+    hero.innerHTML = `<p class="empty-state">${escapeHtml(t("sections.noNews"))}</p>`;
+    return;
+  }
+  const data = localized(article, state.currentLang);
   hero.innerHTML = `
-    <div class="hero-card" onclick="navigateToArticle(${article.id})">
-      <img src="${article.image}" alt="${data.title}" class="hero-image" loading="eager">
+    <div class="hero-card" tabindex="0" role="link" aria-label="${escapeHtml(data.title)}" onclick="navigateToArticle(${article.id})" onkeydown="if(event.key==='Enter')navigateToArticle(${article.id})">
+      ${imgTag(article.image, data.title, "hero-image", "eager")}
       <div class="hero-overlay">
-        <span class="hero-badge">${t("hero.badge")}</span>
-        <h1 class="hero-title">${data.title}</h1>
-        <p class="hero-excerpt">${data.excerpt}</p>
-        <div class="hero-meta">
-          <span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            ${article.readTime} ${t("time.minRead")}
-          </span>
-          <span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            ${article.timeAgo} ${t("time.hoursAgo")}
-          </span>
-        </div>
+        <span class="hero-badge">${escapeHtml(t("hero.badge"))}</span>
+        <h1 class="hero-title">${escapeHtml(data.title)}</h1>
+        <p class="hero-excerpt">${escapeHtml(data.excerpt)}</p>
+        <div class="hero-meta">${metaItems(article)}</div>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 export function renderNewsGrid(articles) {
   const grid = document.getElementById("news-grid");
   if (!grid) return;
-
   const today = state.newsData?.featured?.date;
-  const todaysArticles = filterArticlesByDate(articles, today);
+  const todays = filterArticlesByDate(articles, today);
+  const visible = filterArticlesByCategory(todays, state.activeCategory);
 
-  grid.innerHTML = todaysArticles
+  if (visible.length === 0) {
+    grid.innerHTML = `<p class="empty-state grid-empty">${escapeHtml(t("sections.noNews"))}</p>`;
+    return;
+  }
+  grid.innerHTML = visible
     .map((article) => {
-      const data = article[state.currentLang];
+      const data = localized(article, state.currentLang);
       return `
-      <article class="news-card" onclick="navigateToArticle(${article.id})">
+      <article class="news-card" tabindex="0" role="link" aria-label="${escapeHtml(data.title)}" onclick="navigateToArticle(${article.id})" onkeydown="if(event.key==='Enter')navigateToArticle(${article.id})">
         <div class="card-image-wrapper">
-          <img src="${article.image}" alt="${data.title}" class="card-image" loading="lazy">
-          <span class="card-category">${t("categories." + article.category)}</span>
+          ${imgTag(article.image, data.title, "card-image")}
+          <span class="card-category">${escapeHtml(t("categories." + article.category))}</span>
         </div>
         <div class="card-content">
-          <h3 class="card-title">${data.title}</h3>
-          <p class="card-excerpt">${data.excerpt}</p>
-          <div class="card-meta">
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${article.readTime} ${t("time.minRead")}
-            </span>
-            <span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${article.timeAgo} ${t("time.hoursAgo")}
-            </span>
-          </div>
+          <h3 class="card-title">${escapeHtml(data.title)}</h3>
+          <p class="card-excerpt">${escapeHtml(data.excerpt)}</p>
+          <div class="card-meta">${metaItems(article)}</div>
         </div>
-      </article>
-    `;
+      </article>`;
     })
     .join("");
 }
 
+const CATEGORY_ICONS = {
+  llm: "🤖", cv: "👁️", robotics: "🦾", ethics: "⚖️", healthcare: "🏥",
+  research: "🔬", infra: "☁️", business: "💼", creative: "🎨", policy: "📜",
+};
+
 export function renderCategories() {
   const grid = document.getElementById("categories-grid");
   if (!grid) return;
-
-  const categories = [
-    { key: "llm", icon: "🤖" },
-    { key: "cv", icon: "👁️" },
-    { key: "robotics", icon: "🦾" },
-    { key: "ethics", icon: "⚖️" },
-    { key: "healthcare", icon: "🏥" },
-    { key: "research", icon: "🔬" },
-  ];
-
-  grid.innerHTML = categories
+  const all = state.newsData ? [state.newsData.featured, ...(state.newsData.articles || [])] : [];
+  const counts = {};
+  for (const a of all) if (a) counts[a.category] = (counts[a.category] || 0) + 1;
+  const keys = Object.keys(CATEGORY_ICONS).filter((k) => counts[k]);
+  if (!keys.length) {
+    grid.innerHTML = `<p class="empty-state grid-empty">${escapeHtml(t("sections.noNews"))}</p>`;
+    return;
+  }
+  grid.innerHTML = keys
     .map(
-      (cat) => `
-    <div class="category-card">
-      <div class="category-icon">${cat.icon}</div>
-      <div>
-        <div class="category-name">${t("categories." + cat.key)}</div>
-      </div>
-    </div>
-  `
+      (key) => `
+    <button type="button" class="category-card${state.activeCategory === key ? " active" : ""}" onclick="filterByCategory('${key}')" aria-pressed="${state.activeCategory === key}">
+      <span class="category-icon" aria-hidden="true">${CATEGORY_ICONS[key]}</span>
+      <span>
+        <span class="category-name">${escapeHtml(t("categories." + key))}</span>
+        <span class="category-count">${escapeHtml(t("categories.count").replace("{n}", counts[key]))}</span>
+      </span>
+    </button>`
     )
     .join("");
 }
+
+export function filterByCategory(key) {
+  state.setActiveCategory(state.activeCategory === key ? null : key);
+  renderNewsGrid(state.newsData?.articles);
+  renderCategories();
+  document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" });
+}
+window.filterByCategory = filterByCategory;
 
 export function findArticle(id) {
   return findArticlePure(id, state.newsData);
@@ -104,132 +117,83 @@ export function renderDetailPage(id) {
     showHomePage();
     return;
   }
-
   recordRead(article);
-
-  const data = article[state.currentLang];
+  const data = localized(article, state.currentLang);
   const homeSections = document.getElementById("home-sections");
   const detailPage = document.getElementById("detail-page");
-
   if (homeSections) homeSections.style.display = "none";
-  if (detailPage) {
-    detailPage.style.display = "block";
+  if (!detailPage) return;
+  detailPage.style.display = "block";
 
-    const contentHtml = data.content
-      .split("\n")
-      .filter((p) => p.trim())
-      .map((p) => {
-        const line = p.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-        if (p.trim().startsWith("- ")) {
-          return `<li>${line.trim().substring(2)}</li>`;
-        }
-        if (/^\d+\./.test(p.trim())) {
-          return `<li>${line.trim().replace(/^\d+\.\s*/, "")}</li>`;
-        }
-        return `<p>${line}</p>`;
-      })
-      .join("")
-      .replace(/<\/li><li>/g, "</li><li>")
-      .replace(/<li>/g, (match, offset, str) => {
-        const prevChar = str.substring(Math.max(0, offset - 5), offset);
-        if (!prevChar.includes("</li>") && !prevChar.includes("<ul>")) {
-          return "<ul><li>";
-        }
-        return match;
-      })
-      .replace(/<\/li>(?![\s\S]*<li>)/g, "</li></ul>");
+  const relatedArticles = (state.newsData?.articles || [])
+    .filter((a) => a.category === article.category && a.id !== article.id)
+    .slice(0, 3);
 
-    const relatedArticles = state.newsData.articles
-      .filter((a) => a.category === article.category && a.id !== article.id)
-      .slice(0, 3);
-
-    detailPage.innerHTML = `
-      <div class="detail-container">
-        <div class="detail-header">
-          <button class="detail-back" onclick="showHomePage()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
-            ${t("detail.backToHome")}
-          </button>
-          <span class="detail-category">${t("categories." + article.category)}</span>
-        </div>
-
-        <div class="detail-hero-image">
-          <img src="${article.image}" alt="${data.title}" loading="eager">
-        </div>
-
-        <div class="detail-body">
-          <h1 class="detail-title">${data.title}</h1>
-          <div class="detail-meta">
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              ${article.date || "2026-06-09"}
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${article.readTime} ${t("time.minRead")}
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${article.timeAgo} ${t("time.hoursAgo")}
-            </span>
-          </div>
-          <div class="detail-content">
-            ${contentHtml}
-          </div>
-        </div>
-
-        ${
-          relatedArticles.length > 0
-            ? `
-        <div class="detail-related">
-          <h2 class="detail-related-title">${t("detail.relatedNews")}</h2>
-          <div class="detail-related-grid">
-            ${relatedArticles
-              .map((ra) => {
-                const rd = ra[state.currentLang];
-                return `
-                <div class="detail-related-card" onclick="navigateToArticle(${ra.id})">
-                  <img src="${ra.image}" alt="${rd.title}" class="detail-related-image" loading="lazy">
-                  <div class="detail-related-content">
-                    <span class="card-category">${t("categories." + ra.category)}</span>
-                    <h3>${rd.title}</h3>
-                    <p>${rd.excerpt}</p>
-                  </div>
-                </div>
-              `;
-              })
-              .join("")}
-          </div>
-        </div>
-        `
-            : ""
-        }
+  detailPage.innerHTML = `
+    <div class="detail-container">
+      <div class="detail-header">
+        <button class="detail-back" onclick="showHomePage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+          ${escapeHtml(t("detail.backToHome"))}
+        </button>
+        <span class="detail-category">${escapeHtml(t("categories." + article.category))}</span>
       </div>
-    `;
-
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
+      <div class="detail-hero-image">${imgTag(article.image, data.title, "detail-hero-img", "eager")}</div>
+      <div class="detail-body">
+        <h1 class="detail-title">${escapeHtml(data.title)}</h1>
+        <div class="detail-meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${escapeHtml(article.date || "")}</span>
+          ${metaItems(article)}
+        </div>
+        <div class="detail-content">${buildContentHtml(data.content)}</div>
+      </div>
+      ${
+        relatedArticles.length > 0
+          ? `<div class="detail-related">
+              <h2 class="detail-related-title">${escapeHtml(t("detail.relatedNews"))}</h2>
+              <div class="detail-related-grid">
+                ${relatedArticles
+                  .map((ra) => {
+                    const rd = localized(ra, state.currentLang);
+                    return `
+                  <div class="detail-related-card" tabindex="0" role="link" onclick="navigateToArticle(${ra.id})" onkeydown="if(event.key==='Enter')navigateToArticle(${ra.id})">
+                    ${imgTag(ra.image, rd.title, "detail-related-image")}
+                    <div class="detail-related-content">
+                      <span class="card-category">${escapeHtml(t("categories." + ra.category))}</span>
+                      <h3>${escapeHtml(rd.title)}</h3>
+                      <p>${escapeHtml(rd.excerpt)}</p>
+                    </div>
+                  </div>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+    </div>`;
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 export function showHomePage() {
   const homeSections = document.getElementById("home-sections");
   const detailPage = document.getElementById("detail-page");
   const historyPage = document.getElementById("history-page");
-  const editionBanner = document.querySelector(".edition-banner");
-
+  document.querySelector(".edition-banner")?.remove();
   if (homeSections) homeSections.style.display = "block";
   if (detailPage) detailPage.style.display = "none";
   if (historyPage) historyPage.style.display = "none";
-  if (editionBanner) editionBanner.remove();
-
   state.resetToLatest();
+  state.setActiveCategory(null);
   if (state.newsData) {
     renderHero(state.newsData.featured);
     renderNewsGrid(state.newsData.articles);
     renderCategories();
   }
-
-  history.pushState("", document.title, window.location.pathname + window.location.search);
+  // Only strip the hash when actually leaving a hash route; never clobber
+  // in-page anchors (#latest / #categories / #about) via pushState.
+  if (window.location.hash.startsWith("#/")) {
+    history.pushState("", document.title, window.location.pathname + window.location.search);
+  }
 }
 
 window.showHomePage = showHomePage;

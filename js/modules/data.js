@@ -5,6 +5,7 @@ import { buildEditionUrl } from "../utils.js";
 export async function loadNews() {
   try {
     const response = await fetch("data/news.json");
+    if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     state.setLatestData(data);
     state.setNewsData(data);

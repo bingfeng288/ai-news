@@ -21,6 +21,7 @@ const translations = {
         "Get the latest AI news delivered to your inbox every day.",
       emailPlaceholder: "Enter your email",
       subscribe: "Subscribe",
+      noNews: "No news available yet. Please check back soon.",
     },
     categories: {
       llm: "Large Language Models",
@@ -33,6 +34,7 @@ const translations = {
       business: "Business",
       creative: "Creative AI",
       policy: "Policy & Regulation",
+      count: "{n} articles",
     },
     detail: {
       backToHome: "Back to Home",
@@ -114,6 +116,7 @@ const translations = {
       newsletterDesc: "每天获取最新 AI 新闻推送。",
       emailPlaceholder: "输入您的邮箱",
       subscribe: "订阅",
+      noNews: "暂无新闻，请稍后再来查看。",
     },
     categories: {
       llm: "大语言模型",
@@ -126,6 +129,7 @@ const translations = {
       business: "商业动态",
       creative: "创意 AI",
       policy: "政策与监管",
+      count: "{n} 篇",
     },
     detail: {
       backToHome: "返回首页",

@@ -3,7 +3,7 @@ import * as state from "./state.js";
 
 export function t(key) {
   const keys = key.split(".");
-  let value = window.translations[state.currentLang];
+  let value = window.translations?.[state.currentLang];
   for (const k of keys) {
     value = value?.[k];
   }

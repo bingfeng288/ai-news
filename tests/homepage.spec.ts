@@ -65,7 +65,11 @@ test.describe("Homepage", () => {
 
     const categoryCards = page.locator(".category-card");
     const count = await categoryCards.count();
-    expect(count).toBe(6);
+    // Data-driven: one card per category present in the current edition.
+    const news = JSON.parse(await page.request.get("data/news.json").then((r) => r.text()));
+    const distinct = new Set([news.featured.category, ...news.articles.map((a) => a.category)]);
+    expect(count).toBe(distinct.size);
+    expect(count).toBeGreaterThan(0);
   });
 
   test("should display the newsletter section", async ({ page }) => {

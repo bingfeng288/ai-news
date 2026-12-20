@@ -210,7 +210,9 @@ test.describe("App Core Behaviors", () => {
     test("should render category cards", async ({ page }) => {
       const categories = page.locator("#categories-grid .category-card");
       const count = await categories.count();
-      expect(count).toBe(6);
+      const news = JSON.parse(await page.request.get("data/news.json").then((r) => r.text()));
+      const distinct = new Set([news.featured.category, ...news.articles.map((a) => a.category)]);
+      expect(count).toBe(distinct.size);
     });
 
     test("should show related articles on detail page", async ({ page }) => {

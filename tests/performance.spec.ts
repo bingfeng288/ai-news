@@ -112,7 +112,9 @@ test.describe("Performance & Data Loading", () => {
     await page.waitForSelector(".hero-card", { timeout: 10000 });
 
     const categories = await page.locator(".category-card").count();
-    expect(categories).toBe(6);
+    const news = JSON.parse(await page.request.get("data/news.json").then((r) => r.text()));
+    const distinct = new Set([news.featured.category, ...news.articles.map((a) => a.category)]);
+    expect(categories).toBe(distinct.size);
   });
 
   test("should have proper meta tags", async ({ page }) => {

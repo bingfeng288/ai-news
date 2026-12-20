@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   watchSystemTheme();
   initMobileMenu();
-  window.initAuth();
+  if (typeof window.initAuth === "function") window.initAuth();
   initAuthUI();
 
   document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
@@ -62,7 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  window.addEventListener("hashchange", handleRoute);
+  window.addEventListener("hashchange", () => {
+    document.querySelector(".nav-links")?.classList.remove("mobile-open");
+    document.getElementById("mobile-menu")?.classList.remove("active");
+    handleRoute();
+  });
 
   const historyLink = document.querySelector('.nav-links a[href="#/history"]');
   if (historyLink) {

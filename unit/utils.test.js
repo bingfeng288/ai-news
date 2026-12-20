@@ -202,3 +202,36 @@ describe("buildEditionUrl", () => {
     expect(url.endsWith(".json")).toBe(true);
   });
 });
+
+import { escapeHtml, localized, buildContentHtml, filterArticlesByCategory } from "../js/utils.js";
+
+describe("escapeHtml / localized", () => {
+  it("escapes HTML metacharacters", () => {
+    expect(escapeHtml(`<a href="x">&'`)).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&#39;");
+    expect(escapeHtml(null)).toBe("");
+  });
+  it("falls back to en then empty", () => {
+    expect(localized({ en: { title: "Hi" } }, "zh").title).toBe("Hi");
+    expect(localized(null, "en")).toEqual({ title: "", excerpt: "", content: "" });
+  });
+});
+
+describe("buildContentHtml", () => {
+  it("groups consecutive bullets in one <ul> and escapes", () => {
+    const html = buildContentHtml("Intro **bold**\n- one\n- <script>\nPara\n1. first\n2. second");
+    expect(html).toContain("<p>Intro <strong>bold</strong></p>");
+    expect(html).toContain("<ul><li>one</li><li>&lt;script&gt;</li></ul>");
+    expect(html).toContain("<ul><li>first</li><li>second</li></ul>");
+    expect(html.match(/<ul>/g)).toHaveLength(2);
+  });
+  it("returns empty for empty input", () => expect(buildContentHtml("")).toBe(""));
+});
+
+describe("filterArticlesByCategory", () => {
+  const arts = [{ id: 1, category: "llm" }, { id: 2, category: "cv" }];
+  it("filters and returns all when no category", () => {
+    expect(filterArticlesByCategory(arts, "llm")).toHaveLength(1);
+    expect(filterArticlesByCategory(arts, null)).toHaveLength(2);
+    expect(filterArticlesByCategory("nope", "llm")).toEqual([]);
+  });
+});

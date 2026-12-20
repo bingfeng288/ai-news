@@ -53,3 +53,65 @@ export function isValidEditionDate(dateStr) {
 export function buildEditionUrl(date) {
   return "data/archive/" + date + ".json";
 }
+
+/** Escape text for safe interpolation into HTML. */
+export function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+/** Localised sub-object of an article, falling back to English, then empty. */
+export function localized(article, lang) {
+  if (!article) return { title: "", excerpt: "", content: "" };
+  return article[lang] || article.en || { title: "", excerpt: "", content: "" };
+}
+
+/** Filter articles by category, or return all when no category is given. */
+export function filterArticlesByCategory(articles, category) {
+  if (!Array.isArray(articles)) return [];
+  if (!category) return [...articles];
+  return articles.filter((a) => a.category === category);
+}
+
+/**
+ * Convert plain-text article content (paragraphs, "- " / "1. " lists,
+ * **bold**) into safe HTML, grouping consecutive list items in one <ul>.
+ */
+export function buildContentHtml(content) {
+  if (!content) return "";
+  const inline = (text) =>
+    escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  let html = "";
+  let inList = false;
+  const closeList = () => {
+    if (inList) {
+      html += "</ul>";
+      inList = false;
+    }
+  };
+  for (const raw of String(content).split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    const bullet = line.match(/^(?:[-*]|\d+[.)])\s+(.*)$/);
+    if (bullet) {
+      if (!inList) {
+        html += "<ul>";
+        inList = true;
+      }
+      html += `<li>${inline(bullet[1])}</li>`;
+    } else {
+      closeList();
+      html += `<p>${inline(line)}</p>`;
+    }
+  }
+  closeList();
+  return html;
+}
+
+/** Inline SVG placeholder used when a news image fails to load. */
+export const FALLBACK_IMAGE =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-size='42' fill='white' text-anchor='middle'%3E🤖 AI News%3C/text%3E%3C/svg%3E";

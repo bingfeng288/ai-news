@@ -74,7 +74,9 @@ test.describe("Internationalization (i18n)", () => {
 
     const categoryCards = page.locator(".category-card .category-name");
     const count = await categoryCards.count();
-    expect(count).toBe(6);
+    const news = JSON.parse(await page.request.get("data/news.json").then((r) => r.text()));
+    const distinct = new Set([news.featured.category, ...news.articles.map((a) => a.category)]);
+    expect(count).toBe(distinct.size);
 
     // Verify Chinese category names
     await expect(categoryCards.nth(0)).toContainText("大语言模型");
