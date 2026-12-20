@@ -33,7 +33,7 @@
 | 认证与数据 / Auth & Data | Supabase JS SDK |
 | 邮件 / Email | Resend |
 | 测试 / Testing | Playwright（端到端）· Playwright (E2E) |
-| 部署 / Deploy | Vercel 构建 + Cloudflare DNS 代理 + 自定义域名 `xjagent.cn` |
+| 部署 / Deploy | Vercel 构建 + Cloudflare DNS 代理 + 自定义域名 `news.one-person-testing.top` |
 | 自动化 / Automation | WorkBuddy 定时任务（每日 07:30）· Scheduled task at 07:30 |
 
 ---
@@ -113,7 +113,7 @@ Vercel ──────── 拉取仓库、构建、部署（源站 ai-news.
    ▼
 Cloudflare ──── DNS 托管 + 代理回源（在前）/ DNS hosting + proxy (in front)
    ▼
-xjagent.cn ──── 国内可访问 / reachable in CN
+news.one-person-testing.top ──── reachable via Cloudflare
 ```
 
 - 推送 `main` 即触发 Vercel 自动构建部署。· Pushing to `main` triggers Vercel auto-deploy.

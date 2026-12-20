@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     );
 
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const siteUrl = process.env.SITE_URL || "https://ai-news.vercel.app";
+    const siteUrl = process.env.SITE_URL || "https://news.one-person-testing.top";
     const results = { sent: 0, failed: 0 };
 
     for (const subscriber of subscribers) {
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
 
       try {
         await resend.emails.send({
-          from: "AI News <news@xjagent.cn>",
+          from: process.env.NEWSLETTER_FROM || "AI News <news@one-person-testing.top>",
           to: subscriber.email,
           subject:
             lang === "zh"
