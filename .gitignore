@@ -44,3 +44,5 @@ data/__pycache__/
 .qoder/
 .playwright-mcp/
 .workbuddy/
+.env*
+.pytest_cache/
