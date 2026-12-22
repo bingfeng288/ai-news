@@ -1,0 +1,43 @@
+name: Traffic Report
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ai-news-traffic-report
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  traffic:
+    name: GA4 traffic & collector health
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SITE_URL: https://news.one-person-testing.top
+      TRAFFIC_DAYS: '7'
+      GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+      GA4_CLIENT_EMAIL: ${{ secrets.GA4_CLIENT_EMAIL }}
+      GA4_PRIVATE_KEY: ${{ secrets.GA4_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate traffic report
+        run: node scripts/traffic-report.mjs --html traffic-reports/latest.html --check
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traffic-report-${{ github.run_number }}
+          path: traffic-reports/latest.html
+          if-no-files-found: ignore
+          retention-days: 30
