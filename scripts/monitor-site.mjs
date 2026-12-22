@@ -23,6 +23,7 @@ import {
   evaluateHomepage,
   evaluateArticlePage,
   evaluateFreshness,
+  shouldRetry,
   summarize,
 } from "./lib/monitor.mjs";
 
@@ -32,7 +33,7 @@ function makeResult(name, extra = {}) {
   return { name, pass: true, durationMs: 0, status: null, detail: "", ...extra };
 }
 
-async function probe(siteUrl, path, { timeoutMs, userAgent }) {
+async function probeOnce(siteUrl, path, { timeoutMs, userAgent }) {
   const start = Date.now();
   const url = `${siteUrl}${path}`;
   const controller = new AbortController();
@@ -55,6 +56,14 @@ async function probe(siteUrl, path, { timeoutMs, userAgent }) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** One retry on transient failures only; report cumulative latency for honesty. */
+async function probe(siteUrl, path, opts) {
+  const first = await probeOnce(siteUrl, path, opts);
+  if (!shouldRetry(first)) return first;
+  const second = await probeOnce(siteUrl, path, opts);
+  return { ...second, durationMs: first.durationMs + second.durationMs, retried: true };
 }
 
 /** Run the full monitoring suite against a live site; exported for tests. */

@@ -81,6 +81,11 @@ export function evaluateFreshness(newsData, { now = new Date(), maxAgeHours = 26
   };
 }
 
+/** Only transient failures (network error / timeout / 5xx) deserve one retry. */
+export function shouldRetry(result) {
+  return Boolean(result?.error) || Number(result?.status) >= 500;
+}
+
 /** Summarize a list of check results. */
 export function summarize(results) {
   const failed = results.filter((r) => !r.pass);

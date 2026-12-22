@@ -1,14 +1,17 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { createServer } from "node:http";
 import {
   extractJsonLd,
   jsonLdTypes,
   evaluateHomepage,
   evaluateArticlePage,
   evaluateFreshness,
+  shouldRetry,
   summarize,
 } from "../scripts/lib/monitor.mjs";
 import { buildSite } from "../scripts/build-site.mjs";
+import { monitorSite } from "../scripts/monitor-site.mjs";
 
 const SITE = "https://news.one-person-testing.top";
 
@@ -64,6 +67,53 @@ describe("evaluateFreshness", () => {
   it("fails safely on missing or invalid timestamp", () => {
     expect(evaluateFreshness({}, { now }).pass).toBe(false);
     expect(evaluateFreshness({ featured: { publishedAt: "bad" } }, { now }).pass).toBe(false);
+  });
+});
+
+describe("shouldRetry", () => {
+  it("retries timeouts, network errors and 5xx", () => {
+    expect(shouldRetry({ error: "timeout >10000ms", status: 0 })).toBe(true);
+    expect(shouldRetry({ error: "fetch failed", status: 0 })).toBe(true);
+    expect(shouldRetry({ status: 502, error: null })).toBe(true);
+    expect(shouldRetry({ status: 503, error: null })).toBe(true);
+  });
+  it("does not retry success or 4xx", () => {
+    expect(shouldRetry({ status: 200, error: null })).toBe(false);
+    expect(shouldRetry({ status: 404, error: null })).toBe(false);
+    expect(shouldRetry({})).toBe(false);
+  });
+});
+
+describe("transient failure retry", () => {
+  it("recovers on second attempt when first request returns 503", async () => {
+    const hits = new Map();
+    const server = createServer((req, res) => {
+      const n = (hits.get(req.url) || 0) + 1;
+      hits.set(req.url, n);
+      if (req.url === "/llms-full.txt" && n === 1) {
+        res.writeHead(503);
+        res.end("temporarily unavailable");
+      } else {
+        res.writeHead(200, { "Content-Type": "text/plain" });
+        res.end("Full Article Index");
+      }
+    });
+    await new Promise((r) => server.listen(0, "127.0.0.1", r));
+    const port = server.address().port;
+    try {
+      const report = await monitorSite({
+        siteUrl: `http://127.0.0.1:${port}`,
+        timeoutMs: 2000,
+        maxAgeHours: 26,
+        expectedCanonical: `http://127.0.0.1:${port}`,
+      });
+      const ep = report.results.find((r) => r.name === "GET /llms-full.txt");
+      expect(ep.pass).toBe(true);
+      expect(ep.status).toBe(200);
+      expect(hits.get("/llms-full.txt")).toBe(2);
+    } finally {
+      await new Promise((r) => server.close(r));
+    }
   });
 });
 
