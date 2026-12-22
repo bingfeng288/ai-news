@@ -37,8 +37,11 @@ export default [
         Promise: "readonly",
         setTimeout: "readonly",
         module: "readonly",
+        require: "readonly",
         __dirname: "readonly",
         process: "readonly",
+        AbortController: "readonly",
+        AbortSignal: "readonly",
       },
     },
     rules: {

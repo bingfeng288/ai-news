@@ -1,0 +1,44 @@
+name: Website Monitor
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ai-news-site-monitor
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    name: Availability, freshness & SEO/GEO checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SITE_URL: https://xjagent.cn
+      MAX_RESPONSE_MS: '5000'
+      MAX_AGE_HOURS: '26'
+      REPORT_FILE: monitor-reports/latest.json
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run site checks
+        run: node scripts/monitor-site.mjs
+
+      - name: Upload failure report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitor-report-${{ github.run_number }}
+          path: monitor-reports/latest.json
+          if-no-files-found: ignore
+          retention-days: 7

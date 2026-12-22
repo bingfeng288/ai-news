@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass | AI News</title>
+  <meta name="description" content="Theo Browne published tsc-rs: the TypeScript 7 compiler, type checker and language server rewritten in Rust entirely by Claude Opus 5.5. Two weeks, about $24,000 in Claude Code usage, and every ported Go test passes." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-10-09/7.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-10-09/7.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-10-09/7.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-10-09/7.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass | AI News" />
+  <meta property="og:description" content="Theo Browne published tsc-rs: the TypeScript 7 compiler, type checker and language server rewritten in Rust entirely by Claude Opus 5.5. Two weeks, about $24,000 in Claude Code usage, and every ported Go test passes." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-10-09/7.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-10-09T23:38:26+08:00" />
+  <meta property="article:modified_time" content="2026-10-09T23:38:26+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass | AI News" />
+  <meta name="twitter:description" content="Theo Browne published tsc-rs: the TypeScript 7 compiler, type checker and language server rewritten in Rust entirely by Claude Opus 5.5. Two weeks, about $24,000 in Claude Code usage, and every ported Go test passes." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-10-09/7.html#article","headline":"Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass","alternativeHeadline":"Claude Opus 5.5 写出 TypeScript 编译器的 Rust 移植版，18.1 万个移植测试全通过","description":"Theo Browne published tsc-rs: the TypeScript 7 compiler, type checker and language server rewritten in Rust entirely by Claude Opus 5.5. Two weeks, about $24,000 in Claude Code usage, and every ported Go test passes.","image":["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop"],"datePublished":"2026-10-09T23:38:26+08:00","dateModified":"2026-10-09T23:38:26+08:00","articleSection":"Research","keywords":["AI","artificial intelligence","Research","前沿研究"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-10-09/7.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Research","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass","item":"https://xjagent.cn/articles/2026-10-09/7.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-10-09.html">2026-10-09 Edition</a> › Research</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Research / 前沿研究</span>
+    <h1 itemprop="headline">Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass</h1>
+    <div class="meta">
+      <time datetime="2026-10-09T23:38:26+08:00" itemprop="datePublished">2026-10-09</time>
+      <span>1 min read / 约 1 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" alt="Claude Opus 5.5 Wrote a Rust Port of the TypeScript Compiler — All 181,711 Ported Tests Pass" loading="eager" itemprop="image" /><figcaption>Research · 2026-10-09</figcaption></figure>
+    <p class="lead" itemprop="description">Theo Browne published tsc-rs: the TypeScript 7 compiler, type checker and language server rewritten in Rust entirely by Claude Opus 5.5. Two weeks, about $24,000 in Claude Code usage, and every ported Go test passes.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>A Verifiable Milestone</strong></p><ul><li><strong>The Artifact:</strong> Theo Browne published tsc-rs — a Rust port of the TypeScript 7 compiler, type checker and language server, written entirely by Claude Opus 5.5. The README reports that all 181,711 ported Go tests pass.</li><li><strong>The Cost:</strong> The port took about two weeks and roughly $24,000 in Claude Code usage — numbers that matter because they are auditable, unlike most anecdotes about AI coding productivity.</li><li><strong>Why This One Is Different:</strong> A compiler with an existing test suite is the rare AI-coding claim that can be checked rather than argued about. Either the ported tests pass or they do not, and here they do.</li><li><strong>The Caveat:</strong> Passing a ported test suite demonstrates functional equivalence on covered behavior; it is not a statement about performance, maintainability, or the long-term cost of code no human author fully holds in their head.</li><li><strong>Why It Matters:</strong> It moves the conversation from &#39;AI can help write code&#39; to &#39;AI can complete a large, testable migration&#39; — and it gives teams a concrete price-and-time data point for scoping similar work.</li></ul>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">Theo Browne 发布 tsc-rs：TypeScript 7 的编译器、类型检查器与语言服务器的 Rust 移植，完全由 Claude Opus 5.5 完成。耗时两周、约 2.4 万美元 Claude Code 用量，移植过来的 Go 测试全部通过。</p>
+      <p><strong>一个可验证的里程碑</strong></p><ul><li><strong>产物：</strong> Theo Browne 发布了 tsc-rs——TypeScript 7 编译器、类型检查器与语言服务器的 Rust 移植版，完全由 Claude Opus 5.5 写成。README 报告称全部 181,711 个移植过来的 Go 测试通过。</li><li><strong>成本：</strong> 这次移植耗时约两周、约 2.4 万美元的 Claude Code 用量——这些数字之所以重要，是因为它们可被审计，不同于大多数关于 AI 编程生产力的轶事。</li><li><strong>此次有何不同：</strong> 一个自带测试套件的编译器，是少见的「可被检验而非只能争论」的 AI 编程声明。移植测试要么通过要么不通过，而这里是通过的。</li><li><strong>保留意见：</strong> 通过移植来的测试套件，只证明在已被覆盖的行为上功能等价；它并不说明性能、可维护性，也不说明一段没有任何人类作者完全掌握的代码在长期维护上的成本。</li><li><strong>意义：</strong> 它把讨论从「AI 能帮忙写代码」推进到「AI 能完成一次大型、可测试的迁移」，并为团队估算同类工作提供了具体的时间与价格数据点。</li></ul>
+    </section>
+  </article>
+  <section class="related" aria-label="Related articles"><h2>Research · More</h2><ul><li><a href="https://xjagent.cn/articles/2026-10-09/5.html">Meta Measures the Benchmark Illusion: Agents Score 82.4% Against a Model User, 63.6% Against a Real One</a><div class="crumb">2026-10-09</div></li></ul></section>
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-10-09.html">← 2026-10-09 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

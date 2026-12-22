@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7% | AI News</title>
+  <meta name="description" content="A November 17 arXiv paper from Genentech found silent API failures in 11 of 15 public research APIs — inflating counts up to 691x — and shows that enforcing invariants in the tool harness, not warning the model, is the key." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-11-18/6.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-11-18/6.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-11-18/6.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-11-18/6.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7% | AI News" />
+  <meta property="og:description" content="A November 17 arXiv paper from Genentech found silent API failures in 11 of 15 public research APIs — inflating counts up to 691x — and shows that enforcing invariants in the tool harness, not warning the model, is the key." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-11-18/6.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-11-18T07:34:03+08:00" />
+  <meta property="article:modified_time" content="2026-11-18T07:34:03+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7% | AI News" />
+  <meta name="twitter:description" content="A November 17 arXiv paper from Genentech found silent API failures in 11 of 15 public research APIs — inflating counts up to 691x — and shows that enforcing invariants in the tool harness, not warning the model, is the key." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-11-18/6.html#article","headline":"SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7%","alternativeHeadline":"SilentGuard：把 API 失败检测移出模型，LLM 智能体错误率从 74% 降至 1.7%","description":"A November 17 arXiv paper from Genentech found silent API failures in 11 of 15 public research APIs — inflating counts up to 691x — and shows that enforcing invariants in the tool harness, not warning the model, is the key.","image":["https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop"],"datePublished":"2026-11-18T07:34:03+08:00","dateModified":"2026-11-18T07:34:03+08:00","articleSection":"Research","keywords":["AI","artificial intelligence","Research","前沿研究"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-11-18/6.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Research","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7%","item":"https://xjagent.cn/articles/2026-11-18/6.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-11-18.html">2026-11-18 Edition</a> › Research</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Research / 前沿研究</span>
+    <h1 itemprop="headline">SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7%</h1>
+    <div class="meta">
+      <time datetime="2026-11-18T07:34:03+08:00" itemprop="datePublished">2026-11-18</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" alt="SilentGuard: Moving API Failure Detection Out of the Model Cuts LLM Agent Wrong Answers From 74% to 1.7%" loading="eager" itemprop="image" /><figcaption>Research · 2026-11-18</figcaption></figure>
+    <p class="lead" itemprop="description">A November 17 arXiv paper from Genentech found silent API failures in 11 of 15 public research APIs — inflating counts up to 691x — and shows that enforcing invariants in the tool harness, not warning the model, is the key.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p>A paper posted on arXiv on November 17 (arXiv:2611.20595), ranked the top trending AI paper of the day, tackles a quiet but serious failure mode in LLM agents: <strong>silent API failures</strong>. An API can ignore part of a request — say a misnamed filter — yet still return HTTP 200 and a plausible, wrong result.</p><p><strong>The problem:</strong> Common fixes such as checklists, reviewer models and LLM judges ask the model to catch the error. But models often see the problem and answer anyway. The authors found silent failures in <strong>11 of 15 public research APIs</strong>, with counts inflated by as much as <strong>691 times</strong>. Existing fixes leave over 70% of answers wrong.</p><p><strong>The approach:</strong> SilentGuard moves the decision out of the model and into the harness that runs tool calls. It checks each result against invariants any correct API response must satisfy, and withholds values that break one. Across seven open models, wrong answers on the targeted faults fell from <strong>74.0% to 1.7%</strong> with no loss on fault-free tasks; on three frontier models, from 70.2% to 0.5%.</p><p><strong>The key finding:</strong> Simply warning the model left 70.1% of answers wrong — so <strong>enforcement, not detection, is what works</strong>. On new fault types the harness alone cut wrong answers from 61.1% to 24.5%. The system avoids wrong answers by abstaining rather than trying to recover.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">11 月 17 日 arXiv 论文发现 15 个公共研究 API 中 11 个存在静默失败、计数最高膨胀 691 倍；在工具运行层强制执行不变量，才是关键。</p>
+      <p>11 月 17 日提交至 arXiv 的一篇论文（arXiv:2611.20595，当日热门论文第一）直击 LLM 智能体中一种隐蔽而严重的失效模式：<strong>API 静默失败</strong>。API 可能忽略部分请求（例如拼错的过滤条件），却仍返回 HTTP 200 与一个看似合理、实则错误的结果。</p><p><strong>问题规模：</strong> 常见的修复方式——检查清单、审查模型、LLM 裁判——都是让模型自己去发现问题。但模型常常看到了问题仍照答。作者在 <strong>15 个公共研究 API 中的 11 个</strong>发现静默失败，计数最高被放大 <strong>691 倍</strong>；现有修复后仍有超过 70% 的答案错误。</p><p><strong>方法：</strong> SilentGuard 把判断从模型移到运行工具调用的 harness：用任何正确 API 结果都必须满足的不变量去检验每个返回值，并扣留违反不变量的值。在 7 个开源模型上，针对目标故障的错误答案率从 <strong>74.0% 降至 1.7%</strong>，且在无故障任务上无损；3 个前沿模型上从 70.2% 降至 0.5%。</p><p><strong>关键发现：</strong> 仅向模型发出警告仍有 70.1% 的答案错误——因此<strong>有效的不是检测，而是强制约束</strong>。在新故障类型上，仅靠 harness 就把错误率从 61.1% 降到 24.5%。系统通过弃答而非强行恢复来避免输出错误。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-11-18.html">← 2026-11-18 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

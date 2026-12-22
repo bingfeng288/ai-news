@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads | AI News</title>
+  <meta name="description" content="Attackers hid a Windows trojan after the last tensor and poisoned chat templates, and a new open-source tool detects the payloads without running the models." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-11-29/3.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-11-29/3.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-11-29/3.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-11-29/3.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads | AI News" />
+  <meta property="og:description" content="Attackers hid a Windows trojan after the last tensor and poisoned chat templates, and a new open-source tool detects the payloads without running the models." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-11-29/3.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-11-29T07:34:35+08:00" />
+  <meta property="article:modified_time" content="2026-11-29T07:34:35+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads | AI News" />
+  <meta name="twitter:description" content="Attackers hid a Windows trojan after the last tensor and poisoned chat templates, and a new open-source tool detects the payloads without running the models." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-11-29/3.html#article","headline":"Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads","alternativeHeadline":"扫描 327 万个 Hugging Face 仓库，发现 5 个恶意 GGUF 模型、2428 次下载","description":"Attackers hid a Windows trojan after the last tensor and poisoned chat templates, and a new open-source tool detects the payloads without running the models.","image":["https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop"],"datePublished":"2026-11-29T07:34:35+08:00","dateModified":"2026-11-29T07:34:35+08:00","articleSection":"AI Ethics & Safety","keywords":["AI","artificial intelligence","AI Ethics & Safety","AI 伦理与安全"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-11-29/3.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"AI Ethics & Safety","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads","item":"https://xjagent.cn/articles/2026-11-29/3.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-11-29.html">2026-11-29 Edition</a> › AI Ethics &amp; Safety</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">AI Ethics &amp; Safety / AI 伦理与安全</span>
+    <h1 itemprop="headline">Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads</h1>
+    <div class="meta">
+      <time datetime="2026-11-29T07:34:35+08:00" itemprop="datePublished">2026-11-29</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&amp;h=400&amp;fit=crop" alt="Scan of 3.27 Million Hugging Face Repos Finds 5 Malicious GGUF Models With 2,428 Downloads" loading="eager" itemprop="image" /><figcaption>AI Ethics &amp; Safety · 2026-11-29</figcaption></figure>
+    <p class="lead" itemprop="description">Attackers hid a Windows trojan after the last tensor and poisoned chat templates, and a new open-source tool detects the payloads without running the models.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>What happened:</strong> Security researcher Düzgün of Malspark scanned all 3,273,389 public Hugging Face model repositories on November 26, including 226,310 GGUF repos and 572,184 chat templates, without executing any template code. Five malicious GGUF models were found, with 2,428 downloads by November 27, up from 1,502 a day earlier. They remained online at disclosure.</p><p><strong>How it works:</strong> The Mir2k campaign hid an 11.47 MB Windows remote-access trojan named ollie after the last tensor in two uncensored models, then rewrote their chat templates on November 26 to ask users to run a PowerShell line that unpacks it to %TEMP%\d.exe. Static analysis says ollie uses Tor, steals browser passwords and Phantom and MetaMask wallets, and mines Monero when idle. A second actor, timdedid, uploaded three Qwen3 1.7B copies whose template injects a fake system directive when a prompt contains a trigger phrase, telling an agent with terminal access to download and run a script.</p><p><strong>The defense:</strong> The team open-sourced gguf-radar under MIT, which parses templates without running them, flags bytes after the last tensor and non-zero padding, and rebuilds a clean GGUF with weights unchanged. YARA rules and a MITRE mapping are included.</p><p><strong>Limits:</strong> Hugging Face counts downloads, not people, so affected users are fewer than or equal to 2,428. Antivirus engines typically do not inspect appended bytes or Jinja2 template logic. The second-stage payload was not recovered.</p><p><strong>Sources:</strong> Malspark report, Geekiki, Digest AI News, OnlineDown, cnblogs, Dudarik blog.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">攻击者在最后一个张量之后藏入 Windows 木马并污染聊天模板。新开源工具可在不运行模型的情况下检测隐藏载荷。</p>
+      <p><strong>事件：</strong> 安全研究者 Düzgün 所在的 Malspark 于 11 月 26 日扫描了 Hugging Face 全部 3,273,389 个公开模型仓库，其中 GGUF 仓库 226,310 个、聊天模板 572,184 个，全程未执行任何模板代码。共发现 5 个恶意 GGUF 模型，截至 11 月 27 日累计下载 2,428 次，较前一天增加 926 次。披露时这些仓库仍在线。</p><p><strong>攻击手法：</strong> Mir2k 行动在两个「去审查」模型的最后一个张量之后追加 11.47 MB 的 Windows 远控木马 ollie，并于 11 月 26 日改写聊天模板，诱导用户运行 PowerShell 命令把木马解压到 %TEMP%\d.exe。静态分析显示 ollie 使用 Tor、窃取浏览器密码及 Phantom 与 MetaMask 钱包，并在空闲时挖门罗币。另一攻击者 timdedid 上传三个 Qwen3 1.7B 副本，当提问含触发词时注入伪造系统指令，诱导有终端权限的智能体下载并运行脚本。</p><p><strong>防护：</strong> 团队以 MIT 协议开源 gguf-radar，可在不运行模型的情况下解析模板、标记最后一个张量之后的字节与非零填充，并在不改变权重的前提下重建干净的 GGUF 文件。同时提供 YARA 规则与 MITRE 映射。</p><p><strong>局限：</strong> Hugging Face 统计的是下载次数而非独立人数，受影响用户数低于或等于 2,428。杀毒引擎通常不检查追加字节与 Jinja2 模板逻辑。第二阶段载荷未被获取。</p><p><strong>来源：</strong> Malspark 报告、Geekiki、Digest AI News、华军软件园、博客园、Dudarik 博客。</p>
+    </section>
+  </article>
+  <section class="related" aria-label="Related articles"><h2>AI Ethics &amp; Safety · More</h2><ul><li><a href="https://xjagent.cn/articles/2026-11-29/0.html">Anthropic Denies Claude Was Trained to Sabotage User Work, Calls Hidden Safeguards a Mistake</a><div class="crumb">2026-11-29</div></li></ul></section>
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-11-29.html">← 2026-11-29 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

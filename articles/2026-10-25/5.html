@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers | AI News</title>
+  <meta name="description" content="Using open-weight Kimi K3 as an example, Cerebras shows that 4-bit weights and 256K requests map the model onto 59 WSE-3T wafers, each with 44GB on-chip memory, pipelined at ~2µs per hop." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-10-25/5.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-10-25/5.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-10-25/5.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-10-25/5.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers | AI News" />
+  <meta property="og:description" content="Using open-weight Kimi K3 as an example, Cerebras shows that 4-bit weights and 256K requests map the model onto 59 WSE-3T wafers, each with 44GB on-chip memory, pipelined at ~2µs per hop." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-10-25/5.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-10-25T08:16:01+08:00" />
+  <meta property="article:modified_time" content="2026-10-25T08:16:01+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers | AI News" />
+  <meta name="twitter:description" content="Using open-weight Kimi K3 as an example, Cerebras shows that 4-bit weights and 256K requests map the model onto 59 WSE-3T wafers, each with 44GB on-chip memory, pipelined at ~2µs per hop." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-10-25/5.html#article","headline":"Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers","alternativeHeadline":"Cerebras 详解如何用 59 颗晶圆部署 3 万亿参数模型","description":"Using open-weight Kimi K3 as an example, Cerebras shows that 4-bit weights and 256K requests map the model onto 59 WSE-3T wafers, each with 44GB on-chip memory, pipelined at ~2µs per hop.","image":["https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop"],"datePublished":"2026-10-25T08:16:01+08:00","dateModified":"2026-10-25T08:16:01+08:00","articleSection":"Infrastructure","keywords":["AI","artificial intelligence","Infrastructure","基础设施"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-10-25/5.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Infrastructure","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers","item":"https://xjagent.cn/articles/2026-10-25/5.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-10-25.html">2026-10-25 Edition</a> › Infrastructure</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Infrastructure / 基础设施</span>
+    <h1 itemprop="headline">Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers</h1>
+    <div class="meta">
+      <time datetime="2026-10-25T08:16:01+08:00" itemprop="datePublished">2026-10-25</time>
+      <span>1 min read / 约 1 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&amp;h=400&amp;fit=crop" alt="Cerebras explains how it serves a 3-trillion-parameter model across 59 wafers" loading="eager" itemprop="image" /><figcaption>Infrastructure · 2026-10-25</figcaption></figure>
+    <p class="lead" itemprop="description">Using open-weight Kimi K3 as an example, Cerebras shows that 4-bit weights and 256K requests map the model onto 59 WSE-3T wafers, each with 44GB on-chip memory, pipelined at ~2µs per hop.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p>Cerebras published a serving-architecture walkthrough (dated October 22) using the open-weight <strong>Kimi K3</strong> (~3T parameters) as an illustrative example. Each WSE-3T wafer holds 44GB of on-chip SRAM; at 4-bit quantization each of K3&#39;s 93 layers needs about 16GB of weights.</p><p>Layer type decides packing: 24 dense (full-attention) layers each take a whole wafer for their KV cache, while 69 linear-attention layers need no growing cache, so two fit per wafer. The total is <strong>35 + 24 = 59 wafers</strong>.</p><p>Tokens flow between wafers as activations only, via RDMA over Ethernet at roughly 2 microseconds per hop; weights stay fixed in place. Cerebras claims the pipeline serves multi-trillion-parameter models at 1,000–2,000+ tokens per second, though it offers no independent head-to-head GPU comparison or final concurrency figure.</p><p>来源：Cerebras 官方博客（10 月 22 日）+ AI Insiders、TechDig 报道。</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">以开源的 Kimi K3 为例，Cerebras 说明在 4-bit 权重、256K 请求假设下，模型被映射到 59 颗各含 44GB 片上内存的 WSE-3T 晶圆上，以约每跳 2 微秒的流水线方式运行。</p>
+      <p>Cerebras 于 10 月 22 日发布服务架构详解，以开源的 <strong>Kimi K3</strong>（约 3 万亿参数）为例。每颗 WSE-3T 晶圆含 44GB 片上 SRAM；在 4-bit 量化下，K3 的 93 层中每一层约需 16GB 权重。</p><p>层类型决定排布：24 个稠密（全注意力）层各占一整颗晶圆以容纳其 KV 缓存，而 69 个线性注意力层无需随上下文增长的缓存，因此每颗可放两层，合计 <strong>35 + 24 = 59 颗晶圆</strong>。</p><p>token 仅以激活值形式在晶圆间流动，经以太网 RDMA 传输，每跳约 2 微秒；权重始终固定不动。Cerebras 称该流水线可让多万亿参数模型达到每秒 1000–2000+ token 的吞吐，但并未给出独立的 GPU 对比或最终并发数。</p><p>来源：Cerebras 官方博客（10 月 22 日）+ AI Insiders、TechDig 报道。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-10-25.html">← 2026-10-25 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

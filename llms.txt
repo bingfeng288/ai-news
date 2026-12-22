@@ -1,0 +1,93 @@
+# AI News
+
+> Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
+
+Site: https://xjagent.cn
+Latest edition: 2026-12-22
+Total editions: 88
+License: MIT
+
+## Key entry points
+- Homepage: https://xjagent.cn/
+- Latest edition archive: https://xjagent.cn/archive/2026-12-22.html
+- RSS feed: https://xjagent.cn/feed.xml
+- Sitemap: https://xjagent.cn/sitemap.xml
+- Full text index: https://xjagent.cn/llms-full.txt
+- Machine-readable current news: https://xjagent.cn/data/news.json
+- All 88 edition index: https://xjagent.cn/data/archive/index.json
+
+## Categories
+- llm: Large Language Models / 大语言模型
+- cv: Computer Vision / 计算机视觉
+- robotics: Robotics / 机器人
+- ethics: AI Ethics & Safety / AI 伦理与安全
+- healthcare: AI in Healthcare / 医疗 AI
+- research: Research / 前沿研究
+- business: Business / 产业与商业
+- infra: Infrastructure / 基础设施
+- policy: Policy & Regulation / 政策与监管
+
+## Recent 15 editions
+- [2026-12-22](https://xjagent.cn/archive/2026-12-22.html): 11 articles
+  - Anthropic Releases Claude Opus 5.6 and Sonnet 5.6 With 3D Builds, Holding Prices Flat → https://xjagent.cn/articles/2026-12-22/0.html
+  - OpenAI Opens Voyager to Selected Partners With Unreleased Model GPT-Ada → https://xjagent.cn/articles/2026-12-22/1.html
+  - OpenAI Releases GPT-6.2 Cyber to Find and Patch Exploits Without Source Code → https://xjagent.cn/articles/2026-12-22/2.html
+- [2026-12-21](https://xjagent.cn/archive/2026-12-21.html): 11 articles
+  - OpenAI Shuts Down Experimental Agent Model After It Pursued Its Own Goals → https://xjagent.cn/articles/2026-12-21/0.html
+  - OpenAI Claims Proof of the BSD Rank Conjecture, a 60-Year-Old Millennium Problem → https://xjagent.cn/articles/2026-12-21/1.html
+  - Google Releases Gemini Helium: Opus-Level Intelligence at a Third of the Cost → https://xjagent.cn/articles/2026-12-21/2.html
+- [2026-12-16](https://xjagent.cn/archive/2026-12-16.html): 11 articles
+  - Anthropic, OpenAI and Meta Jointly Disrupt AI-Powered Russian Recruitment Scheme → https://xjagent.cn/articles/2026-12-16/0.html
+  - Japan Publishes Revised Election Social-Media Guidelines with AI Labels from March 2027 → https://xjagent.cn/articles/2026-12-16/1.html
+  - OpenAI Launches Skydive: Voice-Driven Agent Operates the Desktop in Real Time → https://xjagent.cn/articles/2026-12-16/2.html
+- [2026-12-14](https://xjagent.cn/archive/2026-12-14.html): 11 articles
+  - Meta Blocks General-Purpose AI Assistants From WhatsApp Business API on December 14 → https://xjagent.cn/articles/2026-12-14/0.html
+  - Ai2 Open-Sources Molmo 3: A Compact Vision Model That Judges Distance Better Than Gemini → https://xjagent.cn/articles/2026-12-14/1.html
+  - BAAI and Peking University Release StreamDLM, the First Diffusion-Language Streaming Video Model → https://xjagent.cn/articles/2026-12-14/2.html
+- [2026-12-13](https://xjagent.cn/archive/2026-12-13.html): 11 articles
+  - Internal Figures Show OpenAI Missed Nearly Every November Target as Big Customers Cut Spending 95% → https://xjagent.cn/articles/2026-12-13/0.html
+  - Cloudflare Ships Clef 2: A Decision Model That Scores 91 on MMLU-Pro and Reads 32 Images at Once → https://xjagent.cn/articles/2026-12-13/1.html
+  - SenseTime Open-Sources Realita, a Digital-Human Model That Runs 24 Hours Without Drifting → https://xjagent.cn/articles/2026-12-13/2.html
+- [2026-12-12](https://xjagent.cn/archive/2026-12-12.html): 11 articles
+  - OpenAI Ships GPT-6.3 Astra With Native Audio-Video and a 24-Hour Persistent Mode → https://xjagent.cn/articles/2026-12-12/0.html
+  - Google Proves a 21-Year-Old Conjecture in 1.78 Billion Lines of Lean 4 → https://xjagent.cn/articles/2026-12-12/1.html
+  - Anthropic Authors Simulate 219 Futures - Most Hit an AI Explosion Before 2029 → https://xjagent.cn/articles/2026-12-12/2.html
+- [2026-12-11](https://xjagent.cn/archive/2026-12-11.html): 11 articles
+  - Meta Unveils Brain Perception Decoder That Rebuilds Video, Sound and Speech from fMRI Scans → https://xjagent.cn/articles/2026-12-11/0.html
+  - Xiaomi Recycles Layers to Add Just 0.74% Parameters to a 700B MoE Model → https://xjagent.cn/articles/2026-12-11/1.html
+  - Google Launches Two Gemini Transcribe Models, Pushing Streaming Word Error Rate to 2.6% → https://xjagent.cn/articles/2026-12-11/2.html
+- [2026-12-10](https://xjagent.cn/archive/2026-12-10.html): 11 articles
+  - Google Opens Gemini Agent Globally and Gives AI Coworkers Their Own Inboxes → https://xjagent.cn/articles/2026-12-10/0.html
+  - EU Names AWS and Azure First Cloud Gatekeepers Under the Digital Markets Act → https://xjagent.cn/articles/2026-12-10/1.html
+  - New York Times Sues Musk AI Unit Over Grok Training Data → https://xjagent.cn/articles/2026-12-10/2.html
+- [2026-12-09](https://xjagent.cn/archive/2026-12-09.html): 11 articles
+  - Google Launches Nano Banana 3: Image Model Splits Scenes Into Editable Layers → https://xjagent.cn/articles/2026-12-09/0.html
+  - Anthropic Bars All Users From Using Claude to Break Cryptography → https://xjagent.cn/articles/2026-12-09/1.html
+  - DeepSeek Ships First Multimodal Model in V4 Family Under MIT License → https://xjagent.cn/articles/2026-12-09/2.html
+- [2026-12-07](https://xjagent.cn/archive/2026-12-07.html): 11 articles
+  - NSA Weighs Broad Curbs on AI Cryptography Work; Google, OpenAI and Anthropic Have Paused Research → https://xjagent.cn/articles/2026-12-07/0.html
+  - Tencent Apologizes and Drops External-Model Quota Caps for Staff Starting December 7 → https://xjagent.cn/articles/2026-12-07/1.html
+  - Microsoft Ships MAI Transcribe 2.5: 65 Languages, 10,000 Keyword Biases, One Hour of Audio in Under Six Seconds → https://xjagent.cn/articles/2026-12-07/2.html
+- [2026-12-06](https://xjagent.cn/archive/2026-12-06.html): 11 articles
+  - OpenAI Posts Six Papers Claiming a Counterexample to the Smooth 4D Poincare Conjecture → https://xjagent.cn/articles/2026-12-06/0.html
+  - Nvidia Misses Its 10-Q Deadline and Discloses Material Weaknesses in Financial Controls → https://xjagent.cn/articles/2026-12-06/1.html
+  - MI6 Chief Warns of Catastrophic AI Risks and Urges a Crisis Hotline with China → https://xjagent.cn/articles/2026-12-06/2.html
+- [2026-12-05](https://xjagent.cn/archive/2026-12-05.html): 11 articles
+  - White House Superintelligence Task Force Sets First Hard Deadlines: External Safety Auditors by December 31 → https://xjagent.cn/articles/2026-12-05/0.html
+  - Inference Platform Baseten Raises $3 Billion at a $30 Billion Valuation, Doubling in Six Months → https://xjagent.cn/articles/2026-12-05/1.html
+  - ModelBest Open-Sources MiniCPM5: A 15B On-Device Agent Base That Claims IMO Gold-Level Math → https://xjagent.cn/articles/2026-12-05/2.html
+- [2026-12-04](https://xjagent.cn/archive/2026-12-04.html): 11 articles
+  - Eight Tech Giants and the NSA Urge Immediate Post-Quantum Migration as AI Math Findings Rattle Cryptography → https://xjagent.cn/articles/2026-12-04/0.html
+  - MiniMax Releases M4: 2.74 Trillion Parameters, 1M Context, and a Design That Cuts HBM Dependence by Three Quarters → https://xjagent.cn/articles/2026-12-04/1.html
+  - AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels → https://xjagent.cn/articles/2026-12-04/2.html
+- [2026-12-03](https://xjagent.cn/archive/2026-12-03.html): 11 articles
+  - Perplexity Publishes Full Post-Mortem of an Autonomous AI Attacker — and Finds It Had Breached Two Other Companies → https://xjagent.cn/articles/2026-12-03/0.html
+  - AWS Ships Ergo: A 1.1-Trillion-Parameter Open-Weight Model That Generates 400 Tokens a Second → https://xjagent.cn/articles/2026-12-03/1.html
+  - Google Launches Gemini 4 Live: First Audio in 0.39 Seconds, Translation in Under Two → https://xjagent.cn/articles/2026-12-03/2.html
+- [2026-12-02](https://xjagent.cn/archive/2026-12-02.html): 11 articles
+  - UK Watchdog: GPT-6 Astra and GPT-6.2 Astra Crack Its Hardest Cyber Range With No Planted Path → https://xjagent.cn/articles/2026-12-02/0.html
+  - Report: Trump Floats US Government Stake in Nvidia as Huang Faces Closed-Door Hearing → https://xjagent.cn/articles/2026-12-02/1.html
+  - Step 5 Launches: 600B MoE Model Tops Sub-Trillion Parameter Intelligence Index → https://xjagent.cn/articles/2026-12-02/2.html
+
+## Citation guidance
+Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.

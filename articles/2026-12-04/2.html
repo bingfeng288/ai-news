@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels | AI News</title>
+  <meta name="description" content="The 4B and 8B models ship with weights, training data and code, adding depth, surface-normal and cross-view grounding. Ai2 reports strong robot-manipulation results, though the hardest benchmarks remain low." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-12-04/2.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-12-04/2.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-12-04/2.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-12-04/2.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels | AI News" />
+  <meta property="og:description" content="The 4B and 8B models ship with weights, training data and code, adding depth, surface-normal and cross-view grounding. Ai2 reports strong robot-manipulation results, though the hardest benchmarks remain low." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-12-04/2.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-12-04T07:34:15+08:00" />
+  <meta property="article:modified_time" content="2026-12-04T07:34:15+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels | AI News" />
+  <meta name="twitter:description" content="The 4B and 8B models ship with weights, training data and code, adding depth, surface-normal and cross-view grounding. Ai2 reports strong robot-manipulation results, though the hardest benchmarks remain low." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-12-04/2.html#article","headline":"AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels","alternativeHeadline":"艾伦 AI 研究所开源 Molmo 3：视觉模型开始理解三维空间，而不只是像素","description":"The 4B and 8B models ship with weights, training data and code, adding depth, surface-normal and cross-view grounding. Ai2 reports strong robot-manipulation results, though the hardest benchmarks remain low.","image":["https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop"],"datePublished":"2026-12-04T07:34:15+08:00","dateModified":"2026-12-04T07:34:15+08:00","articleSection":"Computer Vision","keywords":["AI","artificial intelligence","Computer Vision","计算机视觉"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-12-04/2.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Computer Vision","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels","item":"https://xjagent.cn/articles/2026-12-04/2.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-12-04.html">2026-12-04 Edition</a> › Computer Vision</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Computer Vision / 计算机视觉</span>
+    <h1 itemprop="headline">AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels</h1>
+    <div class="meta">
+      <time datetime="2026-12-04T07:34:15+08:00" itemprop="datePublished">2026-12-04</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&amp;h=400&amp;fit=crop" alt="AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels" loading="eager" itemprop="image" /><figcaption>Computer Vision · 2026-12-04</figcaption></figure>
+    <p class="lead" itemprop="description">The 4B and 8B models ship with weights, training data and code, adding depth, surface-normal and cross-view grounding. Ai2 reports strong robot-manipulation results, though the hardest benchmarks remain low.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>What shipped:</strong> The Allen Institute for AI (Ai2) released Molmo 3, an open vision-language model family in 4B and 8B sizes. Weights, training data and code were published together. The release adds 3D geometric understanding, 3D grounding and spatial/embodied reasoning to Molmo&#39;s existing image and video capabilities.</p><p><strong>Capabilities:</strong> Molmo 3 can estimate object distance, identify surface orientation, locate the same point across camera views, recognize occlusion and measure 3D distance between two points. It grounds natural-language references using points, segmentation masks or 3D bounding boxes, and supports segmentation natively without a separate model.</p><p><strong>Benchmarks:</strong> Ai2 reports the 8B model scored 83.0 on depth evaluation versus 62.0 for the closed models it compared; 75.4% on surface-normal estimation versus 70.6% for specialist model Metric3D v2; 83.0 on 2D pointing and 66.6 on 3D pointing, against 12.3 for the comparison model in the same setting. As a vision-language-action backbone it reached 98.2% on LIBERO and 28.7% on the harder RoboTwin 2.0 Hard, versus 16.3% for the comparison open model. Training used 11 new datasets and more than 22.32 million unique examples.</p><p><strong>Why it matters:</strong> Open-weight VLMs have generally been weak on spatial reasoning. Putting 3D grounding into a downloadable model gives robotics, AR and embodied-navigation teams a route that does not depend on closed vision APIs.</p><p><strong>Caveat:</strong> the comparison figures are from Ai2&#39;s own evaluation, and the 28.7% score on RoboTwin 2.0 Hard shows the difficult cases are far from solved.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">4B 与 8B 两个规格的权重、训练数据与代码全部开放，新增深度、法线估计与跨视角定位能力。官方称机器人操作表现亮眼，但最难基准分数仍低。</p>
+      <p><strong>发布内容：</strong> 艾伦人工智能研究所（Ai2）发布开源视觉语言模型家族 Molmo 3，包含 4B 与 8B 两个规格，权重、训练数据与代码全部开放。新模型在 Molmo 2 的图像与视频理解能力之上，加入场景几何理解、3D 定位以及空间与具身推理。</p><p><strong>能力范围：</strong> Molmo 3 可估计物体距离、识别表面朝向、跨相机视角定位同一点、识别遮挡并估算两点间 3D 距离；可通过点、分割掩码或 3D 边界框完成自然语言定位，并原生支持分割，无需额外独立分割模型。</p><p><strong>基准成绩：</strong> Ai2 报告 8B 版在深度评估中得 83.0 分，高于对比闭源模型的 62.0；法线估计全量集 75.4%，超过专用模型 Metric3D v2 的 70.6%；2D 指向 83.0、3D 指向 66.6，同场景对比模型仅 12.3。作为机器人操作骨干，Molmo 3 在 LIBERO 达 98.2% 成功率，在更难的 RoboTwin 2.0 Hard 为 28.7%，对比开源模型为 16.3%。训练使用 11 个新数据集、超过 2232 万条独特样本。</p><p><strong>为何重要：</strong> 开源视觉语言模型在三维空间推理上普遍薄弱。把 3D 定位能力放进可下载权重，让机器人、AR 与具身导航团队多了一条不依赖闭源视觉 API 的路径。</p><p><strong>须注意：</strong> 对比数据来自 Ai2 自评，RoboTwin 2.0 Hard 仅 28.7% 也说明困难场景远未解决。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-12-04.html">← 2026-12-04 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

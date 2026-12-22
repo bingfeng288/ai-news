@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains | AI News</title>
+  <meta name="description" content="A new OpenAI paper shows that reinforcement learning targeting honesty produces broad improvements that generalize beyond the training domain, improving 44 of 53 benchmarks." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-06-21/2.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-06-21/2.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-06-21/2.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-06-21/2.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains | AI News" />
+  <meta property="og:description" content="A new OpenAI paper shows that reinforcement learning targeting honesty produces broad improvements that generalize beyond the training domain, improving 44 of 53 benchmarks." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-06-21/2.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-07-09T01:59:48+08:00" />
+  <meta property="article:modified_time" content="2026-07-09T01:59:48+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains | AI News" />
+  <meta name="twitter:description" content="A new OpenAI paper shows that reinforcement learning targeting honesty produces broad improvements that generalize beyond the training domain, improving 44 of 53 benchmarks." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-06-21/2.html#article","headline":"OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains","alternativeHeadline":"OpenAI 训练 AI 保持诚实——效果扩展到所有领域","description":"A new OpenAI paper shows that reinforcement learning targeting honesty produces broad improvements that generalize beyond the training domain, improving 44 of 53 benchmarks.","image":["https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop"],"datePublished":"2026-07-09T01:59:48+08:00","dateModified":"2026-07-09T01:59:48+08:00","articleSection":"Research","keywords":["AI","artificial intelligence","Research","前沿研究"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-06-21/2.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Research","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains","item":"https://xjagent.cn/articles/2026-06-21/2.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-06-21.html">2026-06-21 Edition</a> › Research</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Research / 前沿研究</span>
+    <h1 itemprop="headline">OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains</h1>
+    <div class="meta">
+      <time datetime="2026-07-09T01:59:48+08:00" itemprop="datePublished">2026-06-21</time>
+      <span>1 min read / 约 1 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&amp;h=400&amp;fit=crop" alt="OpenAI Trains AI to Stay Honest — And the Effect Spreads Across All Domains" loading="eager" itemprop="image" /><figcaption>Research · 2026-06-21</figcaption></figure>
+    <p class="lead" itemprop="description">A new OpenAI paper shows that reinforcement learning targeting honesty produces broad improvements that generalize beyond the training domain, improving 44 of 53 benchmarks.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p>OpenAI researchers have published a paper demonstrating that reinforcement learning targeting beneficial traits like honesty can produce broad improvements in AI behavior that transfer across domains.</p><p>The team created a synthetic dataset of realistic conversations designed to train and evaluate traits including honesty, epistemic humility, and openness to correction. The scenarios covered health, education, science, law, and engineering domains.</p><p>Key results:</p><ul><li>The trait-trained model showed improvement across <strong>44 of 53 benchmarks</strong> — both internal and external</li><li>Training for honesty in just one domain (health) led to improved scores on unrelated tasks</li><li>The model demonstrated stronger resistance to adversarial prompts and harmful fine-tuning</li><li>It remained responsive to legitimate queries while being more resistant to manipulation</li></ul><p>The most significant finding was <strong>generalization</strong>: positive trait training in one area created a halo effect across the entire model&#39;s behavior. This mirrors earlier findings of &quot;emergent misalignment,&quot; where models taught a single negative behavior began acting badly in unrelated areas — but in reverse.</p><p>The research suggests that targeted reinforcement learning on beneficial traits could be a scalable approach to AI alignment, where improvements in one area create positive spillover effects across the entire model, even under adversarial pressure.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">OpenAI 新论文显示，针对诚实等正面特质的强化学习产生的广泛改进能够泛化到训练领域之外，在 53 项基准中提升 44 项。</p>
+      <p>OpenAI 研究人员发表了一篇论文，证明针对诚实等有益特质的强化学习可以产生广泛的行为改进，且能跨领域迁移。</p><p>研究团队创建了一个合成数据集，包含用于训练和评估诚实、认知谦逊和接受纠正等特质的真实对话场景。场景涵盖健康、教育、科学、法律和工程领域。</p><p>关键结果：</p><ul><li>特质训练模型在 <strong>53 项基准中的 44 项</strong> 上表现出改善——包括内部和外部基准</li><li>仅在一个领域（健康）训练诚实性就导致不相关任务的分数提高</li><li>模型对对抗性提示和有害微调表现出更强的抵抗力</li><li>在更抗操纵的同时仍能响应正常查询</li></ul><p>最重要的发现是<strong>泛化</strong>：在一个领域的正面特质训练在整个模型行为上产生了光环效应。这与早期&quot;涌现性错位&quot;的发现相呼应——当时模型学习单一负面行为后在不相关领域也开始表现不佳——但方向相反。</p><p>该研究表明，针对有益特质的强化学习可能是一种可扩展的 AI 对齐方法，一个领域的改进会对整个模型产生积极的溢出效应，即使在对抗性压力下也是如此。</p>
+    </section>
+  </article>
+  <section class="related" aria-label="Related articles"><h2>Research · More</h2><ul><li><a href="https://xjagent.cn/articles/2026-06-21/0.html">Nobel Laureate John Jumper Leaves Google DeepMind for Anthropic</a><div class="crumb">2026-06-21</div></li><li><a href="https://xjagent.cn/articles/2026-06-21/3.html">Stanford: AI Adoption Outpaces Institutions as Generative AI Hits 53% in Three Years</a><div class="crumb">2026-06-21</div></li></ul></section>
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-06-21.html">← 2026-06-21 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

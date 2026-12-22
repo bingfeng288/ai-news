@@ -1,0 +1,92 @@
+{
+  "userAgent": "AI-News-Crawler/1.0 (+https://xjagent.cn; contact: contact@xjagent.cn)",
+  "timeoutMs": 8000,
+  "maxConcurrency": 4,
+  "sources": [
+    {
+      "id": "openai",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "lang": "en",
+      "weight": 10,
+      "category": "llm"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "lang": "en",
+      "weight": 10,
+      "category": "research"
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "lang": "en",
+      "weight": 8,
+      "category": "llm"
+    },
+    {
+      "id": "techcrunch-ai",
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "lang": "en",
+      "weight": 7,
+      "category": "business"
+    },
+    {
+      "id": "verge-ai",
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "lang": "en",
+      "weight": 7,
+      "category": "business"
+    },
+    {
+      "id": "mit-tr-ai",
+      "name": "MIT Technology Review AI",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "lang": "en",
+      "weight": 8,
+      "category": "research"
+    },
+    {
+      "id": "wired-ai",
+      "name": "WIRED AI",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "lang": "en",
+      "weight": 6,
+      "category": "ethics"
+    },
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "lang": "zh",
+      "weight": 7,
+      "category": "llm"
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss/",
+      "lang": "zh",
+      "weight": 4,
+      "category": "infra",
+      "requireKeywords": true
+    }
+  ],
+  "keywords": {
+    "llm": ["llm", "large language model", "gpt", "claude", "gemini", "opal", "模型", "大模型", "语言模型"],
+    "cv": ["vision", "image generation", "diffusion", "video generation", "视觉", "图像", "视频生成"],
+    "robotics": ["robot", "embodied", "humanoid", "机器人", "具身智能", "人形"],
+    "ethics": ["safety", "alignment", "regulation", "copyright", "安全", "对齐", "版权", "监管"],
+    "healthcare": ["health", "medical", "biotech", "drug", "医疗", "医药", "生物"],
+    "research": ["benchmark", "paper", "arxiv", "research", "论文", "研究", "基准"],
+    "business": ["funding", "valuation", "acquisition", "revenue", "startup", "融资", "收购", "营收", "上市"],
+    "infra": ["chip", "gpu", "data center", "inference", "cloud", "算力", "芯片", "数据中心", "推理"],
+    "policy": ["policy", "law", "eu ai act", "government", "政策", "法规", "监管"],
+    "ai": ["ai", "artificial intelligence", "machine learning", "人工智能", "智能"]
+  }
+}

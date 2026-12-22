@@ -9,9 +9,13 @@
     "test:mobile": "npx playwright test --project=mobile-chrome",
     "test:report": "npx playwright show-report",
     "test:unit": "vitest run",
-    "lint": "eslint js/ unit/",
+    "lint": "eslint js/ unit/ scripts/",
     "serve": "npx serve . -l 3456 -s",
-    "validate:schema": "node scripts/validate-news.js"
+    "validate:schema": "node scripts/validate-news.js",
+    "crawl:news": "node scripts/crawl-news.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "site:check": "node scripts/build-site.mjs --check",
+    "monitor": "node scripts/monitor-site.mjs"
   },
   "repository": {
     "type": "git",

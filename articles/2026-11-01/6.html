@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Underdog&#39;s Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents | AI News</title>
+  <meta name="description" content="A 2-bit GGUF build of Qwen3.8-27B runs in stock llama.cpp at 7.89GB — beating the full 54GB model on tool-calling benchmarks while keeping data fully offline." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-11-01/6.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-11-01/6.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-11-01/6.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-11-01/6.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Underdog&#39;s Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents | AI News" />
+  <meta property="og:description" content="A 2-bit GGUF build of Qwen3.8-27B runs in stock llama.cpp at 7.89GB — beating the full 54GB model on tool-calling benchmarks while keeping data fully offline." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-11-01/6.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-11-01T07:35:20+08:00" />
+  <meta property="article:modified_time" content="2026-11-01T07:35:20+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Underdog&#39;s Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents | AI News" />
+  <meta name="twitter:description" content="A 2-bit GGUF build of Qwen3.8-27B runs in stock llama.cpp at 7.89GB — beating the full 54GB model on tool-calling benchmarks while keeping data fully offline." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-11-01/6.html#article","headline":"Underdog's Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents","alternativeHeadline":"Underdog 发布 Saluki 27B：把 Qwen3.8 压到 7.89GB，笔记本可跑本地 Agent","description":"A 2-bit GGUF build of Qwen3.8-27B runs in stock llama.cpp at 7.89GB — beating the full 54GB model on tool-calling benchmarks while keeping data fully offline.","image":["https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop"],"datePublished":"2026-11-01T07:35:20+08:00","dateModified":"2026-11-01T07:35:20+08:00","articleSection":"Large Language Models","keywords":["AI","artificial intelligence","Large Language Models","大语言模型"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-11-01/6.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Large Language Models","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Underdog's Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents","item":"https://xjagent.cn/articles/2026-11-01/6.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-11-01.html">2026-11-01 Edition</a> › Large Language Models</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Large Language Models / 大语言模型</span>
+    <h1 itemprop="headline">Underdog&#39;s Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents</h1>
+    <div class="meta">
+      <time datetime="2026-11-01T07:35:20+08:00" itemprop="datePublished">2026-11-01</time>
+      <span>1 min read / 约 1 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&amp;h=400&amp;fit=crop" alt="Underdog&#39;s Saluki 27B squeezes Qwen3.8 into 7.89GB for laptop-local agents" loading="eager" itemprop="image" /><figcaption>Large Language Models · 2026-11-01</figcaption></figure>
+    <p class="lead" itemprop="description">A 2-bit GGUF build of Qwen3.8-27B runs in stock llama.cpp at 7.89GB — beating the full 54GB model on tool-calling benchmarks while keeping data fully offline.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p>Startup <strong>Underdog</strong> (Conway Research) released <strong>Saluki 27B</strong>, a <strong>2-bit GGUF</strong> compression of <strong>Qwen3.8-27B</strong> that fits in <strong>7.89 GB</strong> versus roughly 54 GB for the full BF16 model and runs in stock <strong>llama.cpp</strong> with no forks.</p><p>The compression was tuned to protect <strong>tool calling</strong>, the skill that turns a chat model into an agent. On Underdog Bench (120 BFCL tasks frozen before testing), Saluki scores <strong>88/120 versus 84</strong> for the full model; on parallel calls it hits 42 vs 35. Heavy reasoning drops — AIME falls to ~79 vs ~97 — so it is built for orchestration, not math olympiads. It is released under <strong>Apache 2.0</strong>.</p><p>The pitch is privacy and reach: a 27B-class agent that runs on a consumer 8GB GPU or a 16GB laptop, with no data leaving the machine. The company pairs it with a Husky inference engine and a Stripe-backed local payment mechanism, and says the tool itself stays free with no ads.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">基于 Qwen3.8-27B 的 2-bit GGUF 构建仅 7.89GB，可在标准 llama.cpp 运行，工具调用基准反超原版 54GB 模型，且数据全程离线。</p>
+      <p>初创公司 <strong>Underdog</strong>（Conway Research）发布 <strong>Saluki 27B</strong>——对 <strong>Qwen3.8-27B</strong> 的 <strong>2-bit GGUF</strong> 量化，体积仅 <strong>7.89GB</strong>（原版 BF16 约 54GB），可在标准 <strong>llama.cpp</strong> 中原生运行，无需修改编译参数。</p><p>压缩策略专为保护 <strong>工具调用</strong>——把聊天模型变成智能体的关键能力——而优化。在 Underdog Bench（120 道冻结前的 BFCL 任务）上，Saluki 取得 <strong>88/120</strong>，高于原版 84；并行调用 42 对 35。重推理能力下降：AIME 约 79 对约 97，因此定位是编排而非竞赛数学。模型以 <strong>Apache 2.0</strong> 协议发布。</p><p>其卖点是隐私与可达性：27B 级别的智能体可在消费级 8GB 显卡或 16GB 笔记本运行，数据全程不离开本机。公司将其与自研 Husky 推理引擎、Stripe 托底的本地支付机制搭配，并称工具本体永久免费、无广告。</p>
+    </section>
+  </article>
+  <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://xjagent.cn/articles/2026-11-01/7.html">Inception&#39;s Mercury 3 diffusion LLM hits 1,068 tok/s, 4–8× faster than GPT-6 Luna</a><div class="crumb">2026-11-01</div></li></ul></section>
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-11-01.html">← 2026-11-01 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

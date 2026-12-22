@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT | AI News</title>
+  <meta name="description" content="The 284B/13B MoE model runs Python in a persistent kernel and compacts its own context for long-horizon work; the full post-training stack is published alongside the weights." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-12-22/8.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-12-22/8.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-12-22/8.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-12-22/8.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT | AI News" />
+  <meta property="og:description" content="The 284B/13B MoE model runs Python in a persistent kernel and compacts its own context for long-horizon work; the full post-training stack is published alongside the weights." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-12-22/8.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-12-22T11:11:37+08:00" />
+  <meta property="article:modified_time" content="2026-12-22T11:11:37+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT | AI News" />
+  <meta name="twitter:description" content="The 284B/13B MoE model runs Python in a persistent kernel and compacts its own context for long-horizon work; the full post-training stack is published alongside the weights." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-12-22/8.html#article","headline":"Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT","alternativeHeadline":"Prime Intellect 以 MIT 协议开源 INTELLECT-4：284B 递归语言模型面向长程智能体","description":"The 284B/13B MoE model runs Python in a persistent kernel and compacts its own context for long-horizon work; the full post-training stack is published alongside the weights.","image":["https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop"],"datePublished":"2026-12-22T11:11:37+08:00","dateModified":"2026-12-22T11:11:37+08:00","articleSection":"Research","keywords":["AI","artificial intelligence","Research","前沿研究"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-12-22/8.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Research","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT","item":"https://xjagent.cn/articles/2026-12-22/8.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-12-22.html">2026-12-22 Edition</a> › Research</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Research / 前沿研究</span>
+    <h1 itemprop="headline">Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT</h1>
+    <div class="meta">
+      <time datetime="2026-12-22T11:11:37+08:00" itemprop="datePublished">2026-12-22</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&amp;h=400&amp;fit=crop" alt="Prime Intellect Open-Sources INTELLECT-4, a 284B Recursive Agent Model Under MIT" loading="eager" itemprop="image" /><figcaption>Research · 2026-12-22</figcaption></figure>
+    <p class="lead" itemprop="description">The 284B/13B MoE model runs Python in a persistent kernel and compacts its own context for long-horizon work; the full post-training stack is published alongside the weights.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>The model:</strong> Prime Intellect released INTELLECT-4, a 284B-parameter mixture-of-experts model with 13B active parameters and a 1M-token context window, under a plain MIT license. Built on the DeepSeek-V4-Flash base, it is trained natively as a recursive language model (RLM) for long-running agentic work and co-designed with the Prime Agent harness. Weights are on Hugging Face along with the open-source training and agent stack: prime-rl, verifiers and Prime Agent.</p><p><strong>How it works:</strong> Instead of treating agent loops as an ever-growing chat transcript, INTELLECT-4 writes Python inside a persistent kernel, calls tools from code, delegates subtasks to sub-agents and compacts its own context so runs can extend past the 1M-token window. Post-training used 5.2 million supervised fine-tuning sequences and roughly 21,400 reinforcement-learning tasks. The RL stage ran 1,130 steps over 9.5 days on 456 B200 GPUs with more than 5 million rollouts, each isolated in a sandboxed microVM.</p><p><strong>Results:</strong> Prime Intellect reports an overall mean of 54.3 percent across 14 benchmarks against comparable or larger open models, ahead of GLM-5.3 Flash at 49.3 percent and DeepSeek-V4-Flash-0731 at 48.0 percent. Standouts include APEX-Agents 1.1 at 64.3 percent, AutomationBench v1.0.6 at 74.5 percent and SWE-sweep at 2.35. It is not the strongest coder: its DeepSWE 1.1 score of 58.0 percent trails GLM-5.3 Flash&#39;s 63.7 percent and Inkling 2 Small&#39;s 72.1 percent, and it is text-only with no vision encoder.</p><p><strong>Practical caveats:</strong> Benchmarks were run in Prime&#39;s own co-trained harness, with the lab reporting the higher of its own and published scores, so figures are not independently reproduced. The model uses a custom renderer rather than a standard Jinja chat template, and at 4-bit quantization still needs about 174 GB for an 8K context. API access is listed from 0.10 dollars per million input tokens and 0.40 dollars per million output tokens.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">284B 总参数、13B 激活、100 万 Token 上下文，模型在常驻 Python 内核中调用工具并自主压缩上下文，训练与智能体框架一并开源。</p>
+      <p><strong>模型概览：</strong> Prime Intellect 发布并开源 INTELLECT-4，总参数 2840 亿、每 Token 激活 130 亿的混合专家模型，上下文窗口 100 万 Token，采用纯 MIT 许可。模型基于 DeepSeek-V4-Flash 底座做完整后训练，原生训练为递归语言模型（RLM），与自家 Prime Agent 框架协同设计，面向长时间运行的智能体任务；权重与 prime-rl、verifiers、Prime Agent 等训练及评测代码同步开放。</p><p><strong>运行机制：</strong> 不同于把智能体循环堆叠成不断增长的对话记录，INTELLECT-4 在常驻 Python 内核中编写代码、从代码里调用工具、把子任务分派给子智能体，并自主压缩上下文以突破窗口限制。后训练使用 520 万条监督微调序列与约 2.14 万条强化学习任务；强化学习阶段在 456 张 B200 GPU 上运行 9.5 天、1130 步，累计逾 500 万次 rollout，每次在独立沙箱 microVM 中执行。</p><p><strong>评测结果：</strong> 公司公布其在 14 项基准上的综合均分为 54.3%，高于 GLM-5.3 Flash 的 49.3% 与同底座 DeepSeek-V4-Flash-0731 的 48.0%；其中 APEX-Agents 1.1 达 64.3%、AutomationBench v1.0.6 达 74.5%、SWE-sweep 达 2.35。编程并非其强项：DeepSWE 1.1 得分 58.0%，落后于 GLM-5.3 Flash 的 63.7% 与 Inkling 2 Small 的 72.1%，且模型仅支持文本、无视觉编码器。</p><p><strong>落地注意：</strong> 评测在 Prime 自研协同框架中完成，且每项取自测与公开分数中的较高值，尚未经独立复现；模型不使用标准 Jinja 聊天模板而依赖自定义渲染器，4 位量化下 8K 上下文仍需约 174 GB 内存。OpenRouter 等平台列出的 API 价格为每百万输入 Token 0.10 美元、输出 0.40 美元。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-12-22.html">← 2026-12-22 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

@@ -45,4 +45,6 @@ data/__pycache__/
 .playwright-mcp/
 .workbuddy/
 .env*
-.pytest_cache/
+.pytest_cache
+data/candidates/
+monitor-reports//

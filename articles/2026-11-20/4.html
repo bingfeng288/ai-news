@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame | AI News</title>
+  <meta name="description" content="A research release, not an iPhone feature: FastFrames uses lighter VAE decoding and KV-cache updates to hit 36 ms per frame on one B200 GPU, with weights and paper published." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-11-20/4.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-11-20/4.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-11-20/4.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-11-20/4.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame | AI News" />
+  <meta property="og:description" content="A research release, not an iPhone feature: FastFrames uses lighter VAE decoding and KV-cache updates to hit 36 ms per frame on one B200 GPU, with weights and paper published." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-11-20/4.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-11-20T07:34:26+08:00" />
+  <meta property="article:modified_time" content="2026-11-20T07:34:26+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame | AI News" />
+  <meta name="twitter:description" content="A research release, not an iPhone feature: FastFrames uses lighter VAE decoding and KV-cache updates to hit 36 ms per frame on one B200 GPU, with weights and paper published." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-11-20/4.html#article","headline":"Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame","alternativeHeadline":"苹果与康奈尔发布 FastFrames：视频生成每帧 36 毫秒","description":"A research release, not an iPhone feature: FastFrames uses lighter VAE decoding and KV-cache updates to hit 36 ms per frame on one B200 GPU, with weights and paper published.","image":["https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&h=400&fit=crop"],"datePublished":"2026-11-20T07:34:26+08:00","dateModified":"2026-11-20T07:34:26+08:00","articleSection":"Computer Vision","keywords":["AI","artificial intelligence","Computer Vision","计算机视觉"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-11-20/4.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Computer Vision","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame","item":"https://xjagent.cn/articles/2026-11-20/4.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-11-20.html">2026-11-20 Edition</a> › Computer Vision</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Computer Vision / 计算机视觉</span>
+    <h1 itemprop="headline">Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame</h1>
+    <div class="meta">
+      <time datetime="2026-11-20T07:34:26+08:00" itemprop="datePublished">2026-11-20</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600&amp;h=400&amp;fit=crop" alt="Apple and Cornell Release FastFrames: Video Generation at 36 Milliseconds a Frame" loading="eager" itemprop="image" /><figcaption>Computer Vision · 2026-11-20</figcaption></figure>
+    <p class="lead" itemprop="description">A research release, not an iPhone feature: FastFrames uses lighter VAE decoding and KV-cache updates to hit 36 ms per frame on one B200 GPU, with weights and paper published.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p>Apple and Cornell researchers published <strong>FastFrames</strong> this week — a family of autoregressive video diffusion models aimed at interactive latency, with weights, code and a paper (arXiv:2611.23226, submitted November 17) released together. It is a research drop, not a feature in any shipping Apple product.</p><p>The two variants are <strong>FastFrames-S (1.3B)</strong> and <strong>FastFrames-L (14B)</strong>, both generating 832×480 video in 81-frame clips at 16 fps (about five seconds) in two denoising steps. The paper reports FastFrames-S at <strong>36 milliseconds per frame</strong>, or 28 responses per second, on a single Nvidia B200 GPU, claiming it matches the quality of a state-of-the-art model nearly 8× slower. FastFrames-L is reported at 45 ms per frame on an 8×B200 node.</p><p>The core finding is about where time actually goes. Profiling showed that <strong>VAE decoding and KV-cache updates account for over half of end-to-end latency</strong> — a single VAE decode step costs as long as 3.5 denoiser passes. The team replaced them with a ConvNeXt-based pixel head (cited as a 147× decoding-latency cut) and a lightweight KV-refinement network (about 10×), leaving the diffusion transformer largely alone.</p><p>The 36 ms and 45 ms figures are the authors&#39; own measurements on specified B200 hardware and have not been independently verified. Output is capped at 480p with no audio, and licenses are research-oriented (Apple Sample Code License; parts derived from LingBot under CC BY-NC-SA 4.0) rather than general commercial permission.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">这是研究发布而非 iPhone 功能：FastFrames 通过轻量化 VAE 解码与 KV 缓存更新，在单张 B200 上达到每帧 36 毫秒，并公开权重与论文。</p>
+      <p>苹果与康奈尔的研究者本周发布了 <strong>FastFrames</strong>——一组面向交互式低延迟的自回归视频扩散模型，权重、代码与论文（arXiv:2611.23226，11 月 17 日提交）同步放出。这是一次研究发布，而非任何已上市苹果产品中的功能。</p><p>两个版本为 <strong>FastFrames-S（13 亿参数）</strong>与 <strong>FastFrames-L（140 亿参数）</strong>，均以两步去噪生成 832×480、81 帧、16 帧每秒（约 5 秒）的视频。论文称 FastFrames-S 在单张英伟达 B200 上达到<strong>每帧 36 毫秒</strong>、每秒 28 次响应，并声称质量可与慢近 8 倍的最新模型相当。FastFrames-L 在 8×B200 节点上为每帧 45 毫秒。</p><p>核心发现关乎时间究竟花在哪里。性能剖析显示，<strong>VAE 解码与 KV 缓存更新占端到端延迟的一半以上</strong>——单次 VAE 解码耗时相当于 3.5 次去噪。团队用基于 ConvNeXt 的像素头（据称解码延迟降低 147 倍）和轻量 KV 精修网络（约 10 倍）替换了这两部分，而基本未改动扩散 Transformer。</p><p>36 毫秒与 45 毫秒均为作者在指定 B200 硬件上的自测结果，尚未经独立验证。输出上限为 480p 且无音频；许可偏研究用途（Apple Sample Code License，源自 LingBot 的部分为 CC BY-NC-SA 4.0），并非通用商业授权。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-11-20.html">← 2026-11-20 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

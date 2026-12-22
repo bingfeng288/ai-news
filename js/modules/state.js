@@ -1,5 +1,15 @@
 // ===== State Management =====
-export let currentLang = localStorage.getItem("lang") || "en";
+function initialLang() {
+  try {
+    const queryLang = new URLSearchParams(window.location.search).get("lang");
+    if (queryLang === "en" || queryLang === "zh") return queryLang;
+  } catch (_e) {
+    // URLSearchParams unavailable
+  }
+  return localStorage.getItem("lang") || "en";
+}
+
+export let currentLang = initialLang();
 export let newsData = null;
 export let latestData = null;
 export let viewingEdition = null;
@@ -12,6 +22,15 @@ export function setActiveCategory(category) {
 export function setCurrentLang(lang) {
   currentLang = lang;
   localStorage.setItem("lang", lang);
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", lang);
+      window.history.replaceState("", document.title, url.pathname + url.search + url.hash);
+    }
+  } catch (_e) {
+    // keep localStorage as the source of truth
+  }
 }
 
 export function setNewsData(data) {

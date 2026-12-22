@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go | AI News</title>
+  <meta name="description" content="route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-12-07/7.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-12-07/7.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-12-07/7.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-12-07/7.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go | AI News" />
+  <meta property="og:description" content="route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-12-07/7.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-12-07T07:34:49+08:00" />
+  <meta property="article:modified_time" content="2026-12-07T07:34:49+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go | AI News" />
+  <meta name="twitter:description" content="route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-12-07/7.html#article","headline":"Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go","alternativeHeadline":"Next.js 16.5 实验性支持 Go 路由，Vercel 开始用 Go 重写 next start","description":"route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls.","image":["https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop"],"datePublished":"2026-12-07T07:34:49+08:00","dateModified":"2026-12-07T07:34:49+08:00","articleSection":"Infrastructure","keywords":["AI","artificial intelligence","Infrastructure","基础设施"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-12-07/7.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Infrastructure","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go","item":"https://xjagent.cn/articles/2026-12-07/7.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-12-07.html">2026-12-07 Edition</a> › Infrastructure</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Infrastructure / 基础设施</span>
+    <h1 itemprop="headline">Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go</h1>
+    <div class="meta">
+      <time datetime="2026-12-07T07:34:49+08:00" itemprop="datePublished">2026-12-07</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&amp;h=400&amp;fit=crop" alt="Next.js 16.5 Adds Experimental Go Route Handlers as Vercel Rewrites Part of next start in Go" loading="eager" itemprop="image" /><figcaption>Infrastructure · 2026-12-07</figcaption></figure>
+    <p class="lead" itemprop="description">route.go compiles to a standalone binary; official benchmarks show 4.3x throughput for direct Go calls.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>The change:</strong> On December 2 Vercel released Next.js 16.5 with experimental native-language support, starting with Go. Developers can write App Router API endpoints as app/api/.../route.go using Go&#39;s net/http; the handlers compile to executables and can coexist with TypeScript routes in the same app. The experiment requires the goRoutes flag and Turbopack — Webpack is unsupported — plus Go 1.24 or newer at build time. Go routes always run dynamically, so ISR and generateStaticParams do not apply.</p><p><strong>Benchmarks:</strong> Vercel reports that direct Go-route invocation reaches about 4.3 times the throughput of forwarding through Node.js, and says it is rewriting next start in Go, with the first stage bypassing Node for Go routes. The same release cut cold Turbopack compilation of Vercel&#39;s dashboard from 183 to 44 seconds and peak memory from 24.1 GB to 15.0 GB on a 30-core machine; disk-cache garbage collection is now on by default.</p><p><strong>Why it matters:</strong> Vercel explicitly frames the change around AI coding agents: one developer may now run dozens of Next.js servers locally, making build memory and CPU efficiency a practical constraint. Caveats: Go routes are experimental with runtime, build and deployment limits; the throughput number compares two invocation paths in Vercel&#39;s own benchmark, not a general app benchmark. Sources: Vercel&#39;s Native Languages in Next.js post, official route.go documentation, and technical breakdowns by Tony Bai and CrazyCodersLab.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">route.go 编译为独立可执行文件；官方基准称直接调用吞吐约为经 Node 转发的 4.3 倍。</p>
+      <p><strong>更新内容：</strong> Vercel 12 月 2 日发布 Next.js 16.5，首次实验性引入原生语言支持，首个语言是 Go。开发者可用 Go 的 net/http 在 App Router 中写 app/api/.../route.go，路由编译为可执行文件，并与 TypeScript 路由共存于同一应用。该实验需要开启 goRoutes 标志并使用 Turbopack，Webpack 不支持，构建时需 Go 1.24 或更高版本。Go 路由始终动态执行，ISR 与 generateStaticParams 不适用。</p><p><strong>基准数据：</strong> Vercel 称直接调用 Go 路由的吞吐量约为经 Node.js 转发方案的 4.3 倍；公司正用 Go 重写 next start，第一阶段让 Go 路由绕过 Node。同一版本还把 Vercel 仪表盘的 Turbopack 冷编译从 183 秒缩短到 44 秒，30 核机器上的峰值内存从 24.1 GB 降至 15.0 GB；磁盘缓存垃圾回收默认开启。</p><p><strong>为什么重要：</strong> Vercel 明确把这一变化与 AI 编码智能体联系起来：一名开发者现在可能在本地同时跑几十个 Next.js 服务，构建内存与 CPU 效率成为实际约束。需要注意，Go 路由仍处实验阶段，运行时、构建与部署均有局限；4.3 倍是 Vercel 自己对比两种调用路径的基准，不是通用应用性能结论。来源包括 Vercel 官方博客、route.go 官方文档，以及 Tony Bai 与 CrazyCodersLab 的技术解读。</p>
+    </section>
+  </article>
+  <section class="related" aria-label="Related articles"><h2>Infrastructure · More</h2><ul><li><a href="https://xjagent.cn/articles/2026-12-07/2.html">Microsoft Ships MAI Transcribe 2.5: 65 Languages, 10,000 Keyword Biases, One Hour of Audio in Under Six Seconds</a><div class="crumb">2026-12-07</div></li></ul></section>
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-12-07.html">← 2026-12-07 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>

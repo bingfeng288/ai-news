@@ -1,0 +1,38 @@
+# AI News — crawler policy
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tests/
+Disallow: /unit/
+Disallow: /scripts/
+Disallow: /testing/
+Crawl-delay: 1
+
+# Explicitly welcome AI search / answer-engine crawlers
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://xjagent.cn/sitemap.xml

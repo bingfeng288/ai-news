@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours | AI News</title>
+  <meta name="description" content="The model reaches 60.1% average success across ten real-robot tasks, 9.8 points above a baseline, with weights, toolchain and 1,106 hours of data released." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0b1b2f" />
+  <link rel="canonical" href="https://xjagent.cn/articles/2026-12-11/8.html" />
+  <link rel="alternate" hreflang="en" href="https://xjagent.cn/articles/2026-12-11/8.html?lang=en" />
+  <link rel="alternate" hreflang="zh" href="https://xjagent.cn/articles/2026-12-11/8.html?lang=zh" />
+  <link rel="alternate" hreflang="x-default" href="https://xjagent.cn/articles/2026-12-11/8.html" />
+  <link rel="alternate" type="application/rss+xml" title="AI News RSS" href="https://xjagent.cn/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AI News" />
+  <meta property="og:title" content="Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours | AI News" />
+  <meta property="og:description" content="The model reaches 60.1% average success across ten real-robot tasks, 9.8 points above a baseline, with weights, toolchain and 1,106 hours of data released." />
+  <meta property="og:url" content="https://xjagent.cn/articles/2026-12-11/8.html" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&amp;h=400&amp;fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:published_time" content="2026-12-11T07:35:03+08:00" />
+  <meta property="article:modified_time" content="2026-12-11T07:35:03+08:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours | AI News" />
+  <meta name="twitter:description" content="The model reaches 60.1% average success across ten real-robot tasks, 9.8 points above a baseline, with weights, toolchain and 1,106 hours of data released." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&amp;h=400&amp;fit=crop" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","@id":"https://xjagent.cn/articles/2026-12-11/8.html#article","headline":"Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours","alternativeHeadline":"破晓智能联合哈工深开源触觉灵巧模型 TouchWAM，8048 小时数据预训练","description":"The model reaches 60.1% average success across ten real-robot tasks, 9.8 points above a baseline, with weights, toolchain and 1,106 hours of data released.","image":["https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop"],"datePublished":"2026-12-11T07:35:03+08:00","dateModified":"2026-12-11T07:35:03+08:00","articleSection":"Robotics","keywords":["AI","artificial intelligence","Robotics","机器人"],"inLanguage":["en","zh"],"author":{"@type":"Organization","name":"AI News","url":"https://xjagent.cn"},"publisher":{"@type":"NewsMediaOrganization","name":"AI News","url":"https://xjagent.cn"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://xjagent.cn/articles/2026-12-11/8.html"},"isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xjagent.cn"},{"@type":"ListItem","position":2,"name":"Robotics","item":"https://xjagent.cn/#categories"},{"@type":"ListItem","position":3,"name":"Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours","item":"https://xjagent.cn/articles/2026-12-11/8.html"}]}]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif; background:var(--bg); color:var(--light-text); line-height:1.7; }
+    a { color:#0b4fa0; }
+    header { background:var(--navy); color:var(--text); padding:18px 24px; border-bottom:3px solid var(--gold); }
+    header .wrap, main.wrap, footer .wrap { max-width:880px; margin:0 auto; }
+    header a { color:var(--text); text-decoration:none; font-weight:700; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:19px; }
+    .brand::before { content:"◆"; color:var(--gold); }
+    main.wrap { padding:28px 24px 60px; }
+    .crumb { font-size:13px; color:#61748f; margin-bottom:18px; }
+    .tag { display:inline-block; background:rgba(201,162,75,.16); color:#8a6820; border-left:3px solid var(--gold); padding:3px 10px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    h1 { font-size:30px; line-height:1.32; color:var(--navy); margin:0 0 12px; }
+    h2 { font-size:20px; color:var(--navy); border-left:4px solid var(--gold); padding-left:12px; margin:34px 0 12px; }
+    .meta { display:flex; flex-wrap:wrap; gap:16px; color:#61748f; font-size:13px; margin-bottom:20px; }
+    figure { margin:0 0 24px; }
+    figure img { width:100%; max-height:420px; object-fit:cover; border-radius:10px; }
+    figcaption { font-size:12px; color:#7a8aa3; margin-top:6px; }
+    .lead { font-size:17px; color:#35496a; background:#fff; border-left:4px solid var(--gold); padding:14px 18px; border-radius:6px; }
+    .body p { margin:0 0 14px; }
+    .body ul { padding-left:22px; }
+    .edition-list, .related { list-style:none; padding:0; }
+    .edition-list li, .related li { background:#fff; border:1px solid #e3e9f2; border-radius:8px; padding:14px 18px; margin-bottom:10px; }
+    .edition-list a, .related a { font-weight:600; text-decoration:none; }
+    footer { background:var(--navy); color:var(--muted); padding:24px; font-size:13px; }
+    @media (max-width:600px) { h1{font-size:23px;} main.wrap{padding:20px 16px 44px;} }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="https://xjagent.cn/">AI News</a></div></header>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://xjagent.cn/">Home</a> › <a href="https://xjagent.cn/archive/2026-12-11.html">2026-12-11 Edition</a> › Robotics</nav>
+  <article itemscope itemtype="https://schema.org/NewsArticle">
+    <span class="tag">Robotics / 机器人</span>
+    <h1 itemprop="headline">Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours</h1>
+    <div class="meta">
+      <time datetime="2026-12-11T07:35:03+08:00" itemprop="datePublished">2026-12-11</time>
+      <span>2 min read / 约 2 分钟阅读</span>
+      <span>Source: AI News Editorial</span>
+    </div>
+    <figure><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&amp;h=400&amp;fit=crop" alt="Chinese Lab Open-Sources TouchWAM, a Tactile Dexterous Model Pretrained on 8,048 Hours" loading="eager" itemprop="image" /><figcaption>Robotics · 2026-12-11</figcaption></figure>
+    <p class="lead" itemprop="description">The model reaches 60.1% average success across ten real-robot tasks, 9.8 points above a baseline, with weights, toolchain and 1,106 hours of data released.</p>
+    <section class="body lang-en" lang="en" itemprop="articleBody">
+      <h2>English</h2>
+      <p><strong>What shipped:</strong> On December 10, Dawn Intelligence and Professor Yang Shuo&#39;s team at Harbin Institute of Technology, Shenzhen released and fully open-sourced TouchWAM, a tactile world-action model for dexterous manipulation.</p><p><strong>Data and architecture:</strong> The model was pretrained on 8,048 hours of unified data — 3,425 hours of robot data and 4,623 hours of human manipulation data — under a shared representation that brings tactile and action data from different robot bodies into one training system. It covers 12 kinds of heterogeneous dexterous hands. On a dual-arm, 22-degree-of-freedom platform, it achieved a 60.1% average success rate across ten real-robot tasks, 9.8 percentage points above a control model using each device&#39;s raw representation. The team says it topped two leaderboards and outperformed models including GPT-6.2 Astra.</p><p><strong>What is open:</strong> The release includes model weights, training and inference toolchains, and the first 1,106 hours of training data. The related HumanWBC work trains whole-body mobile manipulation — perception, navigation, whole-body control, dual-arm coordination and dexterous hands — on human data.</p><p><strong>Caveats:</strong> The success rates and leaderboard claims come from the team&#39;s own reporting, with no third-party replication in open settings, and the number of real-robot tasks is limited. Dawn Intelligence completed an angel round in October 2026, led by Yarui Capital, with the amount undisclosed. Sources: the AI Morning Briefing (citing Zhidongxi and arXiv), the NiuMa AI Daily and Baidu Baike.</p>
+    </section>
+    <section class="body lang-zh" lang="zh">
+      <h2>中文译文</h2>
+      <p class="lead">十项真机任务平均成功率 60.1%、较对照高 9.8 个百分点；权重、工具链与 1106 小时数据同步开放。</p>
+      <p><strong>发布内容：</strong> 12 月 10 日，破晓智能联合哈尔滨工业大学（深圳）杨朔教授团队发布并全栈开源触觉灵巧世界动作模型 TouchWAM（Tactile World Action Model）。</p><p><strong>数据与架构：</strong> 模型基于 8048 小时统一数据预训练，其中机器人数据 3425 小时、人类操作数据 4623 小时。团队用统一表征把不同机器人本体的触觉与动作数据纳入同一训练体系，覆盖 12 款异构灵巧手。在双臂 22 自由度平台的十项真机任务中，平均成功率达 60.1%，较采用设备原始表征的对照模型提高 9.8 个百分点。团队称其登顶两大榜单，并超过 GPT-6.2 Astra 等模型。</p><p><strong>开源范围：</strong> 同步开放模型权重、训练与推理工具链，以及首批 1106 小时训练数据。相关的 HumanWBC 基于人类数据训练全身移动灵巧操作控制模型，把感知理解、自主移动、全身控制、双臂协同与灵巧手操作接入同一系统。</p><p><strong>局限：</strong> 成功率与榜单成绩均为团队自报，尚无开放环境下的第三方复现，真机任务数量有限。破晓智能已于 2026 年 10 月完成天使轮融资，由雅瑞资本投资，金额未披露。来源：AI 早间新闻（引智东西、arXiv）、牛马 AI 日报与百度百科。</p>
+    </section>
+  </article>
+  
+  <p class="crumb"><a href="https://xjagent.cn/archive/2026-12-11.html">← 2026-12-11 全部文章 / All articles</a> · <a href="https://xjagent.cn/">返回首页 / Back to Home</a></p>
+</main>
+<footer><div class="wrap">© 2026 AI News · <a href="https://xjagent.cn/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://xjagent.cn/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+</body>
+</html>
