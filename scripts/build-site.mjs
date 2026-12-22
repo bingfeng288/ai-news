@@ -36,6 +36,12 @@ import {
   loadClarityConfig,
   renderClarityScript,
 } from "./lib/clarity.mjs";
+import {
+  GTM_START,
+  GTM_END,
+  loadGtmConfig,
+  renderGtmScript,
+} from "./lib/gtm.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -45,7 +51,7 @@ export const JSONLD_START = "<!-- SEO:JSONLD:START -->";
 export const JSONLD_END = "<!-- SEO:JSONLD:END -->";
 export const PRERENDER_START = "<!-- SEO:PRERENDER:START -->";
 export const PRERENDER_END = "<!-- SEO:PRERENDER:END -->";
-export { CLARITY_START, CLARITY_END };
+export { CLARITY_START, CLARITY_END, GTM_START, GTM_END };
 
 /** Replace the nth (0-based) marker pair without relying on fragile tag matching. */
 function replaceNthBlock(html, start, end, replacement, nth = 0) {
@@ -73,8 +79,10 @@ function writeIfChanged(path, content) {
 }
 
 /** Build all artifacts; returns a summary object. */
-export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkOnly = false, clarityConfig = loadClarityConfig() } = {}) {
+export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkOnly = false, clarityConfig = loadClarityConfig(), gtmConfig = loadGtmConfig() } = {}) {
   const clarityHtml = renderClarityScript(clarityConfig);
+  const gtmHtml = renderGtmScript(gtmConfig);
+  const analyticsHtml = [clarityHtml, gtmHtml].filter(Boolean).join("\n");
   const current = JSON.parse(readFileSync(join(ROOT, "data", "news.json"), "utf8"));
   const index = JSON.parse(readFileSync(join(ROOT, "data", "archive", "index.json"), "utf8"));
 
@@ -100,12 +108,12 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
 
   const files = new Map();
   for (const edition of editions) {
-    files.set(`archive/${edition.date}.html`, renderArchivePage(edition.date, edition.articles, { siteUrl, analyticsHtml: clarityHtml }));
+    files.set(`archive/${edition.date}.html`, renderArchivePage(edition.date, edition.articles, { siteUrl, analyticsHtml }));
     for (const article of edition.articles) {
       const related = edition.articles
         .filter((a) => a.category === article.category && a.id !== article.id)
         .slice(0, 3);
-      files.set(`articles/${article.date}/${article.id}.html`, renderArticlePage(article, { siteUrl, related, analyticsHtml: clarityHtml }));
+      files.set(`articles/${article.date}/${article.id}.html`, renderArticlePage(article, { siteUrl, related, analyticsHtml }));
     }
   }
 
@@ -177,6 +185,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
   indexHtml = replaceNthBlock(indexHtml, PRERENDER_START, PRERENDER_END, prerender.gridHtml, 1) ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, PRERENDER_START, PRERENDER_END, prerender.catHtml, 2) ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, CLARITY_START, CLARITY_END, clarityHtml ? `    ${clarityHtml}` : "") ?? indexHtml;
+  indexHtml = replaceNthBlock(indexHtml, GTM_START, GTM_END, gtmHtml ? `    ${gtmHtml}` : "") ?? indexHtml;
   files.set("index.html", indexHtml);
 
   let changed = 0;
@@ -200,6 +209,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
     staleFiles,
     checkOnly,
     clarity: clarityConfig.projectId || "disabled",
+    gtm: gtmConfig.containerId || "disabled",
   };
 }
 
@@ -220,7 +230,7 @@ export function main(argv = process.argv.slice(2)) {
     if (summary.staleFiles.length) console.log(`[build-site] stale: ${summary.staleFiles.slice(0, 10).join(", ")}`);
     return summary;
   }
-  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity}`);
+  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity} gtm=${summary.gtm}`);
   return summary;
 }
 
