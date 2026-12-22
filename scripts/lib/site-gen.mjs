@@ -73,14 +73,14 @@ export function headMeta({
   <meta name="twitter:image" content="${escapeHtml(img)}" />`;
 }
 
-function staticPageShell({ head, body, bodyClass = "" }) {
+function staticPageShell({ head, body, bodyClass = "", analyticsHtml = "" }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ${head}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E" />${analyticsHtml ? `\n${analyticsHtml}` : ""}
   <style>
     :root { --navy:#0b1b2f; --card:#12263f; --gold:#c9a24b; --text:#e8eef7; --muted:#9fb0c8; --bg:#f5f7fb; --light-text:#16253b; }
     * { box-sizing:border-box; }
@@ -119,7 +119,7 @@ ${body}
 }
 
 /** Full standalone article page (bilingual, indexable, with NewsArticle + BreadcrumbList JSON-LD). */
-export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [] } = {}) {
+export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [], analyticsHtml = "" } = {}) {
   const en = localized(article, "en");
   const zh = localized(article, "zh");
   const canonical = articleUrl(article, siteUrl);
@@ -205,11 +205,11 @@ export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related
 <footer><div class="wrap">© 2026 AI News · <a href="${escapeHtml(siteUrl)}/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="${escapeHtml(siteUrl)}/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>`;
 
-  return staticPageShell({ head, body });
+  return staticPageShell({ head, body, analyticsHtml });
 }
 
 /** Edition archive page listing every article with indexable links. */
-export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL } = {}) {
+export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL, analyticsHtml = "" } = {}) {
   const canonical = archiveUrl(date, siteUrl);
   const items = articles.filter(Boolean);
   const head = [
@@ -251,7 +251,7 @@ export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL }
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="${escapeHtml(siteUrl)}/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>`;
 
-  return staticPageShell({ head, body });
+  return staticPageShell({ head, body, analyticsHtml });
 }
 
 /** Pre-rendered crawlable content injected into index.html containers. */

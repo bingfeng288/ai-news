@@ -47,6 +47,7 @@
 ```
 ai-news/
 ├── index.html            # SPA 入口 / SPA entry (nav, grid, auth modal, footer)
+├── clarity.json         # Microsoft Clarity 分析配置 / analytics config
 ├── js/
 │   ├── app.js           # 主逻辑：状态、主题、渲染、路由 / core app logic
 │   ├── auth.js          # Supabase 认证 / Supabase auth
@@ -222,6 +223,39 @@ SITE_URL=https://news.one-person-testing.top npm run monitor   # 手动运行巡
 | `ALERT_FROM` | 可选，发件人，默认 `AI News Monitor <monitor@news.one-person-testing.top>`；若 Resend 验证的是其他发件域名，配置此 Secret 即可覆盖 |
 
 workflow 默认超时阈值 `MAX_RESPONSE_MS=10000`（兼容 Vercel 冷启动）。本地验证可加 `EXPECTED_CANONICAL=https://news.one-person-testing.top` 覆盖 canonical 断言。
+
+### 4. 网站分析 / Analytics (Microsoft Clarity)
+
+Clarity 免费提供热力图、会话回放与碰撞/死链洞察。接入为**构建期注入**，配置一次即覆盖首页、88 个归档页与全部文章静态页。
+
+**获取 Project ID**：登录 https://clarity.microsoft.com → **Add new project** → 填站点 `https://news.one-person-testing.top` 与项目名 → 创建后进入 **Settings → Overview** 复制 10 位左右的 Project ID（形如 `abc12xyz34`；这是公开标识，不是密钥，可入库）。
+
+**启用**：编辑仓库根目录 `clarity.json`：
+
+```json
+{
+  "projectId": "你的 Project ID",
+  "enabled": true,
+  "consentMode": "auto"
+}
+```
+
+| 字段 | 含义 |
+|---|---|
+| `projectId` | Clarity Project ID；留空或占位符时不注入任何脚本、零外部请求 |
+| `enabled` | `false` 可临时关闭，无需删 ID |
+| `consentMode` | `auto` 直接加载；`on-consent` 等待页面派发 `ai-news:consent` 事件后再加载并调用 `window.clarity("consent")`，用于接入 Cookie 同意横幅 |
+
+环境变量可临时覆盖，优先级高于文件：`CLARITY_PROJECT_ID=abc12xyz34 CLARITY_ENABLED=false npm run build:site`。
+
+```bash
+npm run build:site   # 填好 ID 后重建全站
+npm run site:check   # staleOrMissing=0
+```
+
+**隐私**：Clarity 默认屏蔽输入框、数字与邮箱；`index.html` 的订阅表单与登录表单额外标记 `data-clarity-mask="true"`，确保邮箱不进入会话回放。自定义事件可用官方 `window.clarity("event", "name")`。
+
+**验证**：打开线上页面 → DevTools → Network，过滤 `clarity.ms`，应看到 `https://www.clarity.ms/tag/<projectId>` 200；等待几分钟后 Clarity 控制台显示实时会话。若 `projectId` 留空，则不会有该请求（属预期）。
 
 ---
 
