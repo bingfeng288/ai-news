@@ -112,6 +112,49 @@ export function buildContentHtml(content) {
   return html;
 }
 
+/**
+ * Estimate reading time in minutes from the actual article body.
+ * Uses 350 CJK characters/min and 220 Latin words/min, rounded up, minimum 1.
+ * @param {string} content - Article body (markdown allowed)
+ * @returns {number} Estimated minutes
+ */
+export function estimateReadTime(content) {
+  if (!content || typeof content !== "string") return 1;
+  const plain = content
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^\s*(?:[-*]|\d+[.)])\s+/gm, "");
+  const cjk = (plain.match(/[\u3400-\u9FFF\uF900-\uFAFF]/g) || []).length;
+  const words = (
+    plain.replace(/[\u3400-\u9FFF\uF900-\uFAFF]/g, " ").match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []
+  ).length;
+  return Math.max(1, Math.ceil(cjk / 350 + words / 220));
+}
+
+/**
+ * Compute a real relative publication label from an ISO 8601 timestamp.
+ * Returns { key, count } for i18n lookup, { key: "time.absoluteDate", absolute } after 30 days,
+ * or null when the timestamp is missing/invalid.
+ * @param {string} publishedAt - ISO 8601 timestamp with timezone
+ * @param {Date} now - Reference time (defaults to current time)
+ */
+export function formatRelativeTime(publishedAt, now = new Date()) {
+  const ts = typeof publishedAt === "number" ? publishedAt : Date.parse(publishedAt);
+  if (!Number.isFinite(ts) || !(now instanceof Date) || isNaN(now.getTime())) return null;
+  const diffMs = now.getTime() - ts;
+  if (diffMs < 60_000) return { key: "time.justNow" };
+  const minutes = Math.floor(diffMs / 60_000);
+  if (minutes < 60) return { key: "time.minutesAgo", count: minutes };
+  const hours = Math.floor(diffMs / 3_600_000);
+  if (hours < 24) return { key: "time.hoursAgo", count: hours };
+  const days = Math.floor(diffMs / 86_400_000);
+  if (days < 30) return { key: "time.daysAgo", count: days };
+  const d = new Date(ts);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return { key: "time.absoluteDate", absolute: `${yyyy}-${mm}-${dd}` };
+}
+
 /** Inline SVG placeholder used when a news image fails to load. */
 export const FALLBACK_IMAGE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' font-family='sans-serif' font-size='42' fill='white' text-anchor='middle'%3E🤖 AI News%3C/text%3E%3C/svg%3E";

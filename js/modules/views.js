@@ -9,15 +9,28 @@ import {
   escapeHtml,
   localized,
   buildContentHtml,
+  estimateReadTime,
+  formatRelativeTime,
   FALLBACK_IMAGE,
 } from "../utils.js";
 
 const imgTag = (src, alt, cls, loading = "lazy") =>
   `<img src="${escapeHtml(src || FALLBACK_IMAGE)}" alt="${escapeHtml(alt || "")}" class="${cls}" loading="${loading}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">`;
 
-const metaItems = (article) => `
-  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(article.readTime ?? "")} ${t("time.minRead")}</span>
-  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(article.timeAgo ?? "")} ${t("time.hoursAgo")}</span>`;
+const metaItems = (article) => {
+  const data = localized(article, state.currentLang);
+  const readMins = estimateReadTime(data.content);
+  const rel = formatRelativeTime(article.publishedAt);
+  let publishedText = article.date || "";
+  if (rel) {
+    publishedText = rel.absolute
+      ? rel.absolute
+      : t(rel.key).replace("{n}", String(rel.count ?? ""));
+  }
+  return `
+  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(readMins)} ${escapeHtml(t("time.minRead"))}</span>
+  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(publishedText)}</span>`;
+};
 
 export function renderHero(article) {
   const hero = document.getElementById("hero-content");

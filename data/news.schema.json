@@ -15,7 +15,7 @@
   "definitions": {
     "article": {
       "type": "object",
-      "required": ["id", "image", "category", "readTime", "timeAgo", "date", "en", "zh"],
+      "required": ["id", "image", "category", "publishedAt", "date", "en", "zh"],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -32,15 +32,10 @@
           "enum": ["llm", "cv", "robotics", "ethics", "healthcare", "research", "business", "infra", "policy"],
           "description": "Article category key, must match i18n categories.*"
         },
-        "readTime": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Estimated reading time in minutes"
-        },
-        "timeAgo": {
-          "type": "integer",
-          "minimum": 1,
-          "description": "Hours since publication"
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Real publication timestamp in ISO 8601 with timezone offset (from git commit time)"
         },
         "date": {
           "type": "string",

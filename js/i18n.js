@@ -55,8 +55,11 @@ const translations = {
     },
     time: {
       minRead: "min read",
-      hoursAgo: "hours ago",
-      daysAgo: "days ago",
+      justNow: "just now",
+      minutesAgo: "{n} min ago",
+      hoursAgo: "{n} hours ago",
+      daysAgo: "{n} days ago",
+      absoluteDate: "{date}",
     },
     history: {
       title: "History",
@@ -150,8 +153,11 @@ const translations = {
     },
     time: {
       minRead: "分钟阅读",
-      hoursAgo: "小时前",
-      daysAgo: "天前",
+      justNow: "刚刚",
+      minutesAgo: "{n} 分钟前",
+      hoursAgo: "{n} 小时前",
+      daysAgo: "{n} 天前",
+      absoluteDate: "{date}",
     },
     history: {
       title: "历史记录",
