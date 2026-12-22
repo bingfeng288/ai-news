@@ -3,7 +3,7 @@
 
 import { escapeHtml, buildContentHtml, estimateReadTime, localized } from "../../js/utils.js";
 
-export const DEFAULT_SITE_URL = "https://xjagent.cn";
+export const DEFAULT_SITE_URL = "https://news.one-person-testing.top";
 
 export const CATEGORY_LABELS = {
   llm: { en: "Large Language Models", zh: "大语言模型" },

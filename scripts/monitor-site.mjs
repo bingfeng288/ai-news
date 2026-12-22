@@ -4,12 +4,12 @@
  * Zero third-party dependencies (Node 18+ built-in fetch).
  *
  * Env:
- *   SITE_URL          default https://xjagent.cn
+ *   SITE_URL          default https://news.one-person-testing.top
  *   MAX_RESPONSE_MS   default 5000
  *   MAX_AGE_HOURS     default 26 (daily 07:30 publish + tolerance)
  *   RESEND_API_KEY    optional, enables email alert
  *   ALERT_EMAIL       optional, comma-separated recipients
- *   ALERT_FROM        optional, default "AI News Monitor <monitor@xjagent.cn>"
+ *   ALERT_FROM        optional, default "AI News Monitor <monitor@news.one-person-testing.top>"
  *   REPORT_FILE       optional, write full JSON report
  *   GITHUB_STEP_SUMMARY  optional, append Markdown summary
  *
@@ -26,7 +26,7 @@ import {
   summarize,
 } from "./lib/monitor.mjs";
 
-const DEFAULT_SITE_URL = "https://xjagent.cn";
+const DEFAULT_SITE_URL = "https://news.one-person-testing.top";
 
 function makeResult(name, extra = {}) {
   return { name, pass: true, durationMs: 0, status: null, detail: "", ...extra };
@@ -63,7 +63,7 @@ export async function monitorSite({
   timeoutMs = Number(process.env.MAX_RESPONSE_MS || 5000),
   maxAgeHours = Number(process.env.MAX_AGE_HOURS || 26),
   now = new Date(),
-  userAgent = "AI-News-Monitor/1.0 (+https://xjagent.cn)",
+  userAgent = "AI-News-Monitor/1.0 (+https://news.one-person-testing.top)",
   expectedCanonical = null,
 } = {}) {
   const base = siteUrl.replace(/\/+$/, "");
@@ -171,7 +171,7 @@ export async function monitorSite({
 }
 
 /** Send an alert email through Resend's REST API (no npm dependency). */
-export async function sendAlert(report, { apiKey, to, from = "AI News Monitor <monitor@xjagent.cn>" }) {
+export async function sendAlert(report, { apiKey, to, from = "AI News Monitor <monitor@news.one-person-testing.top>" }) {
   if (!apiKey || !to) return { sent: false, reason: "RESEND_API_KEY or ALERT_EMAIL not configured" };
   const failed = report.results.filter((r) => !r.pass);
   const body = [

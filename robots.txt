@@ -35,4 +35,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://xjagent.cn/sitemap.xml
+Sitemap: https://news.one-person-testing.top/sitemap.xml

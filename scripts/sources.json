@@ -1,5 +1,5 @@
 {
-  "userAgent": "AI-News-Crawler/1.0 (+https://xjagent.cn; contact: contact@xjagent.cn)",
+  "userAgent": "AI-News-Crawler/1.0 (+https://news.one-person-testing.top; contact: contact@news.one-person-testing.top)",
   "timeoutMs": 8000,
   "maxConcurrency": 4,
   "sources": [

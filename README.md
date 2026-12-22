@@ -36,7 +36,7 @@
 | 认证与数据 / Auth & Data | Supabase JS SDK |
 | 邮件 / Email | Resend |
 | 测试 / Testing | Playwright（端到端）· Playwright (E2E) |
-| 部署 / Deploy | Vercel 构建 + Cloudflare DNS 代理 + 自定义域名 `xjagent.cn` |
+| 部署 / Deploy | Vercel 构建 + Cloudflare DNS 代理 + 自定义域名 `news.one-person-testing.top` |
 | 自动化 / Automation | WorkBuddy 定时任务（每日 07:30）· Scheduled task at 07:30 |
 
 ---
@@ -128,7 +128,7 @@ Vercel ──────── 拉取仓库、构建、部署（源站 ai-news.
    ▼
 Cloudflare ──── DNS 托管 + 代理回源（在前）/ DNS hosting + proxy (in front)
    ▼
-xjagent.cn ────────────────────── reachable via Cloudflare
+news.one-person-testing.top ────────────────────── reachable via Cloudflare
 ```
 
 - 推送 `main` 即触发 Vercel 自动构建部署。· Pushing to `main` triggers Vercel auto-deploy.
@@ -179,7 +179,7 @@ npm run site:check   # 校验产物与当前数据一致，不一致退出码 1
 GitHub Actions（`.github/workflows/monitor.yml`）每 15 分钟运行 `scripts/monitor-site.mjs`，共 26 项检查：首页与关键端点 HTTP 状态/耗时、内容新鲜度（≤26h）、首页 SEO 标签与 JSON-LD 完整性、当期文章页双语与结构化数据、静态 SEO/GEO 端点。结果自动写入 GitHub Step Summary；失败时上传 JSON 报告并按配置发邮件告警，退出码 1。
 
 ```bash
-SITE_URL=https://xjagent.cn npm run monitor   # 手动运行巡检
+SITE_URL=https://news.one-person-testing.top npm run monitor   # 手动运行巡检
 ```
 
 邮件告警需在 GitHub 仓库 Settings → Secrets and variables → Actions 配置：
@@ -188,9 +188,9 @@ SITE_URL=https://xjagent.cn npm run monitor   # 手动运行巡检
 |---|---|
 | `RESEND_API_KEY` | Resend API Key（与简报共用） |
 | `ALERT_EMAIL` | 告警收件邮箱，多个用逗号分隔 |
-| `ALERT_FROM` | 可选，发件人，默认 `AI News Monitor <monitor@xjagent.cn>` |
+| `ALERT_FROM` | 可选，发件人，默认 `AI News Monitor <monitor@news.one-person-testing.top>`；若 Resend 验证的是其他发件域名，配置此 Secret 即可覆盖 |
 
-本地验证可加 `EXPECTED_CANONICAL=https://xjagent.cn` 覆盖 canonical 断言。
+workflow 默认超时阈值 `MAX_RESPONSE_MS=10000`（兼容 Vercel 冷启动）。本地验证可加 `EXPECTED_CANONICAL=https://news.one-person-testing.top` 覆盖 canonical 断言。
 
 ---
 

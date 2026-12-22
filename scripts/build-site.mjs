@@ -8,7 +8,7 @@
  *          and SEO/prerender blocks inside index.html.
  *
  * Usage:
- *   node scripts/build-site.mjs [--site-url https://xjagent.cn] [--check]
+ *   node scripts/build-site.mjs [--site-url https://news.one-person-testing.top] [--check]
  *
  * --check exits 1 if any required artifact is missing or stale (no writes).
  */

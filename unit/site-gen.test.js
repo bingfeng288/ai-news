@@ -105,11 +105,11 @@ describe("SEO/GEO endpoints", () => {
 
 describe("buildSite integration", () => {
   it("marks index.html with SEO blocks and is idempotent in check mode", () => {
-    const first = buildSite({ siteUrl: "https://xjagent.cn" });
+    const first = buildSite({ siteUrl: "https://news.one-person-testing.top" });
     expect(first.editions).toBeGreaterThan(0);
     expect(first.totalFiles).toBeGreaterThan(900);
     expect(first.staleOrMissing).toBe(0);
-    const second = buildSite({ siteUrl: "https://xjagent.cn", checkOnly: true });
+    const second = buildSite({ siteUrl: "https://news.one-person-testing.top", checkOnly: true });
     expect(second.staleOrMissing).toBe(0);
     expect(second.staleFiles).toEqual([]);
   });

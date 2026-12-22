@@ -88,7 +88,7 @@ This is an environment/threshold-sensitive failure, not a functional defect: all
 **建议 / Recommendations**：
 1. 将阈值调整为更贴合冷启动的值（如 8000–10000 ms），或在预热缓存后测量。· Raise threshold or measure against warm cache.
 2. 性能用例建议针对**生产构建**（Vercel 产物）而非本地 `serve`，避免本地服务冷启动干扰。· Run perf tests against the production build, not local `serve`.
-3. 若关注真实首屏，改为测量 `https://xjagent.cn` 的 LCP/TTFB（可接入前端监控）。· For real FCP, measure LCP/TTFB on the live domain.
+3. 若关注真实首屏，改为测量 `https://news.one-person-testing.top` 的 LCP/TTFB（可接入前端监控）。· For real FCP, measure LCP/TTFB on the live domain.
 
 ---
 
@@ -98,7 +98,7 @@ This is an environment/threshold-sensitive failure, not a functional defect: all
 |------------|--------------|--------------|
 | 性能阈值用例在 CI/弱网环境易浮动 | 误报失败 | 调整阈值或改测生产构建（见 §4） |
 | `image-validity` 依赖远程 Unsplash 可达性 | 图源 404 会整组失败 | 新闻更新时复用已验证图源；考虑图源镜像/本地化 |
-| 国内访问依赖 Cloudflare 边缘 | 部分运营商可达性波动 | 监控 `xjagent.cn` 状态码；必要时迁 EdgeOne |
+| 国内访问依赖 Cloudflare 边缘 | 部分运营商可达性波动 | 监控 `news.one-person-testing.top` 状态码；必要时迁 EdgeOne |
 | `.cn` 域名未做 ICP 备案 | 合规灰区 | 评估是否补备案（当前可访问，但非完全合规） |
 
 ---

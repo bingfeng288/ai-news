@@ -18,12 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
-      SITE_URL: https://xjagent.cn
-      MAX_RESPONSE_MS: '5000'
+      SITE_URL: https://news.one-person-testing.top
+      MAX_RESPONSE_MS: '10000'
       MAX_AGE_HOURS: '26'
       REPORT_FILE: monitor-reports/latest.json
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+      ALERT_FROM: ${{ secrets.ALERT_FROM }}
     steps:
       - uses: actions/checkout@v4
 

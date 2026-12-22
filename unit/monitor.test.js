@@ -10,7 +10,7 @@ import {
 } from "../scripts/lib/monitor.mjs";
 import { buildSite } from "../scripts/build-site.mjs";
 
-const SITE = "https://xjagent.cn";
+const SITE = "https://news.one-person-testing.top";
 
 describe("JSON-LD helpers", () => {
   it("extracts valid blocks and ignores malformed ones", () => {
