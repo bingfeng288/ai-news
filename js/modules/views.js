@@ -2,10 +2,12 @@
 import * as state from "./state.js";
 import { t } from "./i18n-integration.js";
 import { recordRead } from "./history.js";
+import { icon, CATEGORY_ICONS } from "./icons.js";
+import { bookmarkButton } from "./bookmarks.js";
+import { visibleArticles } from "./filters.js";
+import { renderReaderTools, renderArticleToc } from "./reader.js";
 import {
   findArticle as findArticlePure,
-  filterArticlesByDate,
-  filterArticlesByCategory,
   escapeHtml,
   localized,
   buildContentHtml,
@@ -28,8 +30,8 @@ const metaItems = (article) => {
       : t(rel.key).replace("{n}", String(rel.count ?? ""));
   }
   return `
-  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(readMins)} ${escapeHtml(t("time.minRead"))}</span>
-  <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(publishedText)}</span>`;
+  <span>${icon("clock", { size: 14 })}${escapeHtml(readMins)} ${escapeHtml(t("time.minRead"))}</span>
+  <span>${icon("calendar", { size: 14 })}${escapeHtml(publishedText)}</span>`;
 };
 
 export function renderHero(article) {
@@ -43,6 +45,7 @@ export function renderHero(article) {
   hero.innerHTML = `
     <div class="hero-card" tabindex="0" role="link" aria-label="${escapeHtml(data.title)}" onclick="navigateToArticle(${article.id})" onkeydown="if(event.key==='Enter')navigateToArticle(${article.id})">
       ${imgTag(article.image, data.title, "hero-image", "eager")}
+      ${bookmarkButton(article, { label: t("ui.bookmark"), size: 20 })}
       <div class="hero-overlay">
         <span class="hero-badge">${escapeHtml(t("hero.badge"))}</span>
         <h1 class="hero-title">${escapeHtml(data.title)}</h1>
@@ -52,15 +55,14 @@ export function renderHero(article) {
     </div>`;
 }
 
-export function renderNewsGrid(articles) {
+export function renderNewsGrid() {
   const grid = document.getElementById("news-grid");
   if (!grid) return;
-  const today = state.newsData?.featured?.date;
-  const todays = filterArticlesByDate(articles, today);
-  const visible = filterArticlesByCategory(todays, state.activeCategory);
+  const visible = visibleArticles();
+  window.__syncFilterToolbar?.();
 
   if (visible.length === 0) {
-    grid.innerHTML = `<p class="empty-state grid-empty">${escapeHtml(t("sections.noNews"))}</p>`;
+    grid.innerHTML = `<div class="empty-state grid-empty">${icon("search", { size: 28 })}<p>${escapeHtml(t("ui.noResults"))}</p></div>`;
     return;
   }
   grid.innerHTML = visible
@@ -71,6 +73,7 @@ export function renderNewsGrid(articles) {
         <div class="card-image-wrapper">
           ${imgTag(article.image, data.title, "card-image")}
           <span class="card-category">${escapeHtml(t("categories." + article.category))}</span>
+          ${bookmarkButton(article, { label: t("ui.bookmark"), size: 17 })}
         </div>
         <div class="card-content">
           <h3 class="card-title">${escapeHtml(data.title)}</h3>
@@ -81,11 +84,6 @@ export function renderNewsGrid(articles) {
     })
     .join("");
 }
-
-const CATEGORY_ICONS = {
-  llm: "🤖", cv: "👁️", robotics: "🦾", ethics: "⚖️", healthcare: "🏥",
-  research: "🔬", infra: "☁️", business: "💼", creative: "🎨", policy: "📜",
-};
 
 export function renderCategories() {
   const grid = document.getElementById("categories-grid");
@@ -102,7 +100,7 @@ export function renderCategories() {
     .map(
       (key) => `
     <button type="button" class="category-card${state.activeCategory === key ? " active" : ""}" onclick="filterByCategory('${key}')" aria-pressed="${state.activeCategory === key}">
-      <span class="category-icon" aria-hidden="true">${CATEGORY_ICONS[key]}</span>
+      <span class="category-icon" aria-hidden="true">${icon(CATEGORY_ICONS[key] || "tag", { size: 22 })}</span>
       <span>
         <span class="category-name">${escapeHtml(t("categories." + key))}</span>
         <span class="category-count">${escapeHtml(t("categories.count").replace("{n}", counts[key]))}</span>
@@ -114,11 +112,13 @@ export function renderCategories() {
 
 export function filterByCategory(key) {
   state.setActiveCategory(state.activeCategory === key ? null : key);
-  renderNewsGrid(state.newsData?.articles);
+  renderNewsGrid();
   renderCategories();
   document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" });
 }
 window.filterByCategory = filterByCategory;
+window.__findArticleById = findArticle;
+window.__onBookmarksChanged = () => window.__syncFilterToolbar?.();
 
 export function findArticle(id) {
   return findArticlePure(id, state.newsData);
@@ -146,7 +146,7 @@ export function renderDetailPage(id) {
     <div class="detail-container">
       <div class="detail-header">
         <button class="detail-back" onclick="showHomePage()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+          ${icon("arrow-left", { size: 20 })}
           ${escapeHtml(t("detail.backToHome"))}
         </button>
         <span class="detail-category">${escapeHtml(t("categories." + article.category))}</span>
@@ -155,9 +155,11 @@ export function renderDetailPage(id) {
       <div class="detail-body">
         <h1 class="detail-title">${escapeHtml(data.title)}</h1>
         <div class="detail-meta">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${escapeHtml(article.date || "")}</span>
+          <span>${icon("calendar", { size: 16 })}${escapeHtml(article.date || "")}</span>
           ${metaItems(article)}
         </div>
+        ${renderReaderTools(article)}
+        <aside class="article-toc hidden" id="article-toc"></aside>
         <div class="detail-content">${buildContentHtml(data.content)}</div>
       </div>
       ${
@@ -184,6 +186,8 @@ export function renderDetailPage(id) {
           : ""
       }
     </div>`;
+  renderArticleToc(detailPage);
+  window.__updateReadingProgress?.();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 

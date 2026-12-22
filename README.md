@@ -25,6 +25,10 @@
 - 真实发布时间与阅读时长（`publishedAt` + 按正文实际字数计算）· Real publish timestamps and reading time computed from actual body length
 - SEO/GEO：静态预渲染全部文章与归档页、JSON-LD、sitemap、RSS、`robots.txt`、`llms.txt` · Static pre-rendering, JSON-LD, sitemap, RSS and llms.txt
 - 网站监控：GitHub Actions 每 15 分钟巡检可用性、新鲜度与 SEO/GEO 端点，异常邮件告警 · 15-minute availability, freshness and SEO/GEO checks with email alerts
+- 设计系统 v2：深蓝+金双主题令牌、衬线标题/无衬线正文/等宽元数据、24px 线性图标集、五级按钮体系 · Design system v2 with dual-theme tokens, serif display type, 24px line icons and five button variants
+- 站内搜索与期次筛选（`/` 聚焦、`Esc` 清空、分类 chips、按归档日期切换）· Site search and edition filtering with keyboard shortcuts
+- 阅读体验：阅读进度条、字号切换、正文目录、返回顶部 · Reading progress, font scaling, article TOC and back-to-top
+- 收藏与阅读历史：localStorage 持久化，历史页集中查看 · Bookmarks and reading history persisted in localStorage
 
 ---
 
@@ -54,7 +58,12 @@ ai-news/
 │   ├── i18n.js          # 中英双语字典 / bilingual dictionary
 │   ├── config.js        # 本地密钥（gitignored，需从模板复制）/ local keys (gitignored)
 │   ├── utils.js         # 通用工具 / shared utilities
-│   └── modules/         # 路由、视图、历史、主题等模块 / router, views, history, theme
+│   └── modules/         # 路由、视图、搜索筛选、阅读工具、收藏、图标、主题等模块
+│       ├── icons.js     # 24px 线性 SVG 图标集 / line icon set
+│       ├── filters.js   # 搜索、分类 chips、期次筛选 / search & filters
+│       ├── reader.js    # 阅读进度、字号、目录、返回顶部 / reader tools
+│       ├── bookmarks.js # 收藏持久化 / bookmark persistence
+│       └── search-utils.js # 搜索/阅读纯函数 / pure helpers
 ├── css/
 │   └── style.css        # 全局样式与主题变量 / global styles & theme vars
 ├── data/
@@ -63,7 +72,7 @@ ai-news/
 │   ├── candidates/      # 爬虫候选池（gitignored）/ crawler candidates (gitignored)
 │   └── news.schema.json # 数据格式校验 schema / validation schema
 ├── api/                 # Vercel serverless（邮件订阅、简报）/ serverless functions
-├── tests/               # Playwright 端到端测试（10 spec / 88 用例）/ E2E tests
+├── tests/               # Playwright 端到端测试（11 spec / 279 用例）/ E2E tests
 ├── unit/                # Vitest 单元测试（解析、生成、监控）/ unit tests (Vitest)
 ├── testing/             # Python pytest 套件（UI / API / 性能 + 用例文档）/ pytest suite
 ├── scripts/

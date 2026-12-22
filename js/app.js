@@ -5,7 +5,16 @@ import { renderHero, renderNewsGrid, renderCategories, renderDetailPage } from "
 import { loadNews } from "./modules/data.js";
 import { handleRoute } from "./modules/router.js";
 import { initAuthUI, renderNewsletterSection } from "./modules/auth-ui.js";
+import {
+  renderFilterToolbar,
+  initFilterToolbar,
+  syncToolbarState,
+  getEditions,
+} from "./modules/filters.js";
+import { initReaderTools, initReadingProgress } from "./modules/reader.js";
 import * as state from "./modules/state.js";
+
+window.__syncFilterToolbar = syncToolbarState;
 
 // Wire up re-render callback for i18n
 window.__rerenderCallback = () => {
@@ -13,10 +22,11 @@ window.__rerenderCallback = () => {
   // renderNewsletterSection(), so [data-i18n] does not cover it.
   // Re-render it here or it keeps the previous language until reload.
   renderNewsletterSection();
+  renderFilterToolbar({ editions: getEditions() });
 
   if (state.newsData) {
     renderHero(state.newsData.featured);
-    renderNewsGrid(state.newsData.articles);
+    renderNewsGrid();
     renderCategories();
 
     const hash = window.location.hash;
@@ -34,15 +44,43 @@ window.__rerenderCallback = () => {
   }
 };
 
+async function loadEditions() {
+  try {
+    const response = await fetch("data/archive/index.json");
+    return response.ok ? await response.json() : [];
+  } catch (_e) {
+    return [];
+  }
+}
+
 // Initialize
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   updateThemeIcon();
   updateLangButton();
   updateContent();
-  loadNews().then(() => {
+  initReaderTools();
+  const updateReadingProgress = initReadingProgress();
+  if (updateReadingProgress) window.__updateReadingProgress = updateReadingProgress;
+
+  loadNews().then(async () => {
     handleRoute();
+    const editions = await loadEditions();
+    renderFilterToolbar({ editions });
+    initFilterToolbar({
+      editions,
+      onFeedChange: () => {
+        renderNewsGrid();
+        renderCategories();
+      },
+      onDateChange: (date) => {
+        if (date) window.loadEdition(date);
+        else window.backToLatest();
+        window.__syncFilterToolbar?.();
+      },
+    });
   });
+
   watchSystemTheme();
   initMobileMenu();
   if (typeof window.initAuth === "function") window.initAuth();
@@ -66,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".nav-links")?.classList.remove("mobile-open");
     document.getElementById("mobile-menu")?.classList.remove("active");
     handleRoute();
+    window.__syncFilterToolbar?.();
   });
 
   const historyLink = document.querySelector('.nav-links a[href="#/history"]');

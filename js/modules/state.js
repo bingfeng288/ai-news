@@ -14,9 +14,19 @@ export let newsData = null;
 export let latestData = null;
 export let viewingEdition = null;
 export let activeCategory = null;
+export let searchQuery = "";
+export let selectedDate = null;
 
 export function setActiveCategory(category) {
   activeCategory = category;
+}
+
+export function setSearchQuery(query) {
+  searchQuery = String(query ?? "").trim();
+}
+
+export function setSelectedDate(date) {
+  selectedDate = date || null;
 }
 
 export function setCurrentLang(lang) {

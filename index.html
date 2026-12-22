@@ -38,6 +38,9 @@
           <!-- ANALYTICS:CLARITY:END -->
   </head>
   <body>
+    <!-- Reading progress -->
+    <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"></div>
+
     <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-container">
@@ -115,6 +118,11 @@
           <!-- SEO:PRERENDER:END -->
         </div>
       </section>
+
+      <!-- Search, category & edition filters -->
+      <div class="filter-toolbar-wrap">
+        <div class="filter-toolbar" id="filter-toolbar"></div>
+      </div>
 
       <!-- Latest News -->
       <section class="section" id="latest">
@@ -197,6 +205,11 @@
         </p>
       </div>
     </div>
+
+    <!-- Back to top -->
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
 
     <!-- Footer -->
     <footer class="footer" id="about">

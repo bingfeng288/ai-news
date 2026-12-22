@@ -5,6 +5,8 @@ import { renderHero, renderNewsGrid, renderCategories, renderDetailPage, showHom
 import { loadEdition } from "./data.js";
 import { escapeHtml, isValidEditionDate, FALLBACK_IMAGE } from "../utils.js";
 import { getReadHistory } from "./history.js";
+import { getBookmarks } from "./bookmarks.js";
+import { icon } from "./icons.js";
 
 export function handleRoute() {
   const hash = window.location.hash;
@@ -44,6 +46,7 @@ export async function renderHistoryPage() {
   }
 
   const readHistory = getReadHistory();
+  const bookmarks = getBookmarks();
 
   historyPage.innerHTML = `
     <div class="history-page">
@@ -76,7 +79,32 @@ export async function renderHistoryPage() {
         </div>
 
         <div class="history-section">
-          <h3 class="history-section-title">${escapeHtml(t("history.recentlyRead"))}</h3>
+          <h3 class="history-section-title">${icon("bookmark", { size: 18 })} ${escapeHtml(t("bookmarks.title"))}</h3>
+          ${
+            bookmarks.length > 0
+              ? `<div class="history-grid">
+                  ${bookmarks
+                    .map(
+                      (b) => `
+                    <div class="history-card" tabindex="0" role="link" onclick="navigateToArticle(${b.id}, '${escapeHtml(b.date || "")}')" onkeydown="if(event.key==='Enter')navigateToArticle(${b.id}, '${escapeHtml(b.date || "")}')">
+                      <img src="${escapeHtml(b.image || FALLBACK_IMAGE)}" alt="${escapeHtml(b.title)}" class="history-card-image" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
+                      <div class="history-card-content">
+                        <span class="card-category">${escapeHtml(t("categories." + b.category))}</span>
+                        <h4>${escapeHtml(b.title)}</h4>
+                        <p>${escapeHtml(b.excerpt)}</p>
+                        <span class="history-card-date">${b.date || ""}</span>
+                      </div>
+                    </div>`
+                    )
+                    .join("")}
+                </div>
+                <button type="button" class="history-clear-btn" onclick="window.clearBookmarks(); window.renderHistoryPage();">${escapeHtml(t("bookmarks.clear"))}</button>`
+              : `<p class="history-empty">${escapeHtml(t("bookmarks.empty"))}</p>`
+          }
+        </div>
+
+        <div class="history-section">
+          <h3 class="history-section-title">${icon("history", { size: 18 })} ${escapeHtml(t("history.recentlyRead"))}</h3>
           ${
             readHistory.length > 0
               ? `<div class="history-grid">
@@ -119,6 +147,7 @@ export async function handleLoadEdition(date) {
   if (detailPage) detailPage.style.display = "none";
   if (historyPage) historyPage.style.display = "none";
 
+  state.setSelectedDate(date);
   renderHero(data.featured);
   renderNewsGrid(data.articles);
   renderCategories();
@@ -141,6 +170,7 @@ export async function handleLoadEdition(date) {
 export function backToLatest() {
   if (!state.latestData) return;
   state.resetToLatest();
+  state.setSelectedDate(null);
 
   const banner = document.querySelector(".edition-banner");
   if (banner) banner.remove();

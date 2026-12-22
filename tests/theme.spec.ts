@@ -141,7 +141,9 @@ test.describe("Theme Switching", () => {
       getComputedStyle(document.body).backgroundColor
     );
 
-    // Light theme background should be light
-    expect(bgColor).toBe("rgb(255, 255, 255)");
+    // Light theme background should be light (design token #F7F9FC, not pure white)
+    const channels = (bgColor.match(/\d+/g) || []).map(Number);
+    const brightness = (channels[0] + channels[1] + channels[2]) / 3;
+    expect(brightness).toBeGreaterThan(240);
   });
 });
