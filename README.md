@@ -35,7 +35,8 @@
 | 前端 / Frontend | 原生 HTML / CSS / JavaScript（无框架）· Vanilla, no framework |
 | 认证与数据 / Auth & Data | Supabase JS SDK |
 | 邮件 / Email | Resend |
-| 测试 / Testing | Playwright（端到端）· Playwright (E2E) |
+| 测试 / Testing | Playwright（E2E，三端）+ Vitest（单元）+ pytest（Python UI/API/性能）· Playwright + Vitest + pytest |
+| CI / 巡检 | GitHub Actions（push/PR 跑 E2E、每 15 分钟巡检线上）· GitHub Actions |
 | 部署 / Deploy | Vercel 构建 + Cloudflare DNS 代理 + 自定义域名 `news.one-person-testing.top` |
 | 自动化 / Automation | WorkBuddy 定时任务（每日 07:30）· Scheduled task at 07:30 |
 
@@ -49,26 +50,35 @@ ai-news/
 ├── js/
 │   ├── app.js           # 主逻辑：状态、主题、渲染、路由 / core app logic
 │   ├── auth.js          # Supabase 认证 / Supabase auth
-│   └── i18n.js          # 中英双语字典 / bilingual dictionary
+│   ├── i18n.js          # 中英双语字典 / bilingual dictionary
+│   ├── config.js        # 本地密钥（gitignored，需从模板复制）/ local keys (gitignored)
+│   ├── utils.js         # 通用工具 / shared utilities
+│   └── modules/         # 路由、视图、历史、主题等模块 / router, views, history, theme
 ├── css/
 │   └── style.css        # 全局样式与主题变量 / global styles & theme vars
 ├── data/
 │   ├── news.json        # 当前新闻数据源（按日期组织）/ current news data
-│   ├── archive/         # 历史版本归档 / historical editions
+│   ├── archive/         # 历史版本归档 + index.json / historical editions + index
+│   ├── candidates/      # 爬虫候选池（gitignored）/ crawler candidates (gitignored)
 │   └── news.schema.json # 数据格式校验 schema / validation schema
 ├── api/                 # Vercel serverless（邮件订阅、简报）/ serverless functions
-├── tests/               # Playwright 端到端测试 / E2E tests
+├── tests/               # Playwright 端到端测试（10 spec / 88 用例）/ E2E tests
+├── unit/                # Vitest 单元测试（解析、生成、监控）/ unit tests (Vitest)
+├── testing/             # Python pytest 套件（UI / API / 性能 + 用例文档）/ pytest suite
 ├── scripts/
-│   ├── sources.json     # 9 个公开 RSS/Atom 源与关键词 / feed sources
+│   ├── sources.json     # 公开 RSS/Atom 源与关键词 / feed sources
 │   ├── crawl-news.mjs   # 新闻采集爬虫 / news feed crawler
 │   ├── build-site.mjs   # 静态预渲染 + SEO/GEO 产物生成器 / SSG builder
 │   ├── monitor-site.mjs # 可用性与内容巡检 / site availability monitor
-│   ├── lib/             # 解析、生成、监控纯函数 / pure helper modules
-│   └── validate-news.js # news.json schema 校验 / schema validator
+│   ├── daily-news.sh    # 每日自动化入口脚本 / daily automation entry
+│   ├── validate-news.js # news.json schema 校验 / schema validator
+│   └── lib/             # 解析、生成、监控纯函数 / pure helper modules
 ├── articles/<date>/     # 静态文章页（双语 + NewsArticle JSON-LD）
 ├── archive/<date>.html  # 静态归档页 / static edition archive pages
 ├── robots.txt / sitemap.xml / feed.xml / llms.txt / llms-full.txt
-├── .github/workflows/monitor.yml  # 每 15 分钟巡检 / 15-min monitor
+├── .github/workflows/
+│   ├── playwright.yml   # push/PR 触发 E2E / E2E on push & PR
+│   └── monitor.yml      # 每 15 分钟巡检 / 15-min monitor
 └── vercel.json          # Vercel 配置（含每日简报 cron）/ Vercel config
 ```
 
@@ -76,11 +86,18 @@ ai-news/
 
 ## 本地开发 / Local Development
 
+前置：Node.js 20+（CI 使用 Node 20）。· Prerequisite: Node.js 20+ (CI uses Node 20).
+
 ```bash
 npm install
-npm run serve        # 本地静态服务，端口 3456 / local static server on :3456
+cp config.template.js js/config.js   # 首次运行必做：填入 Supabase URL / anon key
+                                     # required on first run: fill in Supabase URL / anon key
+npm run serve                        # 本地静态服务，端口 3456 / local static server on :3456
 # 打开 http://localhost:3456
 ```
+
+> `js/config.js` 含 Supabase 凭据，已被 `.gitignore` 排除，**不要提交**。未配置时页面仍可浏览新闻，但登录与订阅不可用。
+> `js/config.js` holds Supabase keys, is gitignored — **do not commit**. Without it news still renders but auth/subscription are disabled.
 
 ---
 
@@ -95,6 +112,7 @@ E2E tests use Playwright across **10 spec files / 88 cases**, executed on 3 devi
 - `tablet` — iPad (gen 7) 平板 / Tablet
 
 ```bash
+# JavaScript / Playwright
 npm test                 # 运行全部（三端）/ run all projects
 npm run test:chromium    # 仅桌面 Chrome / desktop only
 npm run test:mobile      # 仅移动端 / mobile only
@@ -104,11 +122,22 @@ npm run test:unit        # 单元测试 / unit tests (Vitest)
 npm run lint             # 代码检查 / ESLint
 npm run validate:schema  # 校验 news.json 格式 / validate news data
 npm run site:check       # 校验静态预渲染与 SEO/GEO 产物是否最新 / verify static artifacts
+
+# Python / pytest（UI + API + 性能测试；需 Python 3 + Chromium）
+pip install -r testing/requirements.txt
+python3 -m pytest testing -q                   # 全部用例（显式传 testing，忽略 testpaths）
+python3 -m pytest testing -q -m api            # 仅 API 用例 / API cases only
 ```
 
-测试报告见 [TEST_REPORT.md](./TEST_REPORT.md)。
+运行 Python UI/API 测试前需先启动本地服务（`npm run serve`，`base_url` 默认 `http://localhost:3456`）。显式传入 `testing` 路径是为了绕过 `testing/pytest.ini` 中相对 rootdir 的 `testpaths`（仓库测试报告采用的同一形式）。
+Start the local server (`npm run serve`, `base_url` defaults to `http://localhost:3456`) before running Python UI/API tests. Pass `testing` explicitly to bypass the rootdir-relative `testpaths` in `testing/pytest.ini` — the same form recorded in the test report.
 
-See [TEST_REPORT.md](./TEST_REPORT.md) for the latest test report.
+JavaScript 测试报告见 [TEST_REPORT.md](./TEST_REPORT.md)，Python 用例设计见 [testing/docs/](./testing/docs/)。
+
+JS test report: [TEST_REPORT.md](./TEST_REPORT.md). Python test-case docs: [testing/docs/](./testing/docs/).
+
+CI：`.github/workflows/playwright.yml` 在 push / PR 到 `main` 时运行 Chromium E2E 并上传报告；`.github/workflows/monitor.yml` 每 15 分钟巡检线上（详见下方「网站监控」）。
+CI: `playwright.yml` runs Chromium E2E on push/PR to `main`; `monitor.yml` checks the live site every 15 minutes (see "Website Monitoring" below).
 
 ---
 
@@ -154,14 +183,16 @@ node scripts/crawl-news.mjs --fixture unit/fixtures.json --no-network
 
 ### 2. 静态预渲染 + SEO/GEO / Static Pre-rendering & GEO
 
-SPA 的 SEO 根因是爬虫拿到的初始 HTML 没有文章正文。为此所有 88 期归档与 965 篇文章均生成独立可抓取静态页，首页 `<head>` 与容器内注入当期 meta/JSON-LD/预渲染内容；站内 hash 路由交互保持不变。
+SPA 的 SEO 根因是爬虫拿到的初始 HTML 没有文章正文。为此所有历史归档（当前 88 期）与文章均生成独立可抓取静态页，首页 `<head>` 与容器内注入当期 meta/JSON-LD/预渲染内容；站内 hash 路由交互保持不变。
+
+> 数量以 `npm run site:check` 输出为准：`editions=88 pages=965` 是数据层的文章条目数；磁盘上实际唯一文章页为 944 个（差异见文末「已知问题」）。
 
 | 产物 / Artifact | 作用 / Purpose |
 |---|---|
 | `articles/<date>/<id>.html` | 双语全文 + `NewsArticle` + `BreadcrumbList` JSON-LD + canonical + hreflang |
 | `archive/<date>.html` | 当期全部文章索引 + `ItemList` JSON-LD |
 | `robots.txt` | 允许主流搜索引擎与 GPTBot / ClaudeBot / PerplexityBot / Google-Extended |
-| `sitemap.xml` | 首页 + 88 归档 + 965 文章，含 `lastmod` |
+| `sitemap.xml` | 首页 + 88 归档 + 文章页，含 `lastmod`（条目数随每日更新变化，以实际产物为准）|
 | `feed.xml` | RSS 2.0，供聚合器订阅 |
 | `llms.txt` | GEO 入口：站点说明、分类、近 15 期链接与引用指引 |
 | `llms-full.txt` | GEO 全量索引：全部文章双语标题与摘要 |
@@ -203,6 +234,13 @@ workflow 默认超时阈值 `MAX_RESPONSE_MS=10000`（兼容 Vercel 冷启动）
 - `category` 取值：`llm` / `cv` / `robotics` / `ethics` / `healthcare` / `research` / `business` / `infra` / `policy`
 - `image` 必须为可公开访问的 URL（image-validity 测试会校验加载成功）· URL must be reachable (image-validity test asserts load success)
 - 修改数据后请运行 `node scripts/validate-news.js` 校验。· Run the validator after editing data.
+
+---
+
+## 已知问题 / Known Issues
+
+- **`2026-07-06` 期 7 条新闻的 `date` 字段误写为 `2026-07-05`**：静态页路径由 `article.date` + `id` 决定，因此这 7 条（id 1–7）与 `2026-07-05` 期同 id 的新闻写到同一路径互相覆盖。表现：数据层 965 条文章，磁盘仅 944 个唯一文章页；`sitemap.xml` 含 14 个重复 `/articles/` URL。`npm run site:check` 仍通过（它只比对生成器产出的文件，不检测归档内部的 `date` 漂移）。修复需订正历史归档后重建，属数据订正而非代码缺陷。
+  · Seven articles in the `2026-07-06` edition carry a wrong `date` (`2026-07-05`), so they overwrite same-id pages of the earlier edition. Result: 965 logical articles but 944 unique page files, and 14 duplicate `/articles/` URLs in the sitemap. `site:check` still passes because it compares generated output, not `date` consistency inside archives.
 
 ---
 
