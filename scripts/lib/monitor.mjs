@@ -38,6 +38,7 @@ export function evaluateHomepage(html, { expectedTitle, expectedDate = "", siteU
     { name: "canonical", pass: /<link[^>]+rel=["']canonical["'][^>]+href=["']https?:\/\//i.test(text), detail: "canonical URL" },
     { name: "hreflang en/zh", pass: /hreflang=["']en["']/i.test(text) && /hreflang=["']zh["']/i.test(text), detail: "bilingual alternates" },
     { name: "Open Graph", pass: /og:title/i.test(text) && /og:description/i.test(text), detail: "OG tags" },
+    { name: "Baidu site verification", pass: /<meta[^>]+name=["']baidu-site-verification["'][^>]+content=["'][A-Za-z0-9_-]{8,64}["']/i.test(text), detail: "Baidu HTML tag" },
     { name: "JSON-LD valid", pass: ld.length > 0 && types.includes("WebSite") && types.includes("ItemList"), detail: `types=${types.join(",")}` },
     { name: "prerendered articles", pass: /href=["'][^"']*\/articles\/\d{4}-\d{2}-\d{2}\/\d+\.html/i.test(text), detail: "crawlable article links" },
   ];

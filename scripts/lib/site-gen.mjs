@@ -44,6 +44,7 @@ export function headMeta({
   modifiedAt,
   type = "website",
   siteUrl = DEFAULT_SITE_URL,
+  baiduVerification = "",
 }) {
   const img = image || `${siteUrl}/og-default.svg`;
   const enUrl = canonical.includes("?") ? `${canonical}&lang=en` : `${canonical}?lang=en`;
@@ -52,6 +53,7 @@ export function headMeta({
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#0b1b2f" />
+  ${baiduVerification ? `<meta name="baidu-site-verification" content="${escapeHtml(baiduVerification)}" />` : ""}
   <link rel="canonical" href="${escapeHtml(canonical)}" />
   <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}" />
   <link rel="alternate" hreflang="zh" href="${escapeHtml(zhUrl)}" />
@@ -124,7 +126,7 @@ ${body}
 }
 
 /** Full standalone article page (bilingual, indexable, with NewsArticle + BreadcrumbList JSON-LD). */
-export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [], analyticsHtml = "" } = {}) {
+export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [], analyticsHtml = "", baiduVerification = "" } = {}) {
   const en = localized(article, "en");
   const zh = localized(article, "zh");
   const canonical = articleUrl(article, siteUrl);
@@ -142,6 +144,7 @@ export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related
       modifiedAt: pub,
       type: "article",
       siteUrl,
+      baiduVerification,
     }),
     `  <script type="application/ld+json">${jsonLd({
       "@context": "https://schema.org",
@@ -214,7 +217,7 @@ export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related
 }
 
 /** Edition archive page listing every article with indexable links. */
-export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL, analyticsHtml = "" } = {}) {
+export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL, analyticsHtml = "", baiduVerification = "" } = {}) {
   const canonical = archiveUrl(date, siteUrl);
   const items = articles.filter(Boolean);
   const head = [
@@ -225,6 +228,7 @@ export function renderArchivePage(date, articles, { siteUrl = DEFAULT_SITE_URL, 
       image: items[0]?.image,
       publishedAt: items[0]?.publishedAt,
       siteUrl,
+      baiduVerification,
     }),
     `  <script type="application/ld+json">${jsonLd({
       "@context": "https://schema.org",
