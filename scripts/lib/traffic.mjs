@@ -6,6 +6,7 @@ import { Buffer } from "node:buffer";
 import { createSign } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadCloudflareConfig } from "./cloudflare.mjs";
 
 const DEFAULT_CONFIG_PATH = resolve(dirname(fileURLToPath(import.meta.url)), "../../traffic.json");
 
@@ -14,6 +15,7 @@ export const DEFAULT_TRAFFIC_CONFIG = {
   gtmContainerId: "GTM-5H9RBDFF",
   ga4MeasurementId: "G-JWYNCYHMDE",
   clarityProjectId: "zx31eep4th",
+  cloudflareToken: "",
   minDailyPageViews: 1,
   dropRatio: 0.5,
 };
@@ -39,6 +41,7 @@ export function loadTrafficConfig({ configPath = DEFAULT_CONFIG_PATH, env = proc
     gtmContainerId: String(file.gtmContainerId || DEFAULT_TRAFFIC_CONFIG.gtmContainerId),
     ga4MeasurementId: String(file.ga4MeasurementId || DEFAULT_TRAFFIC_CONFIG.ga4MeasurementId),
     clarityProjectId: String(file.clarityProjectId || DEFAULT_TRAFFIC_CONFIG.clarityProjectId),
+    cloudflareToken: loadCloudflareConfig().token,
     minDailyPageViews: Number(file.minDailyPageViews ?? DEFAULT_TRAFFIC_CONFIG.minDailyPageViews),
     dropRatio: Number(file.dropRatio ?? DEFAULT_TRAFFIC_CONFIG.dropRatio),
     clientEmail,
@@ -180,17 +183,22 @@ export async function fetchGa4Traffic({ propertyId, accessToken, startDate, endD
 }
 
 /** Evaluate whether analytics tags are actually present on the live site. */
-export function evaluateCollectorHealth({ homeHtml = "", articleHtml = "", containerJs = "", clarityStatus = 0, gtmStatus = 0 }, config = DEFAULT_TRAFFIC_CONFIG) {
+export function evaluateCollectorHealth({ homeHtml = "", articleHtml = "", containerJs = "", clarityStatus = 0, gtmStatus = 0, cloudflareStatus = 0 }, config = DEFAULT_TRAFFIC_CONFIG) {
   const gtmTag = `googletagmanager.com/gtm.js?id=${config.gtmContainerId}`;
   // Official Clarity loader concatenates the project ID at runtime: "https://www.clarity.ms/tag/"+i
   const hasClarity = (html) => html.includes("www.clarity.ms/tag/") && html.includes(config.clarityProjectId);
+  const cfBeacon = "https://static.cloudflareinsights.com/beacon.min.js";
+  const hasCloudflare = (html) => html.includes(cfBeacon) && Boolean(config.cloudflareToken) && html.includes(`"token": "${config.cloudflareToken}"`);
   const items = [
     { name: "首页 GTM 容器", pass: homeHtml.includes(gtmTag), detail: config.gtmContainerId },
     { name: "首页 Clarity 标签", pass: hasClarity(homeHtml), detail: config.clarityProjectId },
+    { name: "首页 Cloudflare 统计", pass: hasCloudflare(homeHtml), detail: config.cloudflareToken ? "beacon 已配置" : "缺少 token" },
     { name: "文章页 GTM 容器", pass: articleHtml.includes(gtmTag), detail: config.gtmContainerId },
     { name: "文章页 Clarity 标签", pass: hasClarity(articleHtml), detail: config.clarityProjectId },
+    { name: "文章页 Cloudflare 统计", pass: hasCloudflare(articleHtml), detail: config.cloudflareToken ? "beacon 已配置" : "缺少 token" },
     { name: "GTM 容器可访问", pass: gtmStatus === 200 && containerJs.includes(config.ga4MeasurementId), detail: `HTTP ${gtmStatus} · GA4 ${config.ga4MeasurementId}` },
     { name: "Clarity 脚本可访问", pass: clarityStatus === 200, detail: `HTTP ${clarityStatus}` },
+    { name: "Cloudflare beacon 可访问", pass: cloudflareStatus === 200, detail: `HTTP ${cloudflareStatus}` },
   ];
   return { pass: items.every((i) => i.pass), checks: items };
 }
@@ -272,6 +280,7 @@ export function renderTrafficHtml({ mode, generatedAt, config, traffic, health, 
         ["GTM 容器", config.gtmContainerId],
         ["GA4 数据流", config.ga4MeasurementId],
         ["Clarity 项目", config.clarityProjectId],
+        ["Cloudflare 统计", config.cloudflareToken ? "已启用" : "未配置"],
         ["采集链路", `${health.checks.filter((c) => c.pass).length}/${health.checks.length} 正常`],
       ];
   const alertHtml = alerts.length
@@ -282,7 +291,7 @@ export function renderTrafficHtml({ mode, generatedAt, config, traffic, health, 
     .join("");
   const setupHtml = isLive ? "" : `<section class="card setup">
 <h2>如何读取真实流量数据</h2>
-<p>采集链路已把数据上报到 GA4 与 Microsoft Clarity，但读取报表需要 API 凭据。在 GitHub 仓库 <code>Settings → Secrets and variables → Actions</code> 添加以下 3 个 Secret 后，每日任务会自动产出真实 PV/UV/来源/设备/热门页面报表：</p>
+<p>采集链路已同时上报 GA4、Microsoft Clarity 与 Cloudflare Web Analytics。其中 <b>Cloudflare Web Analytics 可直接登录 Cloudflare 后台查看 PV/来源/国家，无需 API 凭据</b>；若要在每日报表里自动生成 GA4 的 PV/UV/来源/设备/热门页面趋势，需在 GitHub 仓库 <code>Settings → Secrets and variables → Actions</code> 添加以下 3 个 Secret：</p>
 <ol>
 <li><code>GA4_PROPERTY_ID</code>：GA4 后台 <b>管理 → 媒体资源设置 → 媒体资源 ID</b>（纯数字）。</li>
 <li><code>GA4_CLIENT_EMAIL</code>：Google Cloud 服务账号邮箱（需授予 GA4 <b>查看者</b> 角色）。</li>
@@ -300,7 +309,7 @@ export function renderTrafficHtml({ mode, generatedAt, config, traffic, health, 
 .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}header{background:linear-gradient(135deg,#102a4c,var(--navy));color:#f5f7fb;padding:28px 20px;border-bottom:3px solid var(--gold)}
 header .wrap{padding:0}h1{margin:0 0 6px;font:700 28px/1.3 Georgia,"Songti SC",serif;letter-spacing:-.01em}header p{margin:0;color:#a9bcd2;font-size:13px}
 .badge{display:inline-block;margin-top:12px;padding:3px 10px;border:1px solid var(--gold);color:#dfb45f;font-size:12px;letter-spacing:.04em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:22px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:22px 0}
 .kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .kpi .label{font-size:12px;color:var(--muted);letter-spacing:.04em}.kpi .value{font:700 26px/1.3 Georgia,serif;color:var(--navy);margin-top:4px;word-break:break-all}
 .card{margin:16px 0}h2{margin:0 0 12px;font:700 17px/1.4 Georgia,"Songti SC",serif;color:var(--navy);border-left:3px solid var(--gold);padding-left:10px}
@@ -323,7 +332,7 @@ ${isLive ? renderTable("国家 / 地区（PV）", traffic.countries) : ""}
 ${isLive ? renderTable("设备类型（PV）", traffic.devices) : ""}
 ${isLive ? renderTable("热门页面（PV）", traffic.pages) : ""}
 <section class="card"><h2>采集链路健康检查</h2><table><thead><tr><th>检查项</th><th>详情</th></tr></thead><tbody>${healthRows}</tbody></table>
-<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">已从 GTM 容器核实 GA4 增强型测量 7 项：页面浏览、滚动、外链点击、文件下载、表单互动、站内搜索、视频互动；Clarity 同步记录热图与会话回放。此检查只验证标签部署与容器可达性，不发送伪造访问事件。</p></section>
+<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">已从 GTM 容器核实 GA4 增强型测量 7 项：页面浏览、滚动、外链点击、文件下载、表单互动、站内搜索、视频互动；Clarity 与 Cloudflare Web Analytics 标签同步部署。此检查只验证标签部署与脚本可达性，不发送伪造访问事件。</p></section>
 ${setupHtml}
 <footer>数据口径：GA4 Data API（v1beta）· 报告由 scripts/traffic-report.mjs 自动生成 · 站点隐私表单已启用 data-clarity-mask 掩码</footer>
 </div></body></html>\n`;

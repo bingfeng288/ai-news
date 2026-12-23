@@ -80,11 +80,12 @@ export async function runTrafficReport({
     // fall back to homepage
   }
 
-  const [home, article, container, clarity] = await Promise.all([
+  const [home, article, container, clarity, cloudflare] = await Promise.all([
     probe(`${base}/`, { fetchImpl }),
     probe(`${base}${articlePath}`, { fetchImpl }),
     probe(`https://www.googletagmanager.com/gtm.js?id=${config.gtmContainerId}`, { fetchImpl }),
     probe(`https://www.clarity.ms/tag/${config.clarityProjectId}`, { fetchImpl }),
+    probe("https://static.cloudflareinsights.com/beacon.min.js", { fetchImpl }),
   ]);
 
   const health = evaluateCollectorHealth({
@@ -93,6 +94,7 @@ export async function runTrafficReport({
     containerJs: container.text,
     gtmStatus: container.status,
     clarityStatus: clarity.status,
+    cloudflareStatus: cloudflare.status,
   }, config);
 
   let mode = "health";
@@ -130,6 +132,7 @@ export async function runTrafficReport({
       gtmContainerId: config.gtmContainerId,
       ga4MeasurementId: config.ga4MeasurementId,
       clarityProjectId: config.clarityProjectId,
+      cloudflareAnalytics: config.cloudflareToken ? "enabled" : "disabled",
       ga4PropertyId: config.ga4PropertyId || "(未配置)",
     },
     health,

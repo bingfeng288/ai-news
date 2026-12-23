@@ -1,9 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { Buffer } from "node:buffer";
 import { generateKeyPairSync, createVerify } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   loadTrafficConfig,
   createGa4Jwt,
@@ -17,10 +18,13 @@ import { runTrafficReport } from "../scripts/traffic-report.mjs";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const PEM = privateKey.export({ type: "pkcs8", format: "pem" });
+const CF_TOKEN = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../cloudflare.json"), "utf8")).token;
+const CF_BEACON = `<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`;
 const CONFIG = {
   gtmContainerId: "GTM-5H9RBDFF",
   ga4MeasurementId: "G-JWYNCYHMDE",
   clarityProjectId: "zx31eep4th",
+  cloudflareToken: CF_TOKEN,
   minDailyPageViews: 1,
   dropRatio: 0.5,
 };
@@ -107,17 +111,18 @@ describe("GA4 JWT and request building", () => {
 
 describe("collector health and anomaly detection", () => {
   const healthy = {
-    homeHtml: '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>',
-    articleHtml: '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>',
+    homeHtml: `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>${CF_BEACON}`,
+    articleHtml: `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>${CF_BEACON}`,
     containerJs: 'window.gtag("config","G-JWYNCYHMDE")',
     gtmStatus: 200,
     clarityStatus: 200,
+    cloudflareStatus: 200,
   };
 
-  it("passes when GTM, GA4 and Clarity are deployed on home and article pages", () => {
+  it("passes when GTM, GA4, Clarity and Cloudflare are deployed on home and article pages", () => {
     const result = evaluateCollectorHealth(healthy, CONFIG);
     expect(result.pass).toBe(true);
-    expect(result.checks).toHaveLength(6);
+    expect(result.checks).toHaveLength(9);
   });
 
   it("fails when the GA4 measurement ID is missing from the GTM container", () => {
@@ -133,6 +138,15 @@ describe("collector health and anomaly detection", () => {
     }, CONFIG);
     expect(result.pass).toBe(false);
     expect(result.checks.find((c) => c.name === "首页 Clarity 标签").pass).toBe(false);
+  });
+
+  it("fails when the Cloudflare beacon has the wrong token", () => {
+    const result = evaluateCollectorHealth({
+      ...healthy,
+      homeHtml: healthy.homeHtml.replace(CF_TOKEN, "0".repeat(32)),
+    }, CONFIG);
+    expect(result.pass).toBe(false);
+    expect(result.checks.find((c) => c.name === "首页 Cloudflare 统计").pass).toBe(false);
   });
 
   it("flags zero-traffic days and sharp drops", () => {
@@ -155,11 +169,12 @@ describe("collector health and anomaly detection", () => {
 
 describe("HTML report and CLI integration", () => {
   const health = evaluateCollectorHealth({
-    homeHtml: '<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>',
-    articleHtml: '<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>',
+    homeHtml: `<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>${CF_BEACON}`,
+    articleHtml: `<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>${CF_BEACON}`,
     containerJs: '"G-JWYNCYHMDE"',
     gtmStatus: 200,
     clarityStatus: 200,
+    cloudflareStatus: 200,
   }, CONFIG);
 
   it("renders Chinese health report with setup guidance when GA4 is unconfigured", () => {
@@ -192,7 +207,7 @@ describe("HTML report and CLI integration", () => {
   });
 
   it("runTrafficReport degrades gracefully without GA4 credentials", async () => {
-    const html = '<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>';
+    const html = `<script src="https://www.googletagmanager.com/gtm.js?id=GTM-5H9RBDFF"></script><script>t.src="https://www.clarity.ms/tag/"+i;}(window,document,"clarity","script","zx31eep4th");</script>${CF_BEACON}`;
     const fetchImpl = async (url) => ({
       status: 200,
       text: () => Promise.resolve(url.includes("gtm.js") ? '"G-JWYNCYHMDE"' : url.includes("news.json") ? '{"featured":{"date":"2026-12-22","id":0}}' : html),

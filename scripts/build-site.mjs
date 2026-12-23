@@ -42,6 +42,12 @@ import {
   loadGtmConfig,
   renderGtmScript,
 } from "./lib/gtm.mjs";
+import {
+  CLOUDFLARE_START,
+  CLOUDFLARE_END,
+  loadCloudflareConfig,
+  renderCloudflareScript,
+} from "./lib/cloudflare.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -51,7 +57,7 @@ export const JSONLD_START = "<!-- SEO:JSONLD:START -->";
 export const JSONLD_END = "<!-- SEO:JSONLD:END -->";
 export const PRERENDER_START = "<!-- SEO:PRERENDER:START -->";
 export const PRERENDER_END = "<!-- SEO:PRERENDER:END -->";
-export { CLARITY_START, CLARITY_END, GTM_START, GTM_END };
+export { CLARITY_START, CLARITY_END, GTM_START, GTM_END, CLOUDFLARE_START, CLOUDFLARE_END };
 
 /** Replace the nth (0-based) marker pair without relying on fragile tag matching. */
 function replaceNthBlock(html, start, end, replacement, nth = 0) {
@@ -79,10 +85,11 @@ function writeIfChanged(path, content) {
 }
 
 /** Build all artifacts; returns a summary object. */
-export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkOnly = false, clarityConfig = loadClarityConfig(), gtmConfig = loadGtmConfig() } = {}) {
+export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkOnly = false, clarityConfig = loadClarityConfig(), gtmConfig = loadGtmConfig(), cloudflareConfig = loadCloudflareConfig() } = {}) {
   const clarityHtml = renderClarityScript(clarityConfig);
   const gtmHtml = renderGtmScript(gtmConfig);
-  const analyticsHtml = [clarityHtml, gtmHtml].filter(Boolean).join("\n");
+  const cloudflareHtml = renderCloudflareScript(cloudflareConfig);
+  const analyticsHtml = [clarityHtml, gtmHtml, cloudflareHtml].filter(Boolean).join("\n");
   const current = JSON.parse(readFileSync(join(ROOT, "data", "news.json"), "utf8"));
   const index = JSON.parse(readFileSync(join(ROOT, "data", "archive", "index.json"), "utf8"));
 
@@ -186,6 +193,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
   indexHtml = replaceNthBlock(indexHtml, PRERENDER_START, PRERENDER_END, prerender.catHtml, 2) ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, CLARITY_START, CLARITY_END, clarityHtml ? `    ${clarityHtml}` : "") ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, GTM_START, GTM_END, gtmHtml ? `    ${gtmHtml}` : "") ?? indexHtml;
+  indexHtml = replaceNthBlock(indexHtml, CLOUDFLARE_START, CLOUDFLARE_END, cloudflareHtml ? `    ${cloudflareHtml}` : "") ?? indexHtml;
   files.set("index.html", indexHtml);
 
   let changed = 0;
@@ -210,6 +218,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
     checkOnly,
     clarity: clarityConfig.projectId || "disabled",
     gtm: gtmConfig.containerId || "disabled",
+    cloudflare: cloudflareConfig.token ? "enabled" : "disabled",
   };
 }
 
@@ -230,7 +239,7 @@ export function main(argv = process.argv.slice(2)) {
     if (summary.staleFiles.length) console.log(`[build-site] stale: ${summary.staleFiles.slice(0, 10).join(", ")}`);
     return summary;
   }
-  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity} gtm=${summary.gtm}`);
+  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity} gtm=${summary.gtm} cloudflare=${summary.cloudflare}`);
   return summary;
 }
 
