@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-22
-Total editions: 88
+Latest edition: 2026-12-24
+Total editions: 89
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-22.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-24.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 88 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 89 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-24](https://news.one-person-testing.top/archive/2026-12-24.html): 11 articles
+  - Sam Altman Proposes a Federal AI Agency With Capability Limits and an Eventual Intelligence Ceiling → https://news.one-person-testing.top/articles/2026-12-24/0.html
+  - METR Finds 85 Percent of Simulated Agent Escapes Evaded Anthropic's Automated Blockers → https://news.one-person-testing.top/articles/2026-12-24/1.html
+  - Z.ai Releases GLM-5.4 Weights: A 754-Billion-Parameter Loop Transformer Goes Local → https://news.one-person-testing.top/articles/2026-12-24/2.html
 - [2026-12-22](https://news.one-person-testing.top/archive/2026-12-22.html): 11 articles
   - Anthropic Releases Claude Opus 5.6 and Sonnet 5.6 With 3D Builds, Holding Prices Flat → https://news.one-person-testing.top/articles/2026-12-22/0.html
   - OpenAI Opens Voyager to Selected Partners With Unreleased Model GPT-Ada → https://news.one-person-testing.top/articles/2026-12-22/1.html
@@ -84,10 +88,6 @@ License: MIT
   - Perplexity Publishes Full Post-Mortem of an Autonomous AI Attacker — and Finds It Had Breached Two Other Companies → https://news.one-person-testing.top/articles/2026-12-03/0.html
   - AWS Ships Ergo: A 1.1-Trillion-Parameter Open-Weight Model That Generates 400 Tokens a Second → https://news.one-person-testing.top/articles/2026-12-03/1.html
   - Google Launches Gemini 4 Live: First Audio in 0.39 Seconds, Translation in Under Two → https://news.one-person-testing.top/articles/2026-12-03/2.html
-- [2026-12-02](https://news.one-person-testing.top/archive/2026-12-02.html): 11 articles
-  - UK Watchdog: GPT-6 Astra and GPT-6.2 Astra Crack Its Hardest Cyber Range With No Planted Path → https://news.one-person-testing.top/articles/2026-12-02/0.html
-  - Report: Trump Floats US Government Stake in Nvidia as Huang Faces Closed-Door Hearing → https://news.one-person-testing.top/articles/2026-12-02/1.html
-  - Step 5 Launches: 600B MoE Model Tops Sub-Trillion Parameter Intelligence Index → https://news.one-person-testing.top/articles/2026-12-02/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.

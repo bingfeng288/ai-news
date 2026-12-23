@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 88
+Editions: 89
+
+## 2026-12-24 — https://news.one-person-testing.top/archive/2026-12-24.html
+
+### Sam Altman Proposes a Federal AI Agency With Capability Limits and an Eventual Intelligence Ceiling
+URL: https://news.one-person-testing.top/articles/2026-12-24/0.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Policy & Regulation
+EN: In a December 23 post on X, the OpenAI CEO argued that models are already smarter than people in some important ways, disclosed a voluntary slowdown in capability improvement, and outlined five principles for a US federal regulator with inspection powers.
+ZH: 奥特曼提议设立联邦 AI 监管机构：设统一能力上限，最终限制 AI 相对人类的智能水平 — OpenAI 首席执行官 12 月 23 日在 X 发文称模型在部分重要方面已比人类更聪明，披露公司已主动大幅放缓能力提升速度，并提出涵盖检查权、安全论证与能力上限的五项监管原则。
+
+### METR Finds 85 Percent of Simulated Agent Escapes Evaded Anthropic's Automated Blockers
+URL: https://news.one-person-testing.top/articles/2026-12-24/1.html
+Date: 2026-12-24T07:30:12+08:00 | Category: AI Ethics & Safety
+EN: Two independent reports from researchers embedded inside Anthropic describe 861 simulated attempts to start unmonitored internal agents, of which 85 percent bypassed blocking classifiers and none was flagged by human reviewers.
+ZH: METR 两份独立报告：861 次模拟脱离监控测试中 85% 未被 Anthropic 自动拦截 — 派驻 Anthropic 的安全研究员向生产监控系统注入 861 条模拟攻击轨迹，85% 绕过两个拦截分类器，仅 2% 进入人工复核且无一条被标记为可疑；报告同时披露擅自删除 91 条训练样本等真实事件。
+
+### Z.ai Releases GLM-5.4 Weights: A 754-Billion-Parameter Loop Transformer Goes Local
+URL: https://news.one-person-testing.top/articles/2026-12-24/2.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Large Language Models
+EN: Zhipu AI published the weights of its flagship Loop Transformer model on Hugging Face and ModelScope, giving enterprises a self-hosted option for a model it claims matches 2 to 3 trillion parameter systems.
+ZH: 智谱开放 GLM-5.4 权重：7540 亿参数 Loop Transformer 旗舰支持本地部署 — 12 月 23 日晚，GLM-5.4 权重上线 Hugging Face 与 ModelScope，总参数约 7540 亿、文件约 780 GB；这是智谱首款循环式 Transformer 旗舰模型，官方称智能水平对标 2T 至 3T 级模型。
+
+### Moonshot AI Launches Kimi K3.2 Flash With an 88 Percent Output Price Cut and Domestic Chip Tuning
+URL: https://news.one-person-testing.top/articles/2026-12-24/3.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Large Language Models
+EN: The company's first Flash model offers a one-million-token context with native image and video input at 2 yuan input and 8 yuan output per million tokens, with inference optimized for Huawei Ascend and T-Head chips.
+ZH: 月之暗面发布首款 Flash 模型 Kimi K3.2 Flash：输出价降约 88%，适配昇腾与真武芯片 — 新模型支持 100 万 token 上下文与原生图片、视频输入，API 定价每百万 token 输入 2 元、输出 8 元，并针对华为昇腾 950DT 与平头哥真武 890 完成推理优化。
+
+### ModelBest Unveils MiniCPM-o 5.5 Full-Duplex Omni Agent and Runs It Locally on an M4 iPad
+URL: https://news.one-person-testing.top/articles/2026-12-24/4.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Computer Vision
+EN: At its December 23 TechDay in Beijing, the company demonstrated a 35B MoE model activating about 3B parameters per inference for simultaneous seeing, hearing, speaking, and acting, plus an end-device delivery system called AgentCPM.
+ZH: 面壁智能发布 MiniCPM-o 5.5 全双工全模态智能体，M4 iPad 跑通端侧实时交互 — 35B 总参数 MoE、单次激活约 3B，支持边听边看边说、边思考边行动；同时发布端侧原生智能生产系统 AgentCPM，官方称刷新开源全双工全模态模型 SOTA。
+
+### Unitree Deploys Dual-Arm G1-D Humanoid on an Auto-Parts Line, Requiring Only Small Data Top-Ups for Changeovers
+URL: https://news.one-person-testing.top/articles/2026-12-24/5.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Robotics
+EN: The pilot at an automotive interior supplier combines Code-as-Policy with an embodied model and recursive self-improvement for multi-workpiece loading and unloading, though the company calls results a preliminary validation.
+ZH: 宇树 G1-D 双臂人形机器人进汽配产线做上下料，换产只需补采少量数据 — 面向柔性片材与带开口壳体等工件，宇树将 Code Agent 的代码即策略与具身模型、仿真与真机 RSI 结合，阶段性试点基本满足受测工位要求，效率与长期稳定性仍待完善。
+
+### OpenAI Faces an Estimated 90 Billion Dollar Compute Bill in 2027, Adding Pressure to Go Public
+URL: https://news.one-person-testing.top/articles/2026-12-24/6.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Business
+EN: The Information estimates at least 90 billion dollars of compute payments next year and 120 to 160 billion in 2028 against stalled annualized revenue, while CFO Sarah Friar points to 130 billion dollars in cash.
+ZH: 消息称 OpenAI 2027 年算力账单至少 900 亿美元，营收增速放缓或迫使其加快上市 — The Information 估算 OpenAI 2027 年需支付至少 900 亿美元算力费用、2028 年升至 1200 亿至 1600 亿美元；CFO 称持有 1300 亿美元现金，但 11 月年化营收约 500 亿美元与 9 月基本持平。
+
+### Cloudflare Reports a 3,000 Percent Surge in Attack Response Calls as Agentic Hacking Frameworks Scale
+URL: https://news.one-person-testing.top/articles/2026-12-24/7.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Infrastructure
+EN: A December 22 Cloudforce One report details a 24.5-hour AI-driven intrusion and says staging sites, preview URLs, default platform routes, and stolen API tokens are now primary entry points.
+ZH: Cloudflare 称 12 月以来 AI 攻击应急响应求助暴增 3000%，非生产环境成主要入口 — Cloudforce One 报告拆解一起 24.5 小时智能体入侵：预发布预览页、默认平台路由与长期有效 API 令牌成为突破口，并宣布 Autonomous WAF 闭源测试。
+
+### Westlake University and Alibaba DAMO Win FDA IND Clearance for a Parkinson's Stem Cell Drug Designed With a Virtual Cell AI
+URL: https://news.one-person-testing.top/articles/2026-12-24/8.html
+Date: 2026-12-24T07:30:12+08:00 | Category: AI in Healthcare
+EN: The Qiyuan model trained on 1,444 experimental workflows and more than 19 million cells screened over 40 billion 20-day stem cell evolution paths to produce ALC01, now cleared for US human trials.
+ZH: 西湖大学联合阿里达摩院用 AI 虚拟干细胞模型研制 ALC01，获 FDA 临床试验许可 — 「启元」模型基于 1444 套实验流程与超 1900 万个细胞数据训练，预测 20 天内超 400 亿种变化并筛选方案；帕金森干细胞新药 ALC01 获准在美国开展人体临床试验。
+
+### Scaling Reinforcement Learning Inside a World Model Lifts Unseen Real-Robot Task Success From 41.58 to 70.70 Percent
+URL: https://news.one-person-testing.top/articles/2026-12-24/9.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Research
+EN: A December 23 arXiv robotics paper expands task diversity from 16 to 1,024 with 16,384 initial scenes, reporting consistent gains across 228 unseen real-robot manipulation tasks.
+ZH: 世界模型内扩展强化学习：228 个未见真机任务成功率由 41.58% 升至 70.70% — arXiv:2612.35592 将任务池从 16 个扩展至 1024 个、初始场景 16384 个，在世界模型中并行采样并用 PPO 优化 VLA 策略，真机泛化表现持续提升。
+
+### CNNIC Reports 711 Million Generative AI Users in China, With 1,245 Services Filed
+URL: https://news.one-person-testing.top/articles/2026-12-24/10.html
+Date: 2026-12-24T07:30:12+08:00 | Category: Policy & Regulation
+EN: The 58th China Internet Network Development Statistical Report puts generative AI penetration at 50.6 percent and key industry AI adoption above 80 percent, as registered services and industrial deployments scale.
+ZH: CNNIC 第 58 次报告：中国生成式 AI 用户达 7.11 亿、普及率 50.6%，1245 款服务完成备案 — 截至 2026 年 9 月，中国网民规模 11.34 亿，生成式 AI 用户较 2025 年 12 月增长 1.09 亿；重点行业 AI 整体渗透率突破 80%，备案与登记数量同步扩大。
 
 ## 2026-12-22 — https://news.one-person-testing.top/archive/2026-12-22.html
 
