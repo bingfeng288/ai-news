@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 89
+Editions: 90
+
+## 2026-12-25 — https://news.one-person-testing.top/archive/2026-12-25.html
+
+### Tencent Releases and Open-Sources Hy4.1 flash, Pushing Computer-Use Success to 74.9% at Unchanged Prices
+URL: https://news.one-person-testing.top/articles/2026-12-25/0.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Large Language Models
+EN: The new flash model raises OSWorld 2.1 task success by 6.8 percentage points to 74.9%, runs 25% faster with over 30% fewer tokens in public testing, and keeps API pricing at 0.5 yuan input and 2 yuan output per million tokens.
+ZH: 腾讯混元发布并开源 Hy4.1 flash：电脑操作成功率升至 74.9%，提速 25% 而价格不变 — 新模型在 OSWorld 2.1 上较上一代提升 6.8 个百分点至 74.9%，公测反馈显示提速 25%、总 Token 消耗减少逾 30%，API 定价维持输入每百万 0.5 元、输出每百万 2 元。
+
+### China's Draft AI Law to Go Before the NPC Standing Committee on December 28
+URL: https://news.one-person-testing.top/articles/2026-12-25/1.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Policy & Regulation
+EN: The Legislative Affairs Commission confirmed at a December 24 press briefing that the State Council's draft artificial intelligence law is on the agenda for the 26th session running December 28 to 31 in Beijing.
+ZH: 中国人工智能法草案将提请审议：十四届全国人大常委会第二十六次会议 12 月 28 日至 31 日举行 — 全国人大常委会法工委 12 月 24 日举行发言人记者会，通报国务院关于提请审议人工智能法草案的议案已列入第二十六次常委会会议议程。
+
+### Figure Unveils The Loop: 400 Humanoids Running Real-World Reinforcement Learning Around the Clock
+URL: https://news.one-person-testing.top/articles/2026-12-25/2.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Robotics
+EN: The US robotics company says 400 Figure 03 units wash dishes and load dishwashers 24 hours a day, uploading successes and failures every five minutes to fine-tune Helix and pushing updated policies back over the air.
+ZH: Figure 发布 The Loop：400 台人形机器人 24 小时洗碗，每 5 分钟回传数据闭环微调 — Figure AI 称该设施为全球规模最大的机群级真实世界强化学习研究平台，400 台 Figure 03 在模拟厨房工位不间断试错，每 5 分钟统一上传成败数据微调模型并 OTA 回传。
+
+### SK Hynix Commits 13.4 Trillion Won, About $10 Billion, to a New AI and Semiconductor Fund
+URL: https://news.one-person-testing.top/articles/2026-12-25/3.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Business
+EN: The Korean memory chipmaker disclosed in a regulatory filing on December 24 that it will invest indirectly through an external fund, paying in cash quarterly across 2027.
+ZH: SK 海力士拟向新设 AI 与半导体投资基金出资 13.4 万亿韩元，约合 100 亿美元 — 公司 12 月 24 日发布公告称将通过设立外部基金间接投资，基金成立后计划于 2027 年 1 月至 12 月按季度以现金分期缴付出资款。
+
+### Dutch Court Orders Meta to Stop Selling Smart Glasses in the Netherlands and Ban AI Training on Local Recordings
+URL: https://news.one-person-testing.top/articles/2026-12-25/4.html
+Date: 2026-12-25T07:33:26+08:00 | Category: AI Ethics & Safety
+EN: The Amsterdam district court cited hidden-recording risks and GDPR violations, barring processing of Dutch users' audio and video and setting daily fines of 100,000 euros from January 18, 2027, capped at 10 million euros.
+ZH: 荷兰法院下令 Meta 暂停在荷销售智能眼镜，并禁止用当地用户音视频训练 AI — 阿姆斯特丹地区法院认定隐蔽拍摄风险过高且违反 GDPR，若自 2027 年 1 月 18 日起未执行裁决，将按日罚款 10 万欧元、累计上限 1000 万欧元；Meta 表示将上诉。
+
+### Google DeepMind Reports a Pre-Execution Security Oversight Agent That Cuts Prompt Injections Nearly 3x
+URL: https://news.one-person-testing.top/articles/2026-12-25/5.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Research
+EN: Combining deterministic rules with selective AI reasoning, the built-in gate reduced successful injections in Gray Swan AI testing on Gemini 3.8 Flash while letting about 99% of live internal actions pass uninterrupted.
+ZH: Google DeepMind 公布内置实时安全监督智能体：提示注入成功率降近 3 倍，内部约 99% 动作不中断 — 该系统在动作执行前结合规则代码、谷歌安全工具与选择性 AI 推理做检查；Gray Swan AI 对 Gemini 3.8 Flash 的测试中成功注入减少近 3 倍，但所有数据均为厂商早期自报评估。
+
+### SenseTime Open-Sources SenseNova Decision 4B, a Millisecond-Latency Multimodal Decision Model
+URL: https://news.one-person-testing.top/articles/2026-12-25/6.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Computer Vision
+EN: The 4B model scores 77.41 on Decision Index 0.4.1, with 79.02 on visual decisions, 125 ms median visual latency, and an 8-bit version that loads in 6.2 GB of VRAM.
+ZH: 商汤开源 SenseNova Decision 4B：视觉决策得分 79.02，8-bit 版本 6.2GB 显存可本地部署 — 该 4B 全模态决策与定位模型在 Decision Index 0.4.1 综合得 77.41 分，文本与视觉决策中位耗时分别为 41 毫秒和 125 毫秒，无需自回归逐字生成。
+
+### Colossal-AI and Huawei Ascend Link World-Model Training to Closed-Loop Evaluation on Domestic Compute
+URL: https://news.one-person-testing.top/articles/2026-12-25/7.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Infrastructure
+EN: An open-source pipeline trained Cosmos3-Edge on 48 Ascend Atlas 800T A2 cards for 10,000 steps, with the team reporting 1.48x end-to-end compute efficiency and about 65% lower per-sample rental cost.
+ZH: 潞晨科技联合昇腾开源物理 AI 训练方案：48 卡跑通世界模型训练到闭环评测全链路 — 基于 Colossal-AI 的方案已支持 Cosmos3-Edge 与 CloudRobo-WM 1.2；团队称同配方下端到端算效为海外主流平台官方框架的 1.48 倍、单样本租赁成本降约 65%，均为厂商自测口径。
+
+### China Issues Six Intelligent Medical Device National Standards, Including Its First AI Medical Device Standards
+URL: https://news.one-person-testing.top/articles/2026-12-25/8.html
+Date: 2026-12-25T07:33:26+08:00 | Category: AI in Healthcare
+EN: The GB/T 47941 series sets quality and evaluation rules for datasets, annotation, traceability, and pre-trained models, alongside the country's first surgical navigation robot standard; implementation begins December 1, 2027.
+ZH: 我国发布 6 项智能化医疗器械国家标准，含首批人工智能医疗器械国标 — GB/T 47941 系列覆盖数据集、数据标注、可追溯性与预训练模型，并含首个手术导航机器人国标 GB/T 48750—2026，将于 2027 年 12 月 1 日起实施。
+
+### ProgramBench Pro Benchmark Finds Top Coding Agent Scores Only 69.1 Rebuilding Real Software from Scratch
+URL: https://news.one-person-testing.top/articles/2026-12-25/9.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Research
+EN: Across 777 eight-hour black-box trials on 37 mature open-source applications, the best model scored 69.1 while self-reported test pass rates averaged 97.2% against an actual average score of 46.0.
+ZH: ProgramBench Pro 开源长程黑盒基准：777 次 8 小时大考，最强编程智能体仅得 69.1 分 — Navers Lab 联合 11 所高校以 37 款成熟开源软件断网复现评测 11 款前沿模型：榜首 69.1 分、自测通过率 97.2% 而实考仅 46.0 分，写代码只占约一成操作。
+
+### Microsoft Admits Most Front-End Code of Windows 11's Rebuilt Photos Gallery Was Written by AI Agents
+URL: https://news.one-person-testing.top/articles/2026-12-25/10.html
+Date: 2026-12-25T07:33:26+08:00 | Category: Large Language Models
+EN: The company's engineering blog says 1,021 commits in the first five weeks were mostly agent-authored, starting with Claude Code before shifting to GitHub Copilot, while the app still runs on WebView2 rather than WinUI.
+ZH: 微软承认 Win11 照片应用新版图库前端大部分代码由 AI 智能体编写，五周提交 1021 次 — 项目起初使用 Claude Code、5 月起转向 GitHub Copilot，但智能体缺乏持续上下文会重新引入已修复 Bug；新版图库仍运行在 WebView2 而非原生 WinUI。
 
 ## 2026-12-24 — https://news.one-person-testing.top/archive/2026-12-24.html
 
