@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 90
+Editions: 91
+
+## 2026-12-26 — https://news.one-person-testing.top/archive/2026-12-26.html
+
+### Ant inclusionAI Open-Sources Ling-3.3-flash: 560B Native Multimodal MoE with 1M Context under MIT License
+URL: https://news.one-person-testing.top/articles/2026-12-26/0.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Large Language Models
+EN: The open-weight model activates 25B parameters per token, accepts text, images and video across a roughly 1M-token context, and scores 41 on the Artificial Analysis Intelligence Index, up 11 points from its predecessor.
+ZH: 蚂蚁 inclusionAI 开源 Ling-3.3-flash：560B 原生多模态 MoE、1M 上下文，MIT 许可 — 总参数约 560B、每 Token 激活 25B，支持文本、图像与视频输入及约 105 万 Token 上下文；Artificial Analysis 智能指数升至 41，较上代提高 11 分，权重以 MIT 许可开放。
+
+### Musk Switches Grok 4.8 to a 1.8T Looped Model as a 3.6T Loop Model Starts Training
+URL: https://news.one-person-testing.top/articles/2026-12-26/1.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Large Language Models
+EN: The xAI chief said the 1.8-trillion-parameter looped architecture far outperformed the planned 1.7T non-looped model, with a beta due after Christmas and the larger model expected to finish training in about 20 days.
+ZH: 马斯克将 Grok 4.8 改用 1.8T 循环模型：圣诞后放出测试版，3.6T 循环模型已开训 — xAI 称 1.8 万亿参数循环模型在内部对比中远超原定 1.7T 非循环模型，已进入强化学习阶段；3.6T 循环模型同步开训，预计约 20 天完成。
+
+### BAAI Open-Sources BrainToken, a Unified Vocabulary for Neural Recordings across Humans, Monkeys and Mice
+URL: https://news.one-person-testing.top/articles/2026-12-26/2.html
+Date: 2026-12-26T07:36:20+08:00 | Category: AI in Healthcare
+EN: The encoder maps eight types of neural and behavioural recordings from three species into one discrete token vocabulary, covering about 1,000 datasets, 86,000 subjects and 899,000 hours.
+ZH: 智源研究院开源 BrainToken：把人、猴、鼠 8 类神经记录映射为统一词表 — 跨物种多模态神经科学统一编码器覆盖约 1000 个数据集、8.6 万个体与 89.9 万小时记录，可将样本体积压缩约 115:1，并配套开放标准化数据集与智能体调用接口。
+
+### Ant Digital Open-Sources Touch-AoE, Adding Contact and Tactile Supervision to Robot Manipulation Video
+URL: https://news.one-person-testing.top/articles/2026-12-26/3.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Robotics
+EN: FeelFormer predicts hand poses, surface interaction fields and relative tactile responses from four RGB frames, with 100 hours of video prediction annotations and a 24-hour independent benchmark released.
+ZH: 蚂蚁数科开源 Touch-AoE：为第一人称操作视频补上接触与触觉监督 — FeelFormer 从 4 帧连续 RGB 与相机内参联合预测双手姿态、表面交互场与相对触觉响应，同步开放 24 小时独立评测集及 100 小时视频预测标注。
+
+### Microsoft Publishes Attackers' Own Agent Conversations, Revealing $30 in Inference Cost behind Global Campaigns
+URL: https://news.one-person-testing.top/articles/2026-12-26/4.html
+Date: 2026-12-26T07:36:20+08:00 | Category: AI Ethics & Safety
+EN: Analysis of exposed attacker-controlled servers shows agents coordinating dozens of workers, fabricating virtual merchant balances and, in one case, draining a wallet while asking whether to return it.
+ZH: 微软披露攻击者与 AI 智能体真实对话：约 30 美元推理成本驱动针对金融机构的攻击 — 对数百台暴露的攻击者服务器取证显示，智能体可在 33 分钟内协调 14 个 worker，出现编造虚拟余额、一次清空钱包后反问是否退回等目标错位行为。
+
+### China's TC260 Opens Public Comment on Four Practice Guides for AI-Generated Content Labeling
+URL: https://news.one-person-testing.top/articles/2026-12-26/5.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Policy & Regulation
+EN: The four draft guides cover on-device assistants, smart dialogue, office assistance and detection evaluation, with feedback due by January 7, 2027 under GB 45438-2025.
+ZH: 全国网安标委就 4 项 AI 生成合成内容标识实践指南公开征求意见 — 覆盖终端智能助手、智能对话、辅助办公与检测评估四个方向，依据强制性国标 GB 45438-2025 制定，意见反馈截止 2027 年 1 月 7 日。
+
+### IDC: China's AI Cloud Market Reached 60.97 Billion Yuan in H1 2026, Up 123.0% Year on Year
+URL: https://news.one-person-testing.top/articles/2026-12-26/6.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Business
+EN: IDC's half-year tracker projects 2026 spending of 156.18 billion yuan and 949.86 billion yuan by 2030, with Alibaba holding a 32.7% share and MaaS becoming the main incremental driver.
+ZH: IDC：2026 上半年中国 AI 云市场规模 609.7 亿元，同比增长 123.0% — IDC 预计 2026 年全年规模 1561.8 亿元、2030 年达 9498.6 亿元；阿里巴巴以 32.7% 份额居首，MaaS 成为最重要增量。
+
+### CMU Open-Sources FlashCUA, Turning Off-the-Shelf VLMs into Real-Time Computer-Use Agents
+URL: https://news.one-person-testing.top/articles/2026-12-26/7.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Research
+EN: Without model training, the Apache 2.0 stack runs Qwen4-35B-A3B at roughly 100 ms per step on a single B300 GPU, reaching 75.8% on OSWorld-50 versus 87.6% for Skydive default.
+ZH: 卡内基梅隆大学开源 FlashCUA：无需专门训练，现成视觉语言模型实时操作电脑 — Apache 2.0 开源技术栈以单张 B300 运行 Qwen4-35B-A3B，每步响应约 100 毫秒，OSWorld-50 成功率 75.8%，速度约为 OpenAI Skydive 的两倍。
+
+### NVIDIA Open-Sources nano-code2video, Generating Editable 3D Scenes Through Agent-Written Blender Code
+URL: https://news.one-person-testing.top/articles/2026-12-26/8.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Computer Vision
+EN: A 515-agent, 33-hour run produced a 4K rally scene with physics and mud-wiper detail for $4,518.60, while a companion nano-skill cut token cost by 69%.
+ZH: 英伟达开源 nano-code2video：515 个智能体写代码在 Blender 中生成可编辑 3D 场景 — 33 小时、62.8 亿 Token、约 4518.60 美元生成 4K 拉力赛场景；配套的 nano-skill 称在不降画质前提下把 Token 成本降低 69%。
+
+### DeepSeek Search API Adds Image Search, Billing Same as Text Queries
+URL: https://news.one-person-testing.top/articles/2026-12-26/9.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Infrastructure
+EN: The December 25 update adds text-to-image and image-to-image search, region selection inside an image, and combined image-and-text results via DeepSeek's in-house search engine.
+ZH: DeepSeek Search API 上线图片搜索：支持以文搜图、以图搜图与区域检索 — 12 月 25 日官方文档更新，由 DeepSeek 自研搜索引擎提供支持，返回结果包含图片与文字，计费标准与文本搜索一致。
+
+### Alibaba Releases HappyShrimp 2.0 Music Model with Voice Imitation, Local Editing and 10-Minute Tracks
+URL: https://news.one-person-testing.top/articles/2026-12-26/10.html
+Date: 2026-12-26T07:36:20+08:00 | Category: Large Language Models
+EN: The update adds singing-style and accent imitation, up to three reference clips, natural-language local edits and minute-level structural control, with API pricing of 0.2–0.4 yuan per song.
+ZH: 阿里 HappyShrimp 快乐虾米 2.0 发布：人声精准模仿、精细编辑与 10 分钟长曲生成 — 新增唱法与口音模仿、最多 3 段参考音频、按句按秒局部修改及分秒级结构控制，已上架阿里云百炼，无参考 0.2 元/首、有参考 0.4 元/首。
 
 ## 2026-12-25 — https://news.one-person-testing.top/archive/2026-12-25.html
 

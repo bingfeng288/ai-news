@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-25
-Total editions: 90
+Latest edition: 2026-12-26
+Total editions: 91
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-25.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-26.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 90 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 91 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-26](https://news.one-person-testing.top/archive/2026-12-26.html): 11 articles
+  - Ant inclusionAI Open-Sources Ling-3.3-flash: 560B Native Multimodal MoE with 1M Context under MIT License → https://news.one-person-testing.top/articles/2026-12-26/0.html
+  - Musk Switches Grok 4.8 to a 1.8T Looped Model as a 3.6T Loop Model Starts Training → https://news.one-person-testing.top/articles/2026-12-26/1.html
+  - BAAI Open-Sources BrainToken, a Unified Vocabulary for Neural Recordings across Humans, Monkeys and Mice → https://news.one-person-testing.top/articles/2026-12-26/2.html
 - [2026-12-25](https://news.one-person-testing.top/archive/2026-12-25.html): 11 articles
   - Tencent Releases and Open-Sources Hy4.1 flash, Pushing Computer-Use Success to 74.9% at Unchanged Prices → https://news.one-person-testing.top/articles/2026-12-25/0.html
   - China's Draft AI Law to Go Before the NPC Standing Committee on December 28 → https://news.one-person-testing.top/articles/2026-12-25/1.html
@@ -84,10 +88,6 @@ License: MIT
   - White House Superintelligence Task Force Sets First Hard Deadlines: External Safety Auditors by December 31 → https://news.one-person-testing.top/articles/2026-12-05/0.html
   - Inference Platform Baseten Raises $3 Billion at a $30 Billion Valuation, Doubling in Six Months → https://news.one-person-testing.top/articles/2026-12-05/1.html
   - ModelBest Open-Sources MiniCPM5: A 15B On-Device Agent Base That Claims IMO Gold-Level Math → https://news.one-person-testing.top/articles/2026-12-05/2.html
-- [2026-12-04](https://news.one-person-testing.top/archive/2026-12-04.html): 11 articles
-  - Eight Tech Giants and the NSA Urge Immediate Post-Quantum Migration as AI Math Findings Rattle Cryptography → https://news.one-person-testing.top/articles/2026-12-04/0.html
-  - MiniMax Releases M4: 2.74 Trillion Parameters, 1M Context, and a Design That Cuts HBM Dependence by Three Quarters → https://news.one-person-testing.top/articles/2026-12-04/1.html
-  - AllenAI Open-Sources Molmo 3: A Vision Model That Understands 3D Space, Not Just Pixels → https://news.one-person-testing.top/articles/2026-12-04/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.
