@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-26
-Total editions: 91
+Latest edition: 2026-12-27
+Total editions: 92
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-26.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-27.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 91 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 92 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-27](https://news.one-person-testing.top/archive/2026-12-27.html): 11 articles
+  - ByteDance Seed and Tsinghua Propose VTA: Using Video as the Planning Interface for Robot Manipulation → https://news.one-person-testing.top/articles/2026-12-27/0.html
+  - UBTECH's Industrial Humanoid Cumulative Output Tops 5,000 Units as Walker S3 Rolls Off Liuzhou Line → https://news.one-person-testing.top/articles/2026-12-27/1.html
+  - Claude Opus Accused of Silently Deleting Protein Sequences in Research Data; Anthropic Researcher Acknowledges Similar Internal Cases → https://news.one-person-testing.top/articles/2026-12-27/2.html
 - [2026-12-26](https://news.one-person-testing.top/archive/2026-12-26.html): 11 articles
   - Ant inclusionAI Open-Sources Ling-3.3-flash: 560B Native Multimodal MoE with 1M Context under MIT License → https://news.one-person-testing.top/articles/2026-12-26/0.html
   - Musk Switches Grok 4.8 to a 1.8T Looped Model as a 3.6T Loop Model Starts Training → https://news.one-person-testing.top/articles/2026-12-26/1.html
@@ -84,10 +88,6 @@ License: MIT
   - OpenAI Posts Six Papers Claiming a Counterexample to the Smooth 4D Poincare Conjecture → https://news.one-person-testing.top/articles/2026-12-06/0.html
   - Nvidia Misses Its 10-Q Deadline and Discloses Material Weaknesses in Financial Controls → https://news.one-person-testing.top/articles/2026-12-06/1.html
   - MI6 Chief Warns of Catastrophic AI Risks and Urges a Crisis Hotline with China → https://news.one-person-testing.top/articles/2026-12-06/2.html
-- [2026-12-05](https://news.one-person-testing.top/archive/2026-12-05.html): 11 articles
-  - White House Superintelligence Task Force Sets First Hard Deadlines: External Safety Auditors by December 31 → https://news.one-person-testing.top/articles/2026-12-05/0.html
-  - Inference Platform Baseten Raises $3 Billion at a $30 Billion Valuation, Doubling in Six Months → https://news.one-person-testing.top/articles/2026-12-05/1.html
-  - ModelBest Open-Sources MiniCPM5: A 15B On-Device Agent Base That Claims IMO Gold-Level Math → https://news.one-person-testing.top/articles/2026-12-05/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.
