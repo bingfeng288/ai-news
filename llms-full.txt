@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 92
+Editions: 93
+
+## 2026-12-28 — https://news.one-person-testing.top/archive/2026-12-28.html
+
+### Google DeepMind Adds Dedicated Cryptanalysis Safeguards to Gemini
+URL: https://news.one-person-testing.top/articles/2026-12-28/0.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Large Language Models
+EN: Announced on December 27, the new guardrails on Gemini Carbon and Neon aim to block help with breaking deployed cryptosystems or weakening hardness assumptions while preserving post-quantum migration and legitimate security review.
+ZH: 谷歌 DeepMind 为 Gemini 加装专用密码分析护栏，防止模型削弱密码系统安全 — 12 月 27 日 DeepMind 宣布在 Gemini Carbon 与 Neon 上部署针对密码分析的专用防护，限制模型协助破解广泛使用的密码系统或压缩密码学困难假设，同时保留后量子迁移与合法安全审查能力。
+
+### SK hynix Accelerates HBM4E Production: 8-High 32GB at Over 16Gbps per Pin
+URL: https://news.one-person-testing.top/articles/2026-12-28/1.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Business
+EN: The December 27 official update cites 32Gb 1c DRAM, a 12nm base die and Advanced MR-MUF packaging, with over 20% power-efficiency gains and 12-High 48GB samples shipped in June.
+ZH: SK 海力士提前推进 HBM4E 量产：8 层 32GB、单引脚速率超 16Gbps — 12 月 27 日 SK 海力士官方公布 HBM4E 进展，采用 32Gb 1c DRAM、12nm 基础裸片与 Advanced MR-MUF 封装，能效提升超 20%，12 层 48GB 样品已于 6 月送样。
+
+### EU Advances EUROPA Open Frontier Model Plan With ~1T-Parameter MoE on JUPITER
+URL: https://news.one-person-testing.top/articles/2026-12-28/2.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Policy & Regulation
+EN: Reported by the Financial Times on December 27, the Domyn-led effort with Fraunhofer targets 24 EU official languages, public supercomputer training and an initial release within months.
+ZH: 欧盟推进 EUROPA 开放前沿模型计划，Domyn 牵头、约万亿参数 MoE 拟在 JUPITER 超算训练 — 据金融时报 12 月 27 日报道，欧盟正以 Domyn 为核心、联合 Fraunhofer 推进覆盖 24 种欧盟官方语言的前沿开放模型，计划在 JUPITER 公共超算上训练，初版预计数月内推出。
+
+### Microsoft Says AI Agents Are Becoming Windows' Newest Users, Locked Down by Execution Containers
+URL: https://news.one-person-testing.top/articles/2026-12-28/3.html
+Date: 2026-12-28T07:32:52+08:00 | Category: AI Ethics & Safety
+EN: Windows chief Pavan Davuluri said the OS security model must adapt to long-running agents; MXC is now default in OpenAI Codex and deployed by Meta on tens of thousands of devices.
+ZH: 微软称 AI 智能体正成为 Windows「新用户」，以执行容器强制锁定权限边界 — Windows 负责人 Pavan Davuluri 12 月 27 日表示，操作系统安全模型须适配长时间自主运行的智能体；MXC 执行容器已让 OpenAI Codex 默认启用，Meta 在数万台设备上部署。
+
+### OpenAI Posts Strong BSD Conjecture Manuscripts, With Peer Review Still Pending
+URL: https://news.one-person-testing.top/articles/2026-12-28/4.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Research
+EN: Manuscripts and Lean files uploaded on December 25 address the strong BSD leading-coefficient formula and abelian varieties, distinct from the December 19 rank-conjecture claim; the Clay prize remains open.
+ZH: OpenAI 再发强 BSD 猜想证明手稿，专家提醒尚未同行评审、克雷名单仍列未解决 — 12 月 25 日上传的强形式 BSD 与数域上阿贝尔簇 BSD 手稿及 Lean 文件引发关注，与 12 月 19 日的秩猜想主张不同，但克雷数学研究所仍将 BSD 列为开放问题。
+
+### OpenMOSS Releases ETA-RL-27B: Embodied Agent Trained With RLVR and No Human Demonstrations
+URL: https://news.one-person-testing.top/articles/2026-12-28/5.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Robotics
+EN: Built on Qwen3.8-27B and released under Apache 2.0, the model uses verifiable-reward RL without human trajectories; Chinese technical coverage cites varying success rates across different task sets.
+ZH: OpenMOSS 发布 ETA-RL-27B：无人类示范、以 RLVR 训练具身智能体并开源 — 基于 Qwen3.8-27B、以 Apache 2.0 开源的具身强化学习模型，中文技术媒体报道了多组仿真与真机成功率，但不同来源的任务集与统计口径并不一致，应视为团队自报结果。
+
+### Anthropic Claude Code and Cowork Outage Warns of Missing or Corrupted Session Files
+URL: https://news.one-person-testing.top/articles/2026-12-28/6.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Infrastructure
+EN: A December 27 11:21–13:14 UTC upstream cloud-provider incident hit Claude Code and Cowork; Anthropic warned that some active session files may be affected and advised users not to delete old sessions.
+ZH: Anthropic Claude Code 与 Cowork 发生约两小时故障，官方警示部分活跃会话文件可能缺失或损坏 — 12 月 27 日 11:21–13:14 UTC 的上游云服务商故障影响 Claude Code 与 Cowork，官方提示特定时段活跃会话文件可能受影响，建议不要删除或归档旧会话以便恢复。
+
+### UCSC and Intel Run a MatMul-Free Language Model on Loihi 2, Published in Nature Computational Science
+URL: https://news.one-person-testing.top/articles/2026-12-28/7.html
+Date: 2026-12-28T07:32:52+08:00 | Category: Research
+EN: Published December 16 and announced December 18, the work reports about 100 tokens/s at 2.5W — a chip-level figure for the smallest ~370M-parameter model on eight Loihi 2 chips, not full-system power.
+ZH: 加州大学圣克鲁兹分校与英特尔在 Loihi 2 上实现无矩阵乘法语言模型，登 Nature Computational Science — 论文 12 月 16 日发表、校方 12 月 18 日公布，12 月 28 日中文媒体集中报道；约 100 tokens/s、2.5W 为最小模型在 8 片 Loihi 2 上的芯片级推理口径，非整机功耗。
+
+### Preprint Reports Gemini 4 Leads 10 of 12 Medical Benchmarks, but Strict End-to-End Completion Peaks at 23.3%
+URL: https://news.one-person-testing.top/articles/2026-12-28/8.html
+Date: 2026-12-28T07:32:52+08:00 | Category: AI in Healthcare
+EN: arXiv:2612.38225 evaluates 11,359 tasks without fine-tuning; Neon's 67.05% at $0.92 vs Opus 5.5's 64.15% at $2.40 is not statistically significant (p=0.10), and these are not clinical products.
+ZH: 预印本报告称 Gemini 4 在 12 项医疗基准中赢下 10 项，但严格端到端完成率最高仅 23.3% — arXiv:2612.38225 在 11,359 个任务上评测未微调模型；Neon 67.05%/$0.92 与 Opus 5.5 64.15%/$2.40 的总体差异 p=0.10 不显著，且并非临床产品。
+
+### Nature Study Estimates ~128,000 Hallucinated Citations in Four Major Bibliographic Databases
+URL: https://news.one-person-testing.top/articles/2026-12-28/9.html
+Date: 2026-12-28T07:32:52+08:00 | Category: AI Ethics & Safety
+EN: The December 23 observational study counts 128,193 citations pointing to nonexistent papers in 2025; it does not prove each one was generated by an LLM, but the scale strains peer review.
+ZH: Nature 研究估计 2025 年四大文献库含约 12.8 万条指向不存在论文的幻觉引用 — 12 月 23 日发表于 Nature 的观察性研究统计出 128,193 条标题不存在的引用；作者强调这并非逐条证明出自大语言模型，但已对学术诚信与审稿流程构成压力。
+
+### David Baker Team Publishes Two Science Papers on Protein-Templated Mineralization
+URL: https://news.one-person-testing.top/articles/2026-12-28/10.html
+Date: 2026-12-28T07:32:52+08:00 | Category: AI in Healthcare
+EN: The December 24 papers show designed protein assemblies confining hydroxyapatite growth in preset cavities, with interface mutations abolishing mineralization and mineralized tubes over 3x stiffer.
+ZH: David Baker 团队两篇 Science：用设计蛋白在预设空腔内模板化无机矿化 — 12 月 24 日 Science 同期发表两篇研究，设计蛋白组装体可限域羟基磷灰石矿化，界面突变会阻断矿化，矿化管刚度提升逾 3 倍；另一篇实现氧化锌与赤铁矿的程序化矿化。
 
 ## 2026-12-27 — https://news.one-person-testing.top/archive/2026-12-27.html
 

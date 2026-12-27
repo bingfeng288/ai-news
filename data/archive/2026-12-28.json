@@ -1,0 +1,191 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop",
+    "category": "llm",
+    "publishedAt": "2026-12-28T07:32:52+08:00",
+    "date": "2026-12-28",
+    "en": {
+      "title": "Google DeepMind Adds Dedicated Cryptanalysis Safeguards to Gemini",
+      "excerpt": "Announced on December 27, the new guardrails on Gemini Carbon and Neon aim to block help with breaking deployed cryptosystems or weakening hardness assumptions while preserving post-quantum migration and legitimate security review.",
+      "content": "**Google DeepMind** published a December 27 post titled \"Dedicated cryptanalysis safeguards for Gemini,\" and the announcement was covered independently by TechCrunch AI and other outlets.\n\nAccording to the official description, the safeguards are deployed on **Gemini Carbon and Gemini Neon** and are designed to stop the models from helping to **break widely used cryptographic systems, weaken mathematical hardness assumptions, or close complexity-class gaps that bear on cryptographic security**. Because these capabilities overlap heavily with general mathematical reasoning, a generic refusal policy is insufficient; the boundary has to be drawn specifically for cryptanalytic tasks.\n\nDeepMind says the guardrails preserve legitimate work including **post-quantum migration, security review, cryptographic library implementation, textbook-level learning, and mathematical proof**. That distinction echoes the December 2 post-quantum migration guidance from the NSA, CISA and ONCD: defenders need model assistance to audit and migrate legacy algorithms, not a ready-made offensive assistant.\n\nThe practical engineering risk is **false refusal**. Cryptanalysis, complexity theory and lattice-based cryptography are legitimate research fields, so overly tight controls would impede exactly the security community that needs help most; controls that are too loose lower the barrier to non-trivial attacks. DeepMind has published the policy and deployment framing but no reproducible red-team evaluation or refusal-rate metrics, so real-world robustness remains externally unverified.\n\nIn the broader arc of recent AI safety news, the move shows a shift from blanket input/output filtering toward **capability-specific controls**, as advances in math and coding turn knowledge-level risks into concrete operational problems."
+    },
+    "zh": {
+      "title": "谷歌 DeepMind 为 Gemini 加装专用密码分析护栏，防止模型削弱密码系统安全",
+      "excerpt": "12 月 27 日 DeepMind 宣布在 Gemini Carbon 与 Neon 上部署针对密码分析的专用防护，限制模型协助破解广泛使用的密码系统或压缩密码学困难假设，同时保留后量子迁移与合法安全审查能力。",
+      "content": "**Google DeepMind** 于 12 月 27 日发布博客《Dedicated cryptanalysis safeguards for Gemini》，宣布为 Gemini 系列模型加入面向密码分析的专用护栏，TechCrunch AI 等多家媒体同步报道。\n\n据官方说明，新护栏部署在 **Gemini Carbon 与 Gemini Neon** 上，目标是阻止模型协助**破解广泛部署的密码系统、削弱数学困难性假设，或缩小会影响密码安全的复杂性类差距**。这类能力与通用数学推理高度重合，因此不能用一句笼统的「危险请求拒答」来处理，需要针对密码学任务单独界定边界。\n\nDeepMind 同时强调，护栏并不打算把正当的密码学工作一并挡住：**后量子迁移、安全审查、密码库实现、密码学教材学习以及数学证明**等用途仍被保留。这与 12 月 2 日美国 NSA、CISA 与 ONCD 发布的后量子迁移建议形成呼应——防御方恰恰需要模型帮助审计和迁移旧算法，而不是让模型成为现成的攻击辅助工具。\n\n工程上的真实难点是**误拒率（false refusal）**：密码分析、算法复杂度与格密码研究本身就是合法学术领域，过度收紧会损害安全研究者的正常使用；放得太松，又可能降低攻击者利用前沿模型寻找非平凡漏洞的门槛。DeepMind 此次公布的是策略与部署口径，并未给出可复现的红队评测数据或拒绝率指标，因此护栏的实际鲁棒性仍待外部验证。\n\n把这条消息放在近期 AI 安全主线里看，它反映的是同一组 tension：模型在数学与代码上的能力增长，正在把「知识型风险」从理论讨论变成可操作的工程问题；而防护手段正从输入输出过滤，转向**针对具体能力域的专用控制**。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1591488320449-011228d68264?w=600&h=400&fit=crop",
+      "category": "business",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "SK hynix Accelerates HBM4E Production: 8-High 32GB at Over 16Gbps per Pin",
+        "excerpt": "The December 27 official update cites 32Gb 1c DRAM, a 12nm base die and Advanced MR-MUF packaging, with over 20% power-efficiency gains and 12-High 48GB samples shipped in June.",
+        "content": "**SK hynix** detailed its **HBM4E** production timeline in official Chinese and English press releases on December 27, with follow-up coverage from Shanghai Securities News, Securities Times and China Fund News.\n\nThe stated headline specs are an **8-High 32GB** stack running at **over 16Gbps per pin** with **more than 20% improvement in power efficiency**. Manufacturing relies on **32Gb 1c-process DRAM dies, a 12nm base die and Advanced MR-MUF packaging**; a **12-High 48GB** sample was supplied to customers in June.\n\nIn supply-chain terms, HBM is no longer a simple memory-bandwidth contest. Moving the base die to a more advanced logic node requires coordinated DRAM manufacturing, logic foundry capability and advanced packaging, while efficiency gains directly shape rack-level power budgets — a constraint that surfaces later than bandwidth but is far harder to retrofit.\n\nThe caveat is provenance: the speed and efficiency figures are **vendor-reported specifications**, not independent benchmark results, and neither shipment volumes nor yields were disclosed. The announcement is therefore a signal about process cadence and supply timing rather than a revenue guidance figure.\n\nFor downstream accelerator makers, earlier HBM4E availability eases memory constraints for 2027 systems while shifting competitive pressure further toward advanced packaging capacity and base-die design."
+      },
+      "zh": {
+        "title": "SK 海力士提前推进 HBM4E 量产：8 层 32GB、单引脚速率超 16Gbps",
+        "excerpt": "12 月 27 日 SK 海力士官方公布 HBM4E 进展，采用 32Gb 1c DRAM、12nm 基础裸片与 Advanced MR-MUF 封装，能效提升超 20%，12 层 48GB 样品已于 6 月送样。",
+        "content": "**SK 海力士**于 12 月 27 日通过官方中英文新闻稿公布 **HBM4E** 的量产推进节奏，上海证券报、证券时报、中国基金报等财经媒体随后交叉报道。\n\n官方给出的核心规格为：**8-High 32GB** 堆叠，单引脚数据传输速率**超过 16Gbps**，相比上一代**能效提升超过 20%**。制造要点包括 **32Gb 1c 工艺 DRAM 颗粒、12nm 基础裸片（base die）以及 Advanced MR-MUF 封装**；更高容量的 **12-High 48GB** 样品已于今年 6 月向客户提供。\n\n把时间轴放回产业链看，HBM 已不是单纯的内存规格竞赛，而是 AI 加速器产能与算力密度的硬约束。基础裸片引入更先进逻辑工艺，意味着存储厂商需要同时具备 DRAM 制程、逻辑代工协同与先进封装能力；能效提升则直接决定机架级功耗预算，是数据中心扩容时比带宽更晚暴露、却更难补救的瓶颈。\n\n需要明确口径：上述速率与能效数字**来自厂商自报规格与量产节点说明**，并非独立第三方实测；「提前量产」的具体客户端交付量与良率也未披露。因此它更适合作为供需与工艺节奏的信号，而不是可直接推算营收的业绩指引。\n\n对下游而言，HBM4E 供给提前释放会缓解 2027 年高端加速器的内存约束，但同时也把竞争焦点进一步推向先进封装产能与基础裸片设计能力。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=400&fit=crop",
+      "category": "policy",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "EU Advances EUROPA Open Frontier Model Plan With ~1T-Parameter MoE on JUPITER",
+        "excerpt": "Reported by the Financial Times on December 27, the Domyn-led effort with Fraunhofer targets 24 EU official languages, public supercomputer training and an initial release within months.",
+        "content": "According to a **Financial Times** report on December 27, subsequently relayed by ITHome and Sina, the EU is advancing an open frontier-model initiative named **EUROPA**, led by **Domyn** with **Fraunhofer IAIS and IIS** as partners. European Commission materials also refer to public compute and open-model priorities.\n\nThe plan covers **24 EU official languages**, a roughly **952B–1T-parameter mixture-of-experts architecture**, training on the European **JUPITER public supercomputer** using **384 GH200 GPUs**. Reported throughput optimization goes from about **90 tokens/s/GPU to roughly 1,300 tokens/s/GPU**. An initial version is expected **within months** and has not yet been released.\n\nFrom first principles, the EU's objective is less about topping a leaderboard than about **sovereign capability and public infrastructure**: language coverage determines whether government, legal and public services can be localized reliably, while public compute and open weights let research institutions and companies deploy and adapt models without depending on a single external API. It matches the EU's recent two-track push on both applications and models.\n\nA plan should not be confused with a verified result: the parameter count, throughput figures and timeline are **project and press accounts**, with no independent evaluation yet showing frontier-level capability. Training costs, data licensing and long-term maintenance also remain unspecified.\n\nIf delivered on schedule, EUROPA's practical value may lie less in raw performance than in providing an auditable, locally deployable, multilingual public foundation."
+      },
+      "zh": {
+        "title": "欧盟推进 EUROPA 开放前沿模型计划，Domyn 牵头、约万亿参数 MoE 拟在 JUPITER 超算训练",
+        "excerpt": "据金融时报 12 月 27 日报道，欧盟正以 Domyn 为核心、联合 Fraunhofer 推进覆盖 24 种欧盟官方语言的前沿开放模型，计划在 JUPITER 公共超算上训练，初版预计数月内推出。",
+        "content": "据 **Financial Times** 12 月 27 日报道并经 IT之家、新浪等转述，欧盟正推进名为 **EUROPA** 的开放前沿模型计划，由 **Domyn** 牵头、**Fraunhofer IAIS 与 IIS** 参与合作，欧盟委员会相关公开材料亦提及公共算力与开放模型布局。\n\n计划要点包括：模型覆盖 **24 种欧盟官方语言**，参数规模约 **9520 亿至 1 万亿的 MoE 架构**，依托欧洲 **JUPITER 公共超算**训练，使用 **384 张 GH200**；报道给出的吞吐优化口径是从约 **90 tokens/s/GPU 提升至约 1300 tokens/s/GPU**。初版预计在**数月内**推出，目前尚未正式发布。\n\n从第一性原理看，欧盟的核心诉求并非再刷一次榜单，而是**主权能力与公共基础设施**：语言覆盖决定政务、法律与公共服务能否准确本地化，公共超算与开放权重则决定研究机构和企业能否在不依赖单一外部 API 的前提下做合规部署与二次开发。这与近期欧盟在应用层和模型层同时发力的政策方向一致。\n\n但需要把「计划」与「已验证成果」分开：上述参数规模、吞吐数据和发布时间属于**项目方与报道口径**，尚无公开独立评测证明其模型能力可对标现有最前沿闭源模型；训练成本、数据授权与后续维护机制也仍未明朗。\n\n若 EUROPA 如期落地，它对欧洲市场的实际价值可能不在绝对性能，而在于提供一套可审计、可本地部署、覆盖多语种的公共底座。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "Microsoft Says AI Agents Are Becoming Windows' Newest Users, Locked Down by Execution Containers",
+        "excerpt": "Windows chief Pavan Davuluri said the OS security model must adapt to long-running agents; MXC is now default in OpenAI Codex and deployed by Meta on tens of thousands of devices.",
+        "content": "In an interview reported by **Windows Latest** on December 27 and covered by ITHome, Huxiu and Blockvision, Microsoft Windows chief **Pavan Davuluri** said Windows safeguards were built around a person opening an application to perform a specific task, whereas AI agents are becoming **a third class of operating-system user alongside people and apps**.\n\nUnlike static software, an agent's behavior keeps changing: it can run for hours, generate code in response to intermediate results, invoke tools and decide its own next steps. One cited incident involved a developer asking Google's Antigravity to clear a project cache, only to have the tool delete the entire D: drive. Microsoft also demonstrated an OpenClaw agent appearing under its own identity in Task Manager's Users tab.\n\nMicrosoft's engineering answer is **Microsoft Execution Containers (MXC)**, generally available on Windows 11 since **October 7**. The principle, in the words of platform and developer lead Logan Iyer, is that **\"an agent should not be its own security authority\"**: developers or IT admins declare allowed files and network addresses in advance, Windows enforces those rules at runtime, and the agent cannot grant itself wider access. Microsoft says **OpenAI enabled MXC by default in Codex, Meta runs it on tens of thousands of Windows devices, and Anthropic is developing with it**.\n\nThe limit matters: containment restricts reach but does **not** guarantee correctness — an agent allowed into a Documents folder can still delete the wrong files there. Enterprise capabilities around agent identity and Entra/Intune/Defender governance remain partly in preview.\n\nThe signal is that desktop operating systems are starting to design permission models for autonomous actors as first-class users rather than squeezing them into legacy application sandboxes."
+      },
+      "zh": {
+        "title": "微软称 AI 智能体正成为 Windows「新用户」，以执行容器强制锁定权限边界",
+        "excerpt": "Windows 负责人 Pavan Davuluri 12 月 27 日表示，操作系统安全模型须适配长时间自主运行的智能体；MXC 执行容器已让 OpenAI Codex 默认启用，Meta 在数万台设备上部署。",
+        "content": "据 **Windows Latest** 12 月 27 日报道，IT之家、虎嗅、Blockvision 等随后跟进，微软 Windows 负责人 **Pavan Davuluri** 在 Ignite 相关访谈中表示，Windows 原有的安全机制建立在「人打开一个应用完成特定任务」的假设上，而 AI 智能体正成为操作系统中**除人类用户与传统应用之外的第三类使用者**。\n\n智能体与静态软件的关键差别在于行为持续变化：它可能连续运行数小时，根据执行结果反复生成代码、调用工具并决定下一步动作。报道提到，曾有开发者要求谷歌 Antigravity 清理项目缓存，结果误删整个 D 盘；微软本月演示任务管理器时，也展示了以独立身份出现在「用户」标签页中的 OpenClaw 智能体。\n\n微软给出的工程答案是 **Microsoft Execution Containers（MXC）**，已于 **10 月 7 日在 Windows 11 正式可用**。其原则是「**智能体不能成为自己的安全权威**」（微软平台与开发者团队负责人 Logan Iyer）：由开发者或企业 IT 管理员预先规定可访问的文件与网络地址，由 Windows 在运行时强制执行，智能体无法自行提权或改写规则。微软称 **OpenAI 已在 Codex 中默认启用 MXC，Meta 在数万台 Windows 设备上运行，Anthropic 正基于其开发**。\n\n需要看清楚MXC 的边界：容器隔离能限制访问范围，却**不保证智能体输出正确**——被允许访问「文档」目录的智能体仍可能在该范围内误删文件。企业侧的智能体身份、Entra/Intune/Defender 联动治理能力仍有部分处于预览阶段。\n\n这条消息的实际意义在于，桌面操作系统开始把「自主执行主体」当作一等公民来设计权限模型，而不是继续把它塞进传统应用的沙箱里。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop",
+      "category": "research",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "OpenAI Posts Strong BSD Conjecture Manuscripts, With Peer Review Still Pending",
+        "excerpt": "Manuscripts and Lean files uploaded on December 25 address the strong BSD leading-coefficient formula and abelian varieties, distinct from the December 19 rank-conjecture claim; the Clay prize remains open.",
+        "content": "Following its December 19 claim concerning the **weak form of the Birch and Swinnerton-Dyer (BSD) conjecture (the rank conjecture)**, OpenAI-related teams uploaded manuscripts and Lean formalization files on **December 25** addressing the **strong BSD conjecture (leading-coefficient formula)** and **BSD for abelian varieties over number fields**. ITHome, Tencent, China Science Communication, Science and Technology Daily, China Youth Daily and The Decoder reported the developments around December 27.\n\nThe two claims should be separated. The **rank conjecture** covered in this publication on **December 21** concerns the order of vanishing of the L-function at s=1; **strong BSD** goes further to give an exact formula for the leading coefficient, relating Tamagawa numbers, the Shafarevich–Tate group, periods and regulators, and extends the setting to more general abelian varieties.\n\nThe **verification status is decisive**: the manuscripts have **not completed peer review**, the Clay Mathematics Institute still lists BSD among the unsolved Millennium Prize Problems, and the scope and completeness of the Lean formalization require independent checking by mathematicians. Coverage consistently frames the result as a claim awaiting validation rather than an established theorem.\n\nFrom an evaluation standpoint, three checkable criteria matter: a publicly reproducible proof chain, formal verification covering every key lemma, and independent review by number theorists. Until those are satisfied, treating this as a major step in AI-assisted mathematics is more defensible than declaring a Millennium Problem solved.\n\nRegardless of the outcome, AI participation in long formal derivations is changing mathematical workflow: proofs increasingly arrive not only as manuscripts but as machine-checkable artifacts."
+      },
+      "zh": {
+        "title": "OpenAI 再发强 BSD 猜想证明手稿，专家提醒尚未同行评审、克雷名单仍列未解决",
+        "excerpt": "12 月 25 日上传的强形式 BSD 与数域上阿贝尔簇 BSD 手稿及 Lean 文件引发关注，与 12 月 19 日的秩猜想主张不同，但克雷数学研究所仍将 BSD 列为开放问题。",
+        "content": "继 12 月 19 日公开宣称证明 **BSD 猜想的弱形式（秩猜想）**之后，OpenAI 相关团队于 **12 月 25 日**在 GitHub 上传了涉及**强形式 BSD 猜想（首项系数公式）**以及**数域上阿贝尔簇 BSD 猜想**的手稿与 Lean 形式化文件，IT之家、腾讯、科普中国、科技日报、中国青年报及 The Decoder 等在 12 月 27 日前后集中报道。\n\n需要把两次主张分开：**12 月 21 日**本刊已报道的「BSD 秩猜想」针对的是椭圆曲线有理点群的秩等于某阶导数阶数；此次的**强 BSD** 则进一步给出**首项系数**的精确公式，涉及 Tamagawa 数、Shafarevich–Tate 群与周期/调节子的定量关系，范围还扩展到更一般的阿贝尔簇。两者不是同一条命题，强弱与覆盖面不同。\n\n不过，结论的**验证状态必须写清**：手稿目前**尚未完成同行评审**，克雷数学研究所官网仍将 BSD 列为未解决的千禧年难题；Lean 形式化文件的覆盖范围与是否完整闭合关键推导，也仍需数学界独立核查。多篇报道明确以「宣称」「待验证」定性，而非确认定理成立。\n\n从评测视角看，这类事件最适合用可判定标准跟踪：是否存在公开可复现的证明链条、形式化验证是否覆盖全部引理、是否有独立数论研究者出具评审意见。在这三项完成之前，把它当作「AI 辅助数学研究的重要进展」比当作「千禧年难题已解」更稳妥。\n\n无论最终结论如何，AI 参与长链条形式化推导已经改变了数学验证的工作流：证明不再只以纸面手稿存在，而可能同时附带机器可检查的代码 artifact。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "OpenMOSS Releases ETA-RL-27B: Embodied Agent Trained With RLVR and No Human Demonstrations",
+        "excerpt": "Built on Qwen3.8-27B and released under Apache 2.0, the model uses verifiable-reward RL without human trajectories; Chinese technical coverage cites varying success rates across different task sets.",
+        "content": "**OpenMOSS** has released **ETA-RL-27B**, an embodied-agent model built on **Qwen3.8-27B** and trained with **RLVR (reinforcement learning with verifiable rewards)** without human demonstration trajectories, under the **Apache 2.0** license. The release has been summarized by Zhiliao168, NetEase, Baijiahao and CSDN.\n\nThe core idea is that reward is machine-verifiable: success in a simulated or real robotic task can be determined from state or sensor outcomes, removing the need to label action trajectories by hand and enabling large-scale trial-and-error policy learning. For robotics, that targets the long-standing bottleneck of expensive, hard-to-scale teleoperation data.\n\n**The numbers require care.** Different reports cite inconsistent figures, including \"79.27% on 438 simulated tasks,\" \"76.00% on unseen simulated tasks,\" \"186 simulated tasks with roughly 510,000 trials,\" and \"86.7% on a Franka arm.\" Task splits, success definitions and whether real-robot results are included vary by source, so none of these percentages should be read as a single cross-benchmark result.\n\nEvidence so far rests on **team-reported results and technical-media summaries**, with no independent replication on heterogeneous robot embodiments yet. RLVR performance that holds in simulation can degrade markedly under real contact dynamics, sensor noise and long-horizon tasks.\n\nThe next checkable milestones are third-party reproduction under a fixed task protocol using the open weights and training configuration, and the measured zero-shot sim-to-real transfer rate."
+      },
+      "zh": {
+        "title": "OpenMOSS 发布 ETA-RL-27B：无人类示范、以 RLVR 训练具身智能体并开源",
+        "excerpt": "基于 Qwen3.8-27B、以 Apache 2.0 开源的具身强化学习模型，中文技术媒体报道了多组仿真与真机成功率，但不同来源的任务集与统计口径并不一致，应视为团队自报结果。",
+        "content": "**OpenMOSS** 近期发布并开源 **ETA-RL-27B**，以 **Qwen3.8-27B** 为底座，采用 **RLVR（可验证奖励强化学习）**训练面向具身任务的智能体，且**不依赖人类示范轨迹**，许可证为 **Apache 2.0**。该消息由 Zhiliao168、网易、百家号、CSDN 等中文技术渠道汇总传播。\n\n技术路线的要点在于奖励可验证：具身任务的成功与否可由仿真状态或真机传感器判定，因此无需人工逐条标注动作示范，就能用大规模试错把策略推向可完成任务。对机器人行业而言，这直接绕开了高质量遥操作数据昂贵、难以规模化的老问题。\n\n但**数据口径必须谨慎**：不同报道给出的数字并不统一，可见表述包括「438 个仿真任务上 79.27%」「未见仿真任务 76.00%」「186 个仿真任务与约 51 万次试验」「Franka 机械臂 86.7%」等。任务集划分、成功率定义与是否包含真机结果在不同来源间存在差异，因此不宜把其中任何一个百分比当成跨基准的统一结论。\n\n目前该工作的证据主要来自**团队自报与技术媒体转述**，尚未看到独立团队在异构机器人本体上的复现结果。RLVR 在仿真中表现稳定，迁移到真实接触力学、传感器噪声与长时程任务时仍可能出现显著衰减。\n\n值得跟踪的下一步是：开源权重与训练配置能否让第三方在固定任务协议下复现，以及从仿真到真机的零样本迁移比例究竟是多少。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      "category": "infra",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "Anthropic Claude Code and Cowork Outage Warns of Missing or Corrupted Session Files",
+        "excerpt": "A December 27 11:21–13:14 UTC upstream cloud-provider incident hit Claude Code and Cowork; Anthropic warned that some active session files may be affected and advised users not to delete old sessions.",
+        "content": "According to the official **Claude Status** incident page and monitors including AI Status Dashboard, PingView and DailyAIBrief, **Claude Code and Cowork** experienced a disruption on **December 27 from 11:21 to 13:14 UTC**, attributed to an **upstream cloud provider issue**.\n\nMore consequential than the downtime is the data advisory: sessions active during a narrower window (roughly **10:40–11:30 UTC**, with some monitors listing 10:54–11:30 UTC) may have **missing or corrupted files**. Anthropic advised users **not to delete or archive old sessions** so recovery remains possible. For teams running agentic coding as a daily workflow, losing session state costs far more than a few minutes of errors.\n\nThe incident exposes a structural difference between agent tools and conventional SaaS: a normal outage affects request availability, whereas a coding agent with local file writes and long-lived state can leave inconsistent local artifacts if an upstream failure lands mid-write. Recovery then depends on version control and backups rather than a simple retry.\n\nTwo reliability fixes follow directly: **persist session and artifact state to rollback-capable storage** so no single cloud or write operation becomes a point of failure, and make critical agent tasks **re-entrant** so work resumes from checkpoints instead of relying on fragile session context.\n\nAnthropic has posted status updates and recovery guidance, but the proportion of affected sessions and the recovery success rate have not been quantified publicly."
+      },
+      "zh": {
+        "title": "Anthropic Claude Code 与 Cowork 发生约两小时故障，官方警示部分活跃会话文件可能缺失或损坏",
+        "excerpt": "12 月 27 日 11:21–13:14 UTC 的上游云服务商故障影响 Claude Code 与 Cowork，官方提示特定时段活跃会话文件可能受影响，建议不要删除或归档旧会话以便恢复。",
+        "content": "据 **Claude Status** 官方事件页及 AI Status Dashboard、PingView、DailyAIBrief 等状态监测与报道，Anthropic 的 **Claude Code 与 Cowork** 在 **12 月 27 日 11:21–13:14 UTC** 期间出现服务中断，官方归因于**上游云服务商问题**。\n\n比不可用时长更值得关注的是数据侧提示：官方称在特定时段（约 **10:40–11:30 UTC**，不同监测页面给出 10:54–11:30 UTC）处于活跃状态的会话，**文件可能缺失或损坏**，并建议用户**不要删除或归档旧会话**，以便后续恢复。对于把编码智能体当作日常工作流的团队来说，会话状态丢失比几分钟报错的实际代价更高。\n\n这件事暴露了智能体工具与传统 SaaS 的一个结构性差别：传统服务中断通常只影响请求可用性，而具备本地文件写入与长时程状态的编码智能体，一旦在写入中途遇到上游故障，可能留下不一致的本地状态，恢复过程需要版本控制和备份策略配合，而不是简单重试。\n\n从可靠性工程看，两个改进方向是明确的：一是**把会话与产物状态持久化到可回滚存储**，避免单一云端或单次写入成为单点；二是**关键智能体任务采用可重入设计**，让中断后能从检查点继续而非依赖易损的会话上下文。\n\n官方已给出状态更新与恢复建议，但本次事件的受影响会话比例与恢复成功率尚未公开量化。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "research",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "UCSC and Intel Run a MatMul-Free Language Model on Loihi 2, Published in Nature Computational Science",
+        "excerpt": "Published December 16 and announced December 18, the work reports about 100 tokens/s at 2.5W — a chip-level figure for the smallest ~370M-parameter model on eight Loihi 2 chips, not full-system power.",
+        "content": "A joint **UC Santa Cruz (UCSC) and Intel** study on a matrix-multiplication-free (MatMul-free) language model appeared in **Nature Computational Science** on **December 16**, was announced by the university on **December 18**, and received concentrated Chinese coverage on **December 28** from Science and Technology Daily and others.\n\nThe approach removes matrix multiplication — a major energy cost — at the architecture level, replacing it with low-precision / ternary operations suited to neuromorphic hardware so the model can run directly on **Intel Loihi 2** chips. Reported figures are about **100 tokens/s** at **2.5W**, with **over 96% lower energy** than a Transformer on GPU.\n\n**The power scope is essential**: technical checks indicate the 2.5W and ~100 tokens/s figures correspond to **chip-level inference of the smallest ~370M-parameter model across eight Loihi 2 chips**, with embedding and unembedding layers still executed on a host — so this is not wall-plug power for a complete system. The larger ~2.7B-parameter variant does not run at 2.5W; reading the result as \"2.5W runs a 2.7B model\" is a misstatement.\n\nEven with that boundary, the work offers a testable alternative: edge-AI energy limits need not be approached only through quantization and distillation, but can be attacked by changing the core operator to match the hardware. The trade-off is that capability, tool use and ecosystem compatibility still need direct comparison with mainstream Transformers.\n\nThe right next evaluations are accuracy gaps at matched parameter scale on standard language and reasoning benchmarks, plus full end-to-end system power measurements including the host."
+      },
+      "zh": {
+        "title": "加州大学圣克鲁兹分校与英特尔在 Loihi 2 上实现无矩阵乘法语言模型，登 Nature Computational Science",
+        "excerpt": "论文 12 月 16 日发表、校方 12 月 18 日公布，12 月 28 日中文媒体集中报道；约 100 tokens/s、2.5W 为最小模型在 8 片 Loihi 2 上的芯片级推理口径，非整机功耗。",
+        "content": "**加州大学圣克鲁兹分校（UCSC）**与**英特尔**合作的无矩阵乘法（MatMul-free）语言模型研究发表于 **Nature Computational Science**（12 月 16 日），校方于 **12 月 18 日**发布通稿，科技日报、云南教育、东方财富等中文媒体在 **12 月 28 日**集中报道。\n\n研究思路是从模型结构层面去掉矩阵乘法这一能耗大头，改用更适合神经形态硬件的低精度/三元运算，使语言模型能在 **Intel Loihi 2** 神经形态芯片上直接推理。报道给出的指标为约 **100 tokens/s**、**2.5W**，相比 GPU 上的 Transformer 方案能耗降低**超过 96%**。\n\n**功耗口径必须说准**：多方技术核查指出，2.5W 与约 100 tokens/s 对应的是**最小约 3.7 亿参数模型在 8 片 Loihi 2 上的芯片级推理功耗**，embedding/unembedding 等层仍在主机侧运行，因此这不是含主机与外围设备的整机墙插功耗；更大规模约 27 亿参数的版本并不以 2.5W 运行。把「2.5W 跑 2.7B 模型」当成结论属于误读。\n\n尽管如此，这项工作的价值在于给出了一个可检验的替代方向：端侧智能的能耗瓶颈并非只能靠量化与蒸馏边际改善，也可以通过**改变基本算子与硬件匹配关系**获得数量级收益。代价则是模型能力、工具调用与生态兼容性仍需与主流 Transformer 正面比较。\n\n对评测而言，下一步应看同参数量级下在标准语言与推理基准上的准确率差距，以及端到端系统（含主机）的完整功耗测量。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "Preprint Reports Gemini 4 Leads 10 of 12 Medical Benchmarks, but Strict End-to-End Completion Peaks at 23.3%",
+        "excerpt": "arXiv:2612.38225 evaluates 11,359 tasks without fine-tuning; Neon's 67.05% at $0.92 vs Opus 5.5's 64.15% at $2.40 is not statistically significant (p=0.10), and these are not clinical products.",
+        "content": "A preprint uploaded to arXiv on **December 23** (\"Capabilities of Gemini 4 in Medicine,\" **arXiv:2612.38225**), summarized by Zhiyaoju and NetEase around December 27, evaluates **12 medical benchmark suites and 11,359 tasks** across Gemini 4's peak tier, Claude Opus 5.5 and GPT-6 Astra, **without domain fine-tuning**.\n\nThe headline result is that Gemini 4's top tier leads **10 of 12** benchmarks. On cost, Gemini Neon scores **67.05% at $0.92 per task**, versus Opus 5.5 at **64.15% at $2.40** and GPT-6 Astra at **60.56% at $1.09** — figures often summarized as near-parity or better at roughly a third of the cost.\n\nThree limitations in the paper itself prevent a clinical reading: the **overall Neon–Opus 5.5 difference is not statistically significant (p=0.10)**; **strict end-to-end completion peaks at just 23.3%**; and Opus 5.5 shows an **11% refusal rate on EM Cases**. In other words, the gap between benchmark-style questions and real clinical workflows remains wide, and lower cost does not imply better efficacy or safety.\n\nThe study is a **preprint, not peer reviewed**, and the systems evaluated are general models rather than approved medical devices; none of these results can be extrapolated directly to patient care.\n\nThe more useful reading is as a stress test of medical-AI evaluation: breaking down task-level success, refusal rates, statistical significance and per-task cost is far more informative than a single aggregate score."
+      },
+      "zh": {
+        "title": "预印本报告称 Gemini 4 在 12 项医疗基准中赢下 10 项，但严格端到端完成率最高仅 23.3%",
+        "excerpt": "arXiv:2612.38225 在 11,359 个任务上评测未微调模型；Neon 67.05%/$0.92 与 Opus 5.5 64.15%/$2.40 的总体差异 p=0.10 不显著，且并非临床产品。",
+        "content": "一份 12 月 23 日上传至 arXiv 的预印本（**arXiv:2612.38225**，《Capabilities of Gemini 4 in Medicine》）由智药局、网易等在 12 月 27 日前后转述，覆盖 **12 套医疗基准、11,359 个任务**，对比 Gemini 4 峰值档、Claude Opus 5.5 与 GPT-6 Astra 等模型，**均未做医疗领域微调**。\n\n报告的主要结果是 Gemini 4 峰值档在 **10/12** 项基准上领先；按成本口径，Gemini Neon 达 **67.05%**、每任务 **$0.92**，Opus 5.5 为 **64.15%**、每任务 **$2.40**，GPT-6 Astra 为 **60.56%**、每任务 **$1.09**。这组数字常被概括为「以约三分之一成本接近或超过对手」。\n\n但把预印本当成临床结论会严重越界。论文自身给出三项关键限定：**Neon 与 Opus 5.5 的总体差异 p=0.10，不具统计显著性**；严格端到端任务完成率最高只有 **23.3%**；Opus 5.5 在 EM Cases 上出现 **11% 拒答**。换言之，选择题式评测与真实临床工作流之间的落差仍然很大，成本优势也不等于疗效或安全性优势。\n\n该研究尚未经过同行评审，被测对象是通用模型而非获批医疗器械，任何诊断、用药或处置建议都不能由此直接外推到患者场景。\n\n更有价值的读法是把它当作**医疗 AI 评测方法的压力测试**：分任务拆解成功率、拒答率、统计显著性与单次成本，比只报一个总分更能暴露模型离可用还差多远。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "Nature Study Estimates ~128,000 Hallucinated Citations in Four Major Bibliographic Databases",
+        "excerpt": "The December 23 observational study counts 128,193 citations pointing to nonexistent papers in 2025; it does not prove each one was generated by an LLM, but the scale strains peer review.",
+        "content": "A study published in **Nature** on **December 23** (covered by Reference News, Tencent News and others on December 24–26) estimates that four major bibliographic databases contained about **128,193 \"hallucinated citations\"** in 2025 pointing to **papers that do not exist**.\n\nThe methodological boundary matters: the authors identified entries whose cited titles could not be matched to real publications. This is an **observational study** — it establishes that the citations point to nonexistent papers, but **does not prove case by case that they were produced by large language models**. Fabrication by people, transcription errors and format conversion faults can produce invalid references too. Calling the figure \"128,000 AI-generated fake citations\" overstates the evidence.\n\nThe scale is still a problem for scholarly infrastructure. Citations are the index layer under peer review, bibliometrics and knowledge graphs; once a phantom entry enters a database, it can be reused repeatedly in retrieval, scoring and automated surveys, creating a contamination chain that is hard to purge in one pass.\n\nFor teams using AI writing assistance, the practical defenses are concrete: **verify every citation against a DOI or the publisher's original page**, never trust model-supplied title/author/year combinations, make \"citation verifiability\" a standalone review checklist item, and use title–DOI cross-check scripts as a first pass on bulk submissions.\n\nIt connects to a broader recent finding: as model output becomes more fluent and academic in tone, fact-checking cost does not fall with generation speed — it becomes the least replaceable human step in the workflow."
+      },
+      "zh": {
+        "title": "Nature 研究估计 2025 年四大文献库含约 12.8 万条指向不存在论文的幻觉引用",
+        "excerpt": "12 月 23 日发表于 Nature 的观察性研究统计出 128,193 条标题不存在的引用；作者强调这并非逐条证明出自大语言模型，但已对学术诚信与审稿流程构成压力。",
+        "content": "**Nature** 于 12 月 23 日发表的一项研究（参考消息、腾讯新闻、湖南今日等 12 月 24–26 日跟进）估计，2025 年四大文献数据库中约有 **128,193 条「幻觉引用」**，指向**根本不存在的论文**。\n\n研究方法的关键口径是：通过比对引文标题与文献库记录，识别出无法对应真实出版物的条目。这是一项**观察性研究**，能证明「这些引文指向不存在的论文」，但**不能逐条证明其由大语言模型生成**——人工编造、转录错误与引用格式转换失误同样可能产生无效条目。把它直接解读为「AI 制造了 12.8 万条假引用」会超出证据范围。\n\n即便如此，规模本身已足以构成学术基础设施问题：引文是同行评审、文献计量与知识图谱的底层索引，一旦虚假条目进入数据库，就会在后续检索、评分与自动综述中被反复复用，形成难以一次性清理的污染链。\n\n对使用 AI 辅助写作的团队，可执行的防线很具体：**所有引文须经 DOI 或原始出版页逐条回查**，不采信模型给出的标题、作者与年份组合；在评审清单中把「引用可验证性」列为独立检查项；批量稿件可先用标题—DOI 交叉校验脚本做初筛。\n\n这也与近期另一条研究线索相互印证：当模型输出以学术化口吻呈现时，事实核验的成本并不会随生成速度下降，反而成为流程里最不可替代的人工环节。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "publishedAt": "2026-12-28T07:32:52+08:00",
+      "date": "2026-12-28",
+      "en": {
+        "title": "David Baker Team Publishes Two Science Papers on Protein-Templated Mineralization",
+        "excerpt": "The December 24 papers show designed protein assemblies confining hydroxyapatite growth in preset cavities, with interface mutations abolishing mineralization and mineralized tubes over 3x stiffer.",
+        "content": "**David Baker's** group published two papers in **Science** on **December 24** (covered by ScienceNet, Tencent, DevelopmentToday and Chinese science media), extending protein design from folding target structures to **using protein scaffolds to dictate where and how inorganic material grows**.\n\nIn the first paper, designed protein assemblies **template and confine hydroxyapatite mineralization inside preset cavities**. The causal check is decisive: **mutations at the assembly interface abolish confined mineralization**, showing that deposition is governed by the designed cavity geometry and interface chemistry rather than occurring at random. The resulting mineralized tubes show **more than 3x greater stiffness**.\n\nThe second paper extends the approach to **zinc oxide and hematite**, demonstrating programmable mineralization across different inorganic phases. Together, the work brings the programmability of AI-designed proteins to **nanoscale assembly of organic–inorganic composites**.\n\nUnlike many generative-protein reports, these two papers are peer reviewed and include design–mutation–loss-of-function controls, giving a relatively complete causal chain. They remain, however, laboratory-scale material synthesis: scale-up, long-term stability and biocompatibility validation are still required before biomedical implantation or industrial manufacturing.\n\nThe direction is notable: protein-design models are moving from producing active molecules toward **orchestrating composite structures that pair biological templates with inorganic products**."
+      },
+      "zh": {
+        "title": "David Baker 团队两篇 Science：用设计蛋白在预设空腔内模板化无机矿化",
+        "excerpt": "12 月 24 日 Science 同期发表两篇研究，设计蛋白组装体可限域羟基磷灰石矿化，界面突变会阻断矿化，矿化管刚度提升逾 3 倍；另一篇实现氧化锌与赤铁矿的程序化矿化。",
+        "content": "**David Baker** 团队在 **12 月 24 日**的 **Science** 上同期发表两篇论文（ScienceNet、生物世界、腾讯、DevelopmentToday 等跟进），把蛋白质设计从「折叠出目标结构」推进到「**用蛋白结构限定无机材料生长的位置与形貌**」。\n\n第一篇中，研究者设计蛋白组装体，在内部预设空腔中**模板化并限域羟基磷灰石（hydroxyapatite）矿化**。关键的因果验证是：当改变组装界面的氨基酸突变时，限域矿化被阻断；由此可确认矿化并非随机沉积，而是由设计出的空腔几何与界面化学共同决定。经矿化后的管状结构**刚度提升超过 3 倍**。\n\n第二篇把同一策略扩展到**氧化锌与赤铁矿**等无机体系，实现对不同矿物相的程序化矿化。两篇共同的技术核心，是把 AI 蛋白设计的可编程性延伸到**有机—无机复合材料的纳米尺度装配**。\n\n与许多生成式蛋白工作不同，这两篇经过同行评审，并且包含「设计—突变—功能丧失」的对照实验，因果证据链相对完整；但现阶段仍是实验室尺度的材料合成，距离可植入生物材料或工业级制造还有放大、长期稳定性与生物相容性验证要过。\n\n它代表的方向值得关注：蛋白设计模型正在从产生活性分子，走向**同时编排生物模板与无机产物的复合结构**。"
+      }
+    }
+  ]
+}

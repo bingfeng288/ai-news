@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-27
-Total editions: 92
+Latest edition: 2026-12-28
+Total editions: 93
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-27.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-28.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 92 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 93 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-28](https://news.one-person-testing.top/archive/2026-12-28.html): 11 articles
+  - Google DeepMind Adds Dedicated Cryptanalysis Safeguards to Gemini → https://news.one-person-testing.top/articles/2026-12-28/0.html
+  - SK hynix Accelerates HBM4E Production: 8-High 32GB at Over 16Gbps per Pin → https://news.one-person-testing.top/articles/2026-12-28/1.html
+  - EU Advances EUROPA Open Frontier Model Plan With ~1T-Parameter MoE on JUPITER → https://news.one-person-testing.top/articles/2026-12-28/2.html
 - [2026-12-27](https://news.one-person-testing.top/archive/2026-12-27.html): 11 articles
   - ByteDance Seed and Tsinghua Propose VTA: Using Video as the Planning Interface for Robot Manipulation → https://news.one-person-testing.top/articles/2026-12-27/0.html
   - UBTECH's Industrial Humanoid Cumulative Output Tops 5,000 Units as Walker S3 Rolls Off Liuzhou Line → https://news.one-person-testing.top/articles/2026-12-27/1.html
@@ -84,10 +88,6 @@ License: MIT
   - NSA Weighs Broad Curbs on AI Cryptography Work; Google, OpenAI and Anthropic Have Paused Research → https://news.one-person-testing.top/articles/2026-12-07/0.html
   - Tencent Apologizes and Drops External-Model Quota Caps for Staff Starting December 7 → https://news.one-person-testing.top/articles/2026-12-07/1.html
   - Microsoft Ships MAI Transcribe 2.5: 65 Languages, 10,000 Keyword Biases, One Hour of Audio in Under Six Seconds → https://news.one-person-testing.top/articles/2026-12-07/2.html
-- [2026-12-06](https://news.one-person-testing.top/archive/2026-12-06.html): 11 articles
-  - OpenAI Posts Six Papers Claiming a Counterexample to the Smooth 4D Poincare Conjecture → https://news.one-person-testing.top/articles/2026-12-06/0.html
-  - Nvidia Misses Its 10-Q Deadline and Discloses Material Weaknesses in Financial Controls → https://news.one-person-testing.top/articles/2026-12-06/1.html
-  - MI6 Chief Warns of Catastrophic AI Risks and Urges a Crisis Hotline with China → https://news.one-person-testing.top/articles/2026-12-06/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.
