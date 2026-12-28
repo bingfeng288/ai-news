@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-28
-Total editions: 93
+Latest edition: 2026-12-29
+Total editions: 94
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-28.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-29.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 93 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 94 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-29](https://news.one-person-testing.top/archive/2026-12-29.html): 11 articles
+  - Tencent Hunyuan Unveils Hypa: Reusing Coding-Agent Harnesses Lifts Robot Task Success from 34.0% to 64.7% → https://news.one-person-testing.top/articles/2026-12-29/0.html
+  - Origin Robotics Opens 5B Embodied Model DM1-Flash, Reporting 62.92% Zero-Shot Real-Robot Success → https://news.one-person-testing.top/articles/2026-12-29/1.html
+  - Financial Times: OpenAI Weighs Selling Jalapeño Chip Externally and Turning Ads Into Free-User Coverage → https://news.one-person-testing.top/articles/2026-12-29/2.html
 - [2026-12-28](https://news.one-person-testing.top/archive/2026-12-28.html): 11 articles
   - Google DeepMind Adds Dedicated Cryptanalysis Safeguards to Gemini → https://news.one-person-testing.top/articles/2026-12-28/0.html
   - SK hynix Accelerates HBM4E Production: 8-High 32GB at Over 16Gbps per Pin → https://news.one-person-testing.top/articles/2026-12-28/1.html
@@ -84,10 +88,6 @@ License: MIT
   - Google Launches Nano Banana 3: Image Model Splits Scenes Into Editable Layers → https://news.one-person-testing.top/articles/2026-12-09/0.html
   - Anthropic Bars All Users From Using Claude to Break Cryptography → https://news.one-person-testing.top/articles/2026-12-09/1.html
   - DeepSeek Ships First Multimodal Model in V4 Family Under MIT License → https://news.one-person-testing.top/articles/2026-12-09/2.html
-- [2026-12-07](https://news.one-person-testing.top/archive/2026-12-07.html): 11 articles
-  - NSA Weighs Broad Curbs on AI Cryptography Work; Google, OpenAI and Anthropic Have Paused Research → https://news.one-person-testing.top/articles/2026-12-07/0.html
-  - Tencent Apologizes and Drops External-Model Quota Caps for Staff Starting December 7 → https://news.one-person-testing.top/articles/2026-12-07/1.html
-  - Microsoft Ships MAI Transcribe 2.5: 65 Languages, 10,000 Keyword Biases, One Hour of Audio in Under Six Seconds → https://news.one-person-testing.top/articles/2026-12-07/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.

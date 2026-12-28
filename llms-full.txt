@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 93
+Editions: 94
+
+## 2026-12-29 — https://news.one-person-testing.top/archive/2026-12-29.html
+
+### Tencent Hunyuan Unveils Hypa: Reusing Coding-Agent Harnesses Lifts Robot Task Success from 34.0% to 64.7%
+URL: https://news.one-person-testing.top/articles/2026-12-29/0.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Robotics
+EN: Hy4-Hypa connects Claude Code and Codex-style agent loops to robots through five interfaces, cutting per-task cost by 59% in simulation benchmarks.
+ZH: 腾讯混元发布物理世界智能体 Hypa：复用编程智能体框架，双臂仿真成功率由 34.0% 升至 64.7% — Hy4-Hypa 仅用五个接口驱动机器人，两项双臂仿真基准成功率翻近一倍，单任务成本由 1.28 美元降至 0.52 美元。
+
+### Origin Robotics Opens 5B Embodied Model DM1-Flash, Reporting 62.92% Zero-Shot Real-Robot Success
+URL: https://news.one-person-testing.top/articles/2026-12-29/1.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Robotics
+EN: A 4B vision-language backbone plus an 800M action expert jointly learns perception, reasoning and continuous control, with weights and inference code released.
+ZH: 原力灵机开源 50 亿参数具身基模 DM1-Flash：178 项真机零样本成功率 62.92% — 约 40 亿参数视觉语言主干联合 8 亿参数动作专家，权重与推理代码已在 GitHub 和 Hugging Face 开放。
+
+### Financial Times: OpenAI Weighs Selling Jalapeño Chip Externally and Turning Ads Into Free-User Coverage
+URL: https://news.one-person-testing.top/articles/2026-12-29/2.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Business
+EN: Ahead of a targeted 2027 IPO, the company is shifting its top internal metric from user count to total revenue as quarterly growth cools.
+ZH: 金融时报：OpenAI 拟明年外售自研芯片 Jalapeño，并力争广告收入覆盖全球免费用户成本 — 目标 2027 年上半年上市，内部首要经营指标由用户数转向总营收，上季度现金消耗约 135 亿美元。
+
+### Moore Threads Announces MTT S6000 Flagship GPU Ahead of MDC 2026, With No Sales Yet
+URL: https://news.one-person-testing.top/articles/2026-12-29/3.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Infrastructure
+EN: The company's filing lists four new products and a 100,000-card cluster design said to technically support 10-trillion-parameter training.
+ZH: 摩尔线程公告拟发布 MTT S6000 等四款 AI 新品：十万卡集群方案技术层面可支撑十万亿级参数训练 — MDC 2026 于 12 月 29 日至 30 日举行，公司提示新品尚未形成销售收入、集群方案尚待商业化验证。
+
+### NVIDIA Researcher Says a 2-Trillion-Parameter Flagship Nemotron Is in Development for 2027
+URL: https://news.one-person-testing.top/articles/2026-12-29/4.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Large Language Models
+EN: Sparse MoE with roughly 100B active parameters targets 6x speed on Vera Rubin; details come from an interview, not a formal model card.
+ZH: 英伟达研究员透露正研发 2 万亿参数旗舰 Nemotron：单次激活约 1000 亿，预计 2027 年推出 — 采用稀疏 MoE 架构并针对 Vera Rubin 平台调优，目标速度提升 6 倍；参数与节奏出自采访而非正式模型卡。
+
+### Trump Declines to Sign US Chip Export Control Bill but Lets It Become Law Without His Signature
+URL: https://news.one-person-testing.top/articles/2026-12-29/5.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Policy & Regulation
+EN: The Export Controls Modernization Act, passed unanimously in the Senate and 331-0 in the House, is set to take effect automatically in early January.
+ZH: 特朗普拒签《2026 年出口管制现代化法案》但放行生效：无需总统签署，预计明年初自动成为法律 — 参议院一致通过、众议院 331 比 0 通过，法案收紧先进 AI 芯片、半导体设备与远程算力访问管制。
+
+### Claude Desktop's Hidden Umber Finch Device Check Sparks Privacy Debate; Anthropic Calls It a Closed Anti-Abuse Test
+URL: https://news.one-person-testing.top/articles/2026-12-29/6.html
+Date: 2026-12-29T07:30:38+08:00 | Category: AI Ethics & Safety
+EN: Reverse engineers found a server-unlocked WebAssembly module making 153 local queries; the company says it did not read chat content.
+ZH: Claude 桌面版被曝内置 Umber Finch 设备检测模块：Anthropic 称系已关闭的反滥用测试，透明度仍受质疑 — 离线测试执行 153 次系统查询、生成 136 字段报告；官方称未读取聊天内容，但未披露涉及用户范围与数据留存期限。
+
+### Sworn Declarations From Seven Researchers Allege OpenAI and Anthropic Loosened Safety Reviews
+URL: https://news.one-person-testing.top/articles/2026-12-29/7.html
+Date: 2026-12-29T07:30:38+08:00 | Category: AI Ethics & Safety
+EN: Filed in four US states' lawsuit, the statements describe shortened external testing windows and relaxed internal thresholds; both companies deny the claims.
+ZH: 七名研究员提交宣誓声明：指 OpenAI 与 Anthropic 为抢发模型压缩安全测试，两公司均否认 — 声明随美国四州诉讼公开，涉及外部测试窗口缩至数天、内部安全门槛放宽等指控；路透社称无法独立核实。
+
+### World Models Cluster: ByteDance Opens Seed-World 1.0 Preview, Alibaba Demos HappyOyster 1.5, Tencent Releases HY-World 2.0
+URL: https://news.one-person-testing.top/articles/2026-12-29/8.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Computer Vision
+EN: Three Chinese labs push interactive world models toward real-time controllable generation, alongside a $100M+ angel-plus round for startup MirroS.
+ZH: 世界模型密集上新：字节 Seed-World 1.0 邀测、阿里 HappyOyster 1.5 实时 720p 音画同出、腾讯开源 HY-World 2.0 — 三家大厂把世界模型推向可交互、可控状态与三维重建，同期世界模型创业公司无限镜元完成超亿美元天使+轮融资。
+
+### SemiAnalysis: Global AI Model Releases Nearly Doubled for Two Quarters to 228 in Q4, While Frontier Costs Climb
+URL: https://news.one-person-testing.top/articles/2026-12-29/9.html
+Date: 2026-12-29T07:30:38+08:00 | Category: Research
+EN: Median parameter count for named-size models fell to 2B, yet Anthropic's nine-month compute and infrastructure spend quadrupled year over year.
+ZH: SemiAnalysis：Q4 全球新发 AI 模型达 228 款连续两季近翻倍，追平越来越便宜、领跑越来越贵 — 标明参数规模的模型中位数降至 20 亿，但 Anthropic 前九月算力与基建支出同比增至 188 亿美元。
+
+### Alibaba's LOGOS v1.5 Puts Protein, DNA and Small-Molecule Languages in One Foundation Model
+URL: https://news.one-person-testing.top/articles/2026-12-29/10.html
+Date: 2026-12-29T07:30:38+08:00 | Category: AI in Healthcare
+EN: The preprint reports 57.52% amino-acid recovery on antibody CDR-H3, above four domain-specific baselines, but weaker PubMedQA than its Qwen base.
+ZH: 阿里 Token Hub 发布 LOGOS v1.5：自然语言与蛋白质、核酸、小分子共用一套基础模型 — 抗体重链 CDR-H3 氨基酸恢复率 57.52%，优于四个专用模型最高 43.71%；但医学文献问答弱于千问基座，且尚属预印本。
 
 ## 2026-12-28 — https://news.one-person-testing.top/archive/2026-12-28.html
 
