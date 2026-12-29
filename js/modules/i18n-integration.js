@@ -23,6 +23,8 @@ export function t(key) {
 }
 
 export function updateContent() {
+  document.documentElement.lang = state.currentLang;
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     const text = t(key);

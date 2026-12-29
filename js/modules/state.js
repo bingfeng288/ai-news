@@ -32,6 +32,7 @@ export function setSelectedDate(date) {
 export function setCurrentLang(lang) {
   currentLang = lang;
   localStorage.setItem("lang", lang);
+  document.documentElement.lang = lang;
   try {
     const url = new URL(window.location.href);
     if (url.searchParams.has("lang")) {

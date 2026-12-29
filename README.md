@@ -106,14 +106,12 @@ ai-news/
 
 ```bash
 npm install
-cp config.template.js js/config.js   # 首次运行必做：填入 Supabase URL / anon key
-                                     # required on first run: fill in Supabase URL / anon key
 npm run serve                        # 本地静态服务，端口 3456 / local static server on :3456
 # 打开 http://localhost:3456
 ```
 
-> `js/config.js` 含 Supabase 凭据，已被 `.gitignore` 排除，**不要提交**。未配置时页面仍可浏览新闻，但登录与订阅不可用。
-> `js/config.js` holds Supabase keys, is gitignored — **do not commit**. Without it news still renders but auth/subscription are disabled.
+> 客户端配置统一由 `js/public-config.js` 提供（Supabase URL + publishable/anon key，由 RLS 保护），开箱即用。本地若要切换 Supabase 实例，直接修改该文件的两个值且**不要提交**；也可临时在控制台设置 `window.__APP_CONFIG__` 后在页面加载前注入。
+> Client config lives in `js/public-config.js` (Supabase URL + publishable/anon key, protected by RLS) and works out of the box. To point local dev at another Supabase project, edit that file without committing, or inject `window.__APP_CONFIG__` before scripts load.
 
 ### 互动功能初始化 / Enable comments, likes and shares
 
@@ -121,9 +119,9 @@ npm run serve                        # 本地静态服务，端口 3456 / local 
 
 Run `supabase/social.sql` once in Supabase Dashboard → SQL Editor (idempotent) to create the three tables, RLS policies and the `article_social_stats` RPC. Until then the UI shows a graceful notice without affecting news reading.
 
-`js/public-config.js` 只含 Supabase URL 与 publishable/anon key（浏览器公开密钥，由 RLS 保护），不含任何服务端密钥；本地 `js/config.js` 优先级更高。
+`js/public-config.js` 只含 Supabase URL 与 publishable/anon key（浏览器公开密钥，由 RLS 保护），不含任何服务端密钥；页面不再引用 gitignored 的 `js/config.js`，避免线上 404。`config.template.js` 仅作为本地自定义覆盖的参考模板。
 
-`js/public-config.js` contains only the Supabase URL and publishable/anon key (public by design, enforced by RLS); never store a server-side secret there. Local `js/config.js` takes precedence.
+`js/public-config.js` contains only the Supabase URL and publishable/anon key (public by design, enforced by RLS); never store a server-side secret there. The gitignored `js/config.js` is no longer referenced by `index.html`, eliminating the production 404. `config.template.js` remains only as a reference for local overrides.
 
 ### 找回密码重定向配置 / Password reset redirect URLs
 

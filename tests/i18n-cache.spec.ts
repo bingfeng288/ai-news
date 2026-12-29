@@ -38,4 +38,28 @@ test.describe("i18n cache safety", () => {
     expect(versions.every((v) => /^[a-f0-9]{8}$/.test(v))).toBe(true);
     expect(new Set(versions).size).toBe(1);
   });
+
+  test("syncs document lang attribute with the active language", async ({ page }) => {
+    await page.goto("/?lang=zh");
+    await page.waitForSelector(".hero-card", { timeout: 10000 });
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh");
+    await expect(page.locator("#lang-toggle")).toHaveText("EN");
+
+    await page.locator("#lang-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#lang-toggle")).toHaveText("中文");
+    await expect(page.locator(".footer-about")).toContainText("AI News is your trusted source");
+  });
+
+  test("loads every local script without a 404", async ({ page }) => {
+    const failed: string[] = [];
+    page.on("response", (res) => {
+      if (res.status() >= 400 && new URL(res.url()).pathname.startsWith("/js/")) {
+        failed.push(`${res.status()} ${res.url()}`);
+      }
+    });
+    await page.goto("/");
+    await page.waitForSelector(".hero-card", { timeout: 10000 });
+    expect(failed).toEqual([]);
+  });
 });
