@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">GPT-6 面向所有 ChatGPT 套餐上线「智能 UI」：回复可以是可交互的结构图、表单、按钮与计算器，而非纯文本。付费层跑 GPT-6 Sol，免费与 Go 层跑 Luna，模型还能边思考边作答。</p>
       <p><strong>从答案到成品</strong></p><ul><li><strong>上线：</strong> OpenAI 于 2026 年 10 月 7 日开始在 ChatGPT 中全面推送 GPT-6，先覆盖 Plus、Pro、Business 与 Enterprise，次日扩展到 Free 与 Go。付费层由 GPT-6 Sol 提供服务，免费与 Go 层由 GPT-6 Luna 提供服务，两者都被描述为面向日常对话调优。公司称，该模型为每周使用 ChatGPT 的超过 12 亿人而打造。</li><li><strong>智能 UI 做什么：</strong> 不再是整屏文字，GPT-6 会用文本、视觉与交互元素组合出回复，并依问题决定配比。回复可包含并排对比、交互式结构图、配方旁的烹饪时间轴、带停靠点的路线地图、可点击按钮、表单与图表；用户还可以要小工具——储蓄计算器、账单分账器，或者在对话里直接玩的小游戏。</li><li><strong>实现方式：</strong> 该能力背后是一套原生、可流式传输的组件库，以及一个在模型生成的同时处理界面的编译器，因此界面是逐步「画」出来的，而不必等整段回复写完才出现。</li><li><strong>首答更快：</strong> GPT-6 可以边思考边开始回答。OpenAI 称，在需要联网搜索的问题上，GPT-6 Instant 的平均首答时间比 GPT-5.6 Instant 提前 44%；在日常智能体任务的内部评测中，GPT-6 Extra High 的开答时间与 GPT-5.6 Medium 相同，但整体得分高于 GPT-5.6 Extra High。</li><li><strong>安全立场：</strong> OpenAI 表示，GPT-6 比 GPT-5.6 Sol 更能抵御绕过安全训练的尝试，尤其是跨多轮对话自适应演进的攻击；同时被训练以避免对无害请求做不必要的拒答。对齐评估贯穿整个训练过程，细节公布于 GPT-6 系统卡。</li><li><strong>范围与保留意见：</strong> 本次变更仅适用于 Chat 体验，支撑 Work 与 Codex 的模型不变，企业版可用性取决于管理员设置。OpenAI 也承认模型在「设计判断力」上仍有待改进，意味着生成的界面并不总是选得恰当。</li><li><strong>意义：</strong> 这是迄今最明确的一次尝试——把聊天机器人变成分发平台：如果答案变成了工具，ChatGPT 竞争的就不再是搜索，而是应用商店。它也发生在 OpenAI 因安全原因砍掉 GPT-6.1 Astra 数日之后，信号因此格外强烈：能力照发，但现在差异化在于包装。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-10-09/0"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-10-09/1.html">Google Ships Gemini 4 Argon to Cyber Defenders First — With a 1M-Token Output and No Public API Yet</a><div class="crumb">2026-10-09</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-10-09.html">← 2026-10-09 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

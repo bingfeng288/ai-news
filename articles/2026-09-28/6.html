@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">北京已要求中国大型企业申报购买英伟达最新工作站级芯片的计划——这是一扇狭窄且充满争议的门缝，尚未触及数据中心 GPU。</p>
       <p><strong>是窄门，不是敞开的市场</strong></p><ul><li><strong>在考虑什么：</strong> 据《The Information》报道，中国政府已示意可能允许部分国内企业购买英伟达最新发布、面向高端专业工作站的芯片。中国工业和信息化部已要求包括阿里巴巴和字节跳动在内的公司申报其购买英伟达新款 RTX Pro 5500 显卡的计划。</li><li><strong>工作站级，而非数据中心级：</strong> 这一区分很关键。该芯片是工作站显卡，并非英伟达最顶级的数据中心硬件——多家报道强调，具体型号和采购规模尚未敲定。英伟达当前的业绩指引仍将中国数据中心芯片销售计为零，因此一项工作站批准并不会实质改变其收入前景。</li><li><strong>为何仍然重要：</strong> 即便是一项狭窄的批准，在政治上也分量十足。在多年美国出口管制挤压英伟达中国业务之后，任何重新开放都会成为两个市场的头条新闻。它也让中国的云与 AI 企业得以使用足以支撑推理和训练任务的算力，而无需最先进的加速器。</li><li><strong>不确定性：</strong> 《The Information》指出，政府目前只是示意意向；最终是否批准、范围与数量均未落定。与阿里和字节跳动——中国对算力需求最大的两家 AI 玩家——的征询接触表明，监管层正在评估需求再做决定。</li><li><strong>更广的背景：</strong> 预测认为，到 2030 年数据中心 AI 芯片市场规模将达 8600 亿美元，而推理被视为主战场。中国开发者能否在不等待出口管制政策改变的前提下构建能力，正处在这场竞争之中。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-28/6"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-28.html">← 2026-09-28 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

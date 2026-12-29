@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这个覆盖六大平台、平均 67 步任务的基准中，最强智能体得 68.5%，人类为 77.3%，差距取决于操作系统允许软件「看进去」的程度。</p>
       <p><strong>发布了什么：</strong> 由 Hui Shen 领衔的大型合作团队于 11 月 25 日在 arXiv 发布 OS-Omni（arXiv:2611.34232），代码以 Apache-2.0 开源。这是一个跨平台的智能体基准与执行环境，覆盖 Windows、Ubuntu、macOS、iOS、Android 和 Web，11 月 27 日登上 Hugging Face 每日论文第二位。</p><p><strong>设计：</strong> 第一版每个平台 48 个任务，另有 12 个把桌面与安卓手机配对的跨平台工作流，均带账户、购物车、预算、日历等持久化状态。智能体只能看截图，发出平台无关的动作。成功与否由可执行的终态评估器检查后端数据库判定，而非看屏幕效果。人类标注员平均每任务需 67.54 步，而较旧的 OSWorld 基准参考值是 15 步。</p><p><strong>结果：</strong> Claude Opus 5.5 以 68.5% 平均成功率居首，人类参考为 77.3%，差 8.8 分；GPT-6 Astra 66.1%、Gemini 4 Argon 58.6%，之后断崖式跌至 DeepSeek V4.1 Flash 的 30.4%。分平台才是重点：Linux 上 Gemini 95.8、Astra 89.6、Opus 85.4 均超过人类的 74.6；iOS 上最好的 Opus 为 41.7，人类 75.2；macOS 上最好 54.2，人类 79.8。</p><p><strong>为何重要：</strong> 差距跟平台的开放程度走，而非模型绝对能力——系统可脚本化、有文档时智能体超人，苹果限制应用暴露能力时就弱。作者提醒，界面看着对了不等于状态持久化：智能体常让屏幕显示正确却忘了保存，或重复下单。</p><p><strong>限制：</strong> 每平台仅 48 个任务，一道题影响约两分；跨平台工作流只有 12 个。相关站点披露其文章用 Claude 撰写。</p><p><strong>来源：</strong> arXiv:2611.34232、Clauday、ArXivSignals、AiMatter、Lacuna、helloMarvis、Web Pulse。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-11-28/6"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-11-28.html">← 2026-11-28 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

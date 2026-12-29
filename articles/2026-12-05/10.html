@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">4B、9B、27B 三个规格同步开放权重、数据与代码；27B 经强化学习后在 Online-Mind2Web 达 75.3%，有害请求拒绝率 95.5%。</p>
       <p><strong>发布内容：</strong> 2026 年 12 月 2 日，艾伦人工智能研究所（Ai2）发布开源视觉网页智能体家族 MolmoWeb 2，包含 4B、9B、27B 三个规格，采用 Apache 2.0 许可。模型权重、约 3.4 万条轨迹的 MolmoWebMix 2 数据集、数据生成管线、训练代码与评测框架全部开放。</p><p><strong>工作原理：</strong> 模型基于 Qwen3.5 构建，输入任务、当前页面截图与最近 30 步操作，输出简短推理与下一步浏览器动作（点击、输入或访问网址）。Ai2 采用两阶段监督微调，再在真实网站上进行强化学习，由模型评判者一次性为整条轨迹打分；异步机制让已完成的尝试立即回流训练，其他浏览器会话继续运行，官方称每步训练比同步方案快约三倍。</p><p><strong>成绩：</strong> 27B 模型经强化学习后在 Online-Mind2Web 上从 64.8% 升至 75.3%；在更长流程的 Odysseys 基准上，完美完成任务占比从 37.8% 升至 46.0%，高于 Ai2 所引 Claude Opus 4.6 的 44.5%。WebVoyager 得分 94.2%，略低于 GLM-5.3-Flash 的 95.4%。在监督训练阶段加入约 4000 条拒绝样本后，27B 在 WebTailBench-Refusals 上的拒绝率从 61.9% 升至 95.5%。</p><p><strong>须注意：</strong> 所有对比数据来自 Ai2 自评，不同评测环境的结果不能直接横比。模型卡说明该智能体面向单指令浏览任务，应在沙箱浏览器中运行，不要带入登录凭据或支付信息。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-05/10"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-12-05/2.html">ModelBest Open-Sources MiniCPM5: A 15B On-Device Agent Base That Claims IMO Gold-Level Math</a><div class="crumb">2026-12-05</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-05.html">← 2026-12-05 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

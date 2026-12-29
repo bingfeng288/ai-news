@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">地缘分歧加剧之下，美国《超级智能协议》与中国《人工智能安全治理框架 3.0》共同折射出&#39;设护栏&#39;的全球共识，却也呈现分裂的规则书。</p>
       <p><strong>为前沿设防</strong></p><ul><li><strong>美国协议：</strong> 谷歌、Anthropic、OpenAI 与英伟达等科技企业负责人在白宫签署《超级智能协议：前沿责任联合承诺》，属自愿性承诺，要求前沿模型开发者建立内部流程，监测网络安全、生物安全与化学威胁等风险。美方媒体指出该承诺<strong>属自愿性质，不具法律约束力</strong>。</li><li><strong>中国框架：</strong> 今年 9 月，中国国家网络安全标准化技术委员会发布《人工智能安全治理框架 3.0》，新增&#39;自主实施网络攻击威胁&#39;专栏与专门的&#39;智能体风险管理框架&#39;；9 月下旬，中美达成 8 点共识，同意建立中美人工智能对话。</li><li><strong>路径分化：</strong> 主要 AI 大国的监管路径差异显著——美国政策在&#39;建联盟&#39;与&#39;轻监管&#39;间摆动；欧盟以《人工智能法案》实施严苛风险分级；中国坚持&#39;发展与安全并重&#39;，通过备案、内容标识、溯源与&#39;清朗&#39;专项行动实现场景化治理。</li><li><strong>为何重要：</strong> 专家认为，全球需要独立的第三方前沿模型评估机构、事故通报披露机制，以及基于实质风险（而非单纯参数量级）的分类分级，才能划出可信的安全红线。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-10-21/7"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-10-21.html">← 2026-10-21 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

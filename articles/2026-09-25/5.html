@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Anthropic 与 OpenAI 本周同时发布新品，差异化的重点从原始能力转向价格与专用场景。对企业 IT 而言，更难的题目变成了在多个模型之间做路由。</p>
       <p><strong>从挑选一个模型，到管理一个组合</strong></p><ul><li><strong>本周发布：</strong> Anthropic 推出 Claude Opus 5.5，该公司称其在更低运行成本下达到接近其更高端 Fable 5.1 模型的性能。OpenAI 则发布 GPT-6 Sol 与 GPT-6 Luna，其中 Sol 主打更强的推理能力，Luna 面向更快、更高并发的工作负载。两家头部厂商在同一周内接连发布多款定位各异的模型，持续抬高企业级 AI 的竞争门槛。</li><li><strong>战略转向：</strong> 头部 AI 厂商正越来越多地按价格、性能和专用场景来区分其模型组合，而不再仅仅竞逐单一旗舰模型。这与过去几年主导行业的「旗舰对旗舰」叙事已有明显不同——厂商不再只押注一个最强模型，而是用多个模型覆盖从深度推理到高吞吐轻量任务的不同需求层次。</li><li><strong>企业难题：</strong> Glokal AI 创始人兼 CTO 吉特·帕塔奈克指出：「决策正从采购问题变成架构问题。」他补充说，IT 团队越来越需要决定哪个模型适合哪类工作负载，而不是为整个组织选一个模型——并且要在厂商发布新模型时重新审视这些决定。他同时给出重要限定：企业未必是在刻意推行多模型战略。不同团队可能各自为自家应用选择不同厂商，编排与治理是事后才补上的，结果形成了一个 IT 部门并未主动设计过的模型组合。</li><li><strong>路由的证据：</strong> Palo Alto Networks 周二推出一项 AI 网络安全服务，结合 Anthropic 的 Claude Mythos、OpenAI 的 GPT-5.6-Cyber 以及开放权重模型；系统会决定由哪个模型处理每项安全任务，而非依赖单一模型。内部测试中，没有任何单一模型能在复杂环境中检出超过 40% 的漏洞——这暗示单一模型可能漏掉大量漏洞，而若各模型能互相补足盲区，组合使用可提升覆盖率。Salesforce 也在扩展其 AI 平台以支持多模型，其与英伟达的合作将开放模型引入 Agentforce 和 Missionforce 平台。</li><li><strong>值得关注：</strong> 多供应商方案的现实好处在于，当模型被下线、条款变更或访问中断时有替代选项。「模型路由」正作为 AI 技术栈中一等公民的新兴实践受到关注——它让系统在运行时动态选择最合适的模型，而非在部署前一次性锁定某个模型。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-25/5"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-25.html">← 2026-09-25 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

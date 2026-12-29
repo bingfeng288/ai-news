@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这份 75 页路线图区分了「真正的 RSI」——改进你如何改进——与普通的自我修改，并发现没有任何前沿系统可信地达到最高层级。</p>
       <p><strong>为这场争论中的核心概念下定义</strong></p><ul><li><strong>论文：</strong> 《The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement》（arXiv:2609.11873）是一篇约 75 页的论文，于 2026 年 9 月 10 日至 11 日前后发表。论文由 Yi Duan、Ying Liu 领衔，作者名单很长，通讯作者为 Xuanhe Zhou，参与机构涵盖上海交通大学、清华大学、字节跳动、上海人工智能实验室、面壁智能、Theseus Labs、小红书与弦元科技。</li><li><strong>定义：</strong> 论文将「真正的递归自我改进」与这一术语的宽泛用法区分开来。真正的 RSI 是一个闭环：系统识别自身局限、提出并验证修改、保留被接受的改动，并且——这是分界线——影响未来改进方案如何被生成、评估、选择与固化。最后这一步意味着「改进你如何改进」。论文标题主张，一旦系统达到这一步，后续世代便由前代 AI 的自我改进机制塑造，而非由人类塑造。</li><li><strong>阶梯：</strong> B0 是任务内自主，不涉及自我改进。L1 是执行人类定义的改进步骤。L2 是在人类定义的改进选项中做选择。L3 是通过自适应任务生成与自我博弈产生自己的学习经验。L4 是在实际部署中持续适应，把经验提炼进记忆或代码库。L5 是持续修改支配未来改进的机制本身——改进器、搜索算法或评估器。L5 又分为「结构性递归」（AI 修改后续轮次所用的机制）与「有效性递归」（这些修改在可比预算与独立评估下确实产出更强的后继者）。</li><li><strong>调研发现：</strong> 在受调查的文献中，分布集中在较低层级：L1 约 43.8%，L2 约 31.6%，L3 约 13.0%，L4 约 5.7%，L5 约 5.9%。目前没有任何前沿系统可信地声称达到 L5，多数处于 B0 或 L1。作者强调，L1–L5 是他们提出的框架，并非业界公认标准。</li><li><strong>指标：</strong> 论文提出「余量收敛指数」（Headroom-Closed Index），汇总横跨十个领域、约 393 项模型—基准观测，用以比较能力进展与可观测上限之间的距离。进展并不均衡：软件工程、工具使用与搜索/终端工作流保留的余量最多，作者认为这正是 RSI 最关键的领域。软件工程被认定为最丰沃的应用领域，已出现有界的 L5 特征。</li><li><strong>风险：</strong> 三个反复出现的问题削弱着可信的 RSI 主张：「安全继承」——被固化的改动可能携带错误或削弱既有能力；「自主性归因」——难以区分由 AI 控制的决策与固定的搜索流程；「可靠验证」——需防范奖励作弊与对评估器的利用。</li><li><strong>为何重要：</strong> Amodei 的定速文章把递归自我改进视为核心风险，主张即便要做也应极其谨慎；智谱则融资 50 亿美元部分用于建设它。这篇论文是对该术语含义最系统的界定尝试，因此自然成为衡量双方主张的标尺——而它给出的答案是：驱动整场争论的这项能力，目前大多仍停留在愿景阶段。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-15/4"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-15.html">← 2026-09-15 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

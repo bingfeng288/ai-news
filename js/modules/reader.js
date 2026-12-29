@@ -84,6 +84,12 @@ export function initReaderTools() {
       return;
     }
     if (e.target.closest("#share-article-btn")) {
+      const shareToggle = document.querySelector('[data-social-action="toggle-share"]');
+      if (shareToggle) {
+        shareToggle.click();
+        shareToggle.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       const feedback = document.getElementById("reader-feedback");
       try {
         await navigator.clipboard.writeText(window.location.href);

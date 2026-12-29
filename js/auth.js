@@ -1,7 +1,7 @@
 /* global supabase, updateAuthUI */
 /* exported initAuth, signUp, signIn, signOut, toggleSubscription, updateEmailLanguage, currentUser, currentProfile */
 // Supabase Auth Module
-const config = window.__APP_CONFIG__ || {};
+const config = { ...(window.__PUBLIC_CONFIG__ || {}), ...(window.__APP_CONFIG__ || {}) };
 const SUPABASE_URL = config.SUPABASE_URL;
 const SUPABASE_ANON_KEY = config.SUPABASE_ANON_KEY;
 
@@ -12,6 +12,8 @@ const supabaseClient =
 if (!supabaseClient) {
   console.error("Supabase unavailable (missing config or CDN). Auth features disabled.");
 }
+// Share the authenticated client with the social widget (comments / likes / shares).
+window.supabaseClient = supabaseClient;
 
 let currentUser = null;
 let currentProfile = null;
@@ -38,6 +40,7 @@ async function initAuth() {
     console.warn("Supabase auth unavailable:", e.message);
   }
   updateAuthUI();
+  window.__onAuthChanged?.();
 
   supabaseClient.auth.onAuthStateChange(async (event, session) => {
     if (event === "SIGNED_IN" && session) {
@@ -49,6 +52,7 @@ async function initAuth() {
       syncAuthState();
     }
     updateAuthUI();
+    window.__onAuthChanged?.();
   });
 }
 
@@ -87,6 +91,7 @@ async function signOut() {
   currentProfile = null;
   syncAuthState();
   updateAuthUI();
+  window.__onAuthChanged?.();
 }
 
 async function toggleSubscription(subscribe) {

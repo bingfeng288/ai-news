@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Gemini 3.8 Flash 距 3.7 发布仅三周，支持 100 万 token 上下文与三档思考强度；Gemini 3.8 Flash Cyber 则通过新设的 Fairwind 计划仅向政府与关键基础设施运营方开放。</p>
       <p><strong>以速度取胜，而非前沿规模</strong></p><ul><li><strong>发布节奏：</strong> 谷歌于 2026 年 9 月 2 日发布 Gemini 3.8 Flash 与 Gemini 3.8 Flash Cyber，距 Gemini 3.7 Flash 仅三周，也是六周内的第三款 Flash 模型。这一节奏反映出在廉价快速模型上快速迭代、而非等待前沿版本发布的策略。</li><li><strong>Gemini 3.8 Flash：</strong> 谷歌称其为「最智能的主力模型」，面向长周期软件工程、智能体工作流与复杂多步推理。支持 100 万 token 上下文，并提供低、中、高三档思考强度。</li><li><strong>基准表现：</strong> 谷歌给出 DeepSWE v1.1 上 71%–73.7% 的成绩（接近 Claude Opus 5 的 74%），HLE-Verified 54.9%、CharXiv Reasoning 86.2%、LVBench 87.8%。</li><li><strong>定价：</strong> 促销期定价为每百万输入 token 0.75 美元、输出 3.75 美元，与 3.7 Flash 持平，2027 年 1 月 1 日起涨至 1.50 与 7.50 美元。谷歌提示该模型会通过增加推理步骤、反复调用工具来「更卖力」，从而消耗更多 token，建议对算力成本敏感的场景调低思考档位或继续使用 3.7 Flash。</li><li><strong>Gemini 3.8 Flash Cyber：</strong> 面向网络安全的专用变体，通过谷歌新设的 Fairwind 计划，仅限受信任的政府机构、关键基础设施运营方与软件维护者使用。据报道，它可覆盖 20 多种编程语言、漏洞检出成功率超 70%，生成正确 Chrome 补丁的数量是更大规模商用模型的 2.6 倍。</li><li><strong>获取方式：</strong> 开发者可通过 Gemini API、Google AI Studio、Android Studio、Antigravity 与 Stitch 使用 Gemini 3.8 Flash；企业可通过 Gemini Enterprise；Google AI Pro 与 Ultra 订阅用户则可在 Gemini 应用、谷歌搜索 AI 模式与 Sheets 中的 Gemini 使用。</li><li><strong>质疑声音：</strong> 也有社区评论指出，尽管基准成绩亮眼，该模型在真实世界测试中仍落后于更高端的前沿模型。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-10/11"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-10/1.html">DeepSeek Unveils V4.1 Flash and Slashes API Prices by Up to 60%</a><div class="crumb">2026-09-10</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-10.html">← 2026-09-10 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这家中国实验室的募资将投向递归式自我改进闭环：下一代 GLM 在上一代 GLM 搭建的环境中训练。消息传出距 Anthropic 与 OpenAI 呼吁为前沿定速仅数日。</p>
       <p><strong>发生在「定速」辩论之外的递归自我改进</strong></p><ul><li><strong>融资：</strong> 智谱（02513.HK）于 2026 年 9 月 13 日晚间公告约 50 亿美元融资，由两笔相互独立、不互为完成前提的交易构成：一是按每股 714 港元配售最多 2196.5 万股新 H 股，约 20 亿美元，较公告前收盘价 793 港元折让约 9.96%，约占扩大后 H 股股本的 4.5%；二是发行本金总额人民币 201.4 亿元、2027 年 9 月到期的零息可换股债券，发行价为本金的 100.5%，到期按本金赎回，初始转股价为每股 892.50 港元。</li><li><strong>资金用途：</strong> 约 60% 用于下一代 GLM 基础模型及「完全自训练」体系研发，以及大规模训练、生产推理与算力基础设施；15% 用于业务拓展、战略投资及潜在并购——包括 MaaS 平台、API、Coding Plan 及 Agent 相关产品；其余 25% 用于优化资本结构与补充营运资金。募集资金预计于 2028 年 6 月 30 日前使用完毕。</li><li><strong>关键定义：</strong> 智谱公告将「完全自训练」定义为：下一代 GLM 模型在上一代 GLM 所搭建的环境里训练，形成递归式自我改进（Recursive Self-Improvement）闭环，涵盖数据自产、环境自造、基础设施自我优化三个维度，具体投入包括自动化训练数据处理、专属任务环境搭建、长程推理能力强化，以及国产芯片适配、算子开发与推理优化。</li><li><strong>时机：</strong> 该公告距 Anthropic 的 Dario Amodei 发表《We Must Pace the Frontier》仅数日——文中他将递归自我改进列为核心风险，并主张「即便要做也必须极其谨慎」。OpenAI 的奥特曼与马斯克均对该呼吁表示支持。智谱这笔融资最清晰地展示了 Amodei 提议所面临的约束：他想要放慢的能力，正由处在他希望强化的治理框架之外的实验室出资建设。</li><li><strong>保留意见：</strong> 递归自我改进在智谱仍是宣称的研究目标，而非已展示或已交付的能力。Amodei 本人的文章也将 RSI 描述为「正在全行业开始出现」而非已经实现，且尚无独立评估证实任何实验室达到最高自主层级。</li><li><strong>节奏：</strong> 这是智谱九个月内第三轮融资。公司于 2026 年 1 月 8 日在港股上市，发行价 116.2 港元/股，募资约 43.48 亿港元；7 月中旬完成约 40 亿美元配股；约两个月后再度融资。若全额落地，上市不足十个月累计募资已超 750 亿港元，本轮合计筹资净额约 392.74 亿港元。公司还表示拟在上交所科创板上市，寻求「A+H 双股」。</li><li><strong>业务基本面：</strong> 智谱 2026 年半年报显示，上半年收入 9.54 亿元，同比增长 399.7%；其中开放平台及 API 业务收入 8.25 亿元，同比增长 2736%，占总收入 86.5%；截至 8 月底 MaaS 开放平台 ARR 达 16 亿美元。公司仍处于亏损状态，研发开支远超收入。9 月 14 日港股开盘智谱盘前跌 5.67%，盘中一度跌超 10%。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-15/0"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-15/3.html">Dreamforce Opens With Salesforce Betting Its Pricing Model on Agents</a><div class="crumb">2026-09-15</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-15/7.html">Suno Launches v6, Its First Model Family Trained on Licensed Music</a><div class="crumb">2026-09-15</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-15/8.html">Y Combinator&#39;s Summer Batch Pivots Hard to Deep Tech — and None of the Hottest Nine Are AI Apps</a><div class="crumb">2026-09-15</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-15.html">← 2026-09-15 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

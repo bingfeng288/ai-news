@@ -56,6 +56,9 @@ describe("Static pages", () => {
     expect(html).toContain('"@type":"BreadcrumbList"');
     expect(html).toContain('datetime="2026-12-22T11:11:37+08:00"');
     expect(html).toContain('hreflang="zh" href="https://example.org/articles/2026-12-22/3.html?lang=zh"');
+    expect(html).toContain('id="social-widget" data-social-article-key="2026-12-22/3"');
+    expect(html).toContain('src="https://example.org/js/modules/social-widget.js"');
+    expect(html).toContain('src="https://example.org/js/public-config.js"');
   });
   it("renders archive page with ItemList links", () => {
     const html = renderArchivePage("2026-12-22", [ARTICLE], { siteUrl: SITE });

@@ -29,6 +29,7 @@
 - 站内搜索与期次筛选（`/` 聚焦、`Esc` 清空、分类 chips、按归档日期切换）· Site search and edition filtering with keyboard shortcuts
 - 阅读体验：阅读进度条、字号切换、正文目录、返回顶部 · Reading progress, font scaling, article TOC and back-to-top
 - 收藏与阅读历史：localStorage 持久化，历史页集中查看 · Bookmarks and reading history persisted in localStorage
+- 评论、点赞与转发：Supabase 持久化（一人一赞、登录评论、匿名转发计数、作者脱敏、SPA 与静态文章页一致）· Comments, likes and shares backed by Supabase (one like per user, sign-in to comment, anonymous share counting, masked author names, consistent across SPA and static pages)
 
 ---
 
@@ -57,12 +58,15 @@ ai-news/
 │   ├── auth.js          # Supabase 认证 / Supabase auth
 │   ├── i18n.js          # 中英双语字典 / bilingual dictionary
 │   ├── config.js        # 本地密钥（gitignored，需从模板复制）/ local keys (gitignored)
+│   ├── public-config.js # 公开客户端配置（仅 Supabase URL + publishable key）/ public client config
 │   ├── utils.js         # 通用工具 / shared utilities
 │   └── modules/         # 路由、视图、搜索筛选、阅读工具、收藏、图标、主题等模块
 │       ├── icons.js     # 24px 线性 SVG 图标集 / line icon set
 │       ├── filters.js   # 搜索、分类 chips、期次筛选 / search & filters
 │       ├── reader.js    # 阅读进度、字号、目录、返回顶部 / reader tools
 │       ├── bookmarks.js # 收藏持久化 / bookmark persistence
+│       ├── social-core.js   # 互动纯函数（文章键、脱敏、校验、分享 URL）/ pure social helpers
+│       ├── social-widget.js # 评论/点赞/转发组件（SPA + 静态页）/ social widget
 │       └── search-utils.js # 搜索/阅读纯函数 / pure helpers
 ├── css/
 │   └── style.css        # 全局样式与主题变量 / global styles & theme vars
@@ -71,8 +75,10 @@ ai-news/
 │   ├── archive/         # 历史版本归档 + index.json / historical editions + index
 │   ├── candidates/      # 爬虫候选池（gitignored）/ crawler candidates (gitignored)
 │   └── news.schema.json # 数据格式校验 schema / validation schema
+├── supabase/
+│   └── social.sql       # 评论/点赞/转发建表、RLS 与统计 RPC / social schema & RLS
 ├── api/                 # Vercel serverless（邮件订阅、简报）/ serverless functions
-├── tests/               # Playwright 端到端测试（11 spec / 279 用例）/ E2E tests
+├── tests/               # Playwright 端到端测试（12 spec / 97 用例 × 3 设备）/ E2E tests
 ├── unit/                # Vitest 单元测试（解析、生成、监控）/ unit tests (Vitest)
 ├── testing/             # Python pytest 套件（UI / API / 性能 + 用例文档）/ pytest suite
 ├── scripts/
@@ -109,13 +115,23 @@ npm run serve                        # 本地静态服务，端口 3456 / local 
 > `js/config.js` 含 Supabase 凭据，已被 `.gitignore` 排除，**不要提交**。未配置时页面仍可浏览新闻，但登录与订阅不可用。
 > `js/config.js` holds Supabase keys, is gitignored — **do not commit**. Without it news still renders but auth/subscription are disabled.
 
+### 互动功能初始化 / Enable comments, likes and shares
+
+首次部署后，在 Supabase Dashboard → SQL Editor 执行 `supabase/social.sql`（幂等，可重复运行），创建 `comments`、`article_likes`、`article_shares` 三张表、RLS 策略与 `article_social_stats` 统计 RPC。未执行时页面显示降级提示，不影响新闻浏览。
+
+Run `supabase/social.sql` once in Supabase Dashboard → SQL Editor (idempotent) to create the three tables, RLS policies and the `article_social_stats` RPC. Until then the UI shows a graceful notice without affecting news reading.
+
+`js/public-config.js` 只含 Supabase URL 与 publishable/anon key（浏览器公开密钥，由 RLS 保护），不含任何服务端密钥；本地 `js/config.js` 优先级更高。
+
+`js/public-config.js` contains only the Supabase URL and publishable/anon key (public by design, enforced by RLS); never store a server-side secret there. Local `js/config.js` takes precedence.
+
 ---
 
 ## 测试 / Testing
 
-端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性与性能等 **10 个 spec 文件、共 88 个用例**，并在 3 种设备上执行：
+端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性、性能与社交互动（评论 / 点赞 / 转发）等 **12 个 spec 文件、97 个用例**，并在 3 种设备上执行：
 
-E2E tests use Playwright across **10 spec files / 88 cases**, executed on 3 device projects:
+E2E tests use Playwright across **12 spec files / 97 cases**, executed on 3 device projects:
 
 - `chromium` — 桌面 Chrome / Desktop Chrome
 - `mobile-chrome` — Pixel 5 移动端 / Mobile

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Meta 的 Muse 可代用户订票、发邮件、谈判与购物，运行在每人独立的安全虚拟机中，并由独立的 Sentinel 智能体把关。每周 1 亿 token 以内免费。</p>
       <p><strong>从「回答问题」到「替你办事」</strong></p><ul><li><strong>发布：</strong> Meta 于 2026 年 9 月 8 日发布 Muse，这是其首款以自主完成现实任务为目标的个人 AI 智能体，而非仅对提示作出回答。首批面向美国用户，覆盖 iOS、Android、网页端 muse.ai 和 WhatsApp，对 Meta AI 眼镜的支持「即将」推出。用户需年满 18 岁。</li><li><strong>能力：</strong> Muse 由 Meta 最强模型 Muse Spark 驱动，可收发邮件、预订行程、填写表单、下单购物、进行谈判、管理日程，并跨会话记住个人上下文。应用关闭后它仍可在后台继续工作，可接入邮件、日历、支付、健康健身、购物、智能家居等类别的应用。用户可控制它访问哪些应用，并可随时撤销授权。</li><li><strong>安全架构：</strong> 每位用户拥有专属的 Muse Secure VM（安全虚拟机），隔离智能体与个人数据。一个独立的 Sentinel 智能体位于 Muse 与互联网之间，负责审批操作、区分读权限与写权限，并在购物、发邮件等敏感动作前请求用户明确许可。支付通过 Stripe 的 Link 完成，由后者签发一次性卡号，智能体始终接触不到真实卡信息；Shop Pay 与 1Password 支持也在计划中。Meta 计划在 2026 年晚些时候推出 Muse Confidential VM，用用户自持密钥加密整个虚拟机。</li><li><strong>定价：</strong> Muse 大部分功能免费，每周上限为 1 亿 token；重度使用可订阅每月 20 美元和 100 美元两档。</li><li><strong>来龙去脉：</strong> Muse 由 Meta 超级智能实验室（内部代号「Hatch」）打造，由首席 AI 官 Alexandr Wang 领导，是 CEO 马克·扎克伯格「个人超级智能」愿景的一部分。Meta 表示虚拟机内的对话与数据不会与其广告系统共享，但这目前是公司政策而非技术保证。</li><li><strong>隐忧：</strong> Meta 曾为补做安全加固而推迟原定 4 月的发布。据报道，内部测试结果喜忧参半，包括可靠性问题，以及 iCloud 照片等敏感数据被非授权暴露的事件。Meta 已为 Muse 开放最高 30 万美元的公开漏洞赏金。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-10/2"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-10/9.html">Ant International, Visa and Mastercard Build a &#39;Know Your Agent&#39; Trust Framework</a><div class="crumb">2026-09-10</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-10/10.html">DeepSeek Prepares Shanghai STAR Market IPO Alongside Its Model Launch</a><div class="crumb">2026-09-10</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-10/12.html">Microsoft Pulls Copilot Out of Excel Cells a Year After Launching It</a><div class="crumb">2026-09-10</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-10.html">← 2026-09-10 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

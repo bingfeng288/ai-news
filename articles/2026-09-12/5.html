@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">GPT-Live-1 用单一模型同时听与说，语音层每分钟 0.05 美元。OpenAI 自测成绩亮眼，但独立评测显示其低于被它取代的型号。</p>
       <p><strong>用一个模型替代三级流水线</strong></p><ul><li><strong>是什么：</strong> GPT-Live-1 是 OpenAI 的旗舰全双工语音模型，先在 ChatGPT 内上线（取代 Advanced Voice Mode），现已在 API 中开放。传统语音智能体把语音转文字、推理大模型、文字转语音串成流水线，带来延迟与脆弱的衔接；GPT-Live-1 则用单一模型处理输入与输出音频。</li><li><strong>打断处理：</strong> 由于同一个模型同时推理进出的音频，它能原生处理打断、停顿、附和与快速往返对话。语言学习平台 Speak 发现，相比此前的轮次制系统，GPT-Live-1 将打断情况减少了近 80%。</li><li><strong>委派机制：</strong> GPT-Live-1 会把更深的推理与工具调用委派给后端文本模型。在「Responses 委派」模式下，由 OpenAI 调用受支持的 Responses 模型并提供对话上下文；在「客户端委派」模式下，由你自己的应用提供后端，保留对执行、上下文与结果的控制权。</li><li><strong>定价：</strong> 前端语音层每分钟 0.05 美元，按秒计费、不向上取整。会话初始化预付 15 秒费用，可抵扣后续时长。后端模型调用、工具调用与联网搜索按各自标准费率另行计费。一次五分钟通话约合 0.25 美元语音费用；连续通话一小时约 3 美元。</li><li><strong>传输与限制：</strong> 会话通过 Live Sessions 端点（`v1/live/sessions`）运行，模型 ID 为 `gpt-live-1`，且必须使用 WebRTC——无法运行在许多现有 Realtime 集成所用的 WebSocket 传输之上。电话与 SIP 是官方支持的接入路径。速率限制以并发会话数而非每分钟请求数衡量：Tier 1 为 25，Tier 5 最高 500，且不提供免费档。语音层不支持图像或视频输入，也不支持结构化输出。</li><li><strong>基准的分歧：</strong> OpenAI 报告其 Full Duplex Bench 成绩比 GPT-Realtime-2.1 提升 30 个百分点（80.1% 对 45.4%），轮次切换延迟 0.798 秒对 1.41 秒，工具调用成功率 87%，与 GPT-6 Astra 在中等推理强度下配合时 Tau3 排名第一。独立评测则没那么好看：在 Artificial Analysis 的 Speech to Speech Index 上，GPT-Live-1 得分 69.8%，低于 GPT-Realtime-2.1 的 73.9% 与 Grok Voice Think Fast 2.0 的 79.0%——原因正是推理被委派给了单独计分的模型。</li><li><strong>同期其他动作：</strong> OpenAI 将 Agents API 开放公开测试，在 ChatGPT Work 中推出 Data Agent，并发布基于 GPT-6 Astra 的 ChatGPT 金融服务版，面向银行提供自动化数据分析与建模。GPT-Live-1 的早期采用者包括 Speak、Yelp Host、EliseAI 与 Hatch；据报道，某医疗平台因此削减了约 2.3 万行代码，降幅达 80%。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-12/5"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-12/9.html">Anthropic Releases Claude Fable 5.1 and Mythos 5.1, Cutting Cache-Read Prices 75%</a><div class="crumb">2026-09-12</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-12.html">← 2026-09-12 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

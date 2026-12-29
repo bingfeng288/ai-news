@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">OpenAI 首席执行官 12 月 23 日在 X 发文称模型在部分重要方面已比人类更聪明，披露公司已主动大幅放缓能力提升速度，并提出涵盖检查权、安全论证与能力上限的五项监管原则。</p>
       <p><strong>提议内容：</strong> 美东时间 2026 年 12 月 23 日，OpenAI 首席执行官萨姆·奥特曼在 X 平台发表长文，呼吁美国设立一个新的联邦 AI 监管机构，承担双重使命：保护公众免受 AI 可能造成的严重伤害，同时确保人们能够广泛获得技术收益。他将当前时刻定性为一场质变而非远期假设，称模型如今在一些重要方面已经比人类更聪明，因此需要联邦政府高度关注。该帖发布约一小时内浏览量突破百万，成为当日 AI 治理讨论的中心。</p><p><strong>五项原则：</strong> 第一，机构只关注少数几家开发最先进系统的公司，且仅限于有合理依据认为可能造成灾难性危害的系统。第二，为最强大的 AI 系统设定统一能力上限，开发者突破上限前须满足安全论证要求，论证可覆盖模型总体智能水平、特定能力、与人类意图保持一致的信心以及数据中心安全性；机构还应有权检查受监管企业的研发活动。第三，奥特曼写道，该机构最终不得不对 AI 相对于人类的智能程度设定限制，以确保人类始终掌控未来，且随着人类能力提升，这些上限可逐步上调。第四，主张建立全国统一的监管框架，优于各州各自为政；在联邦框架缺位期间，OpenAI 将继续与加利福尼亚州及其他州合作。第五，由该机构最终牵头制定超级智能的国际安全标准。</p><p><strong>主动放缓与未披露的细节：</strong> 奥特曼明确表示，OpenAI 对安全的承诺并不取决于政府是否监管或如何监管，并披露公司已主动大幅放缓能力提升速度，以集中精力解决安全与安保问题。他认为，无论是在 OpenAI 内部还是全行业，能否继续推进智能水平更高的模型，主要取决于对安全论证的信心。但他没有披露具体放缓了多少研发进度，也没有给出恢复原有节奏的时间表，更未解释如何衡量 AI 与人类之间的智能差距、上限如何确定。</p><p><strong>时点与背景：</strong> 这一表态出现在白宫 AI 特别工作组 12 月 22 日发布法律备忘录的第二天。该备忘录梳理了现行联邦法律对超级智能模型能力、数据中心运营与网络犯罪等风险的覆盖，称现有授权已相当全面，同时要求各机构评估是否需要新增或现代化权限；白宫还表示 AI 开发商最终应对产品造成的伤害负责。此前 12 月 15 日，奥特曼与 OpenAI 总裁格雷格·布罗克曼已赴华盛顿，向国会和政府推介设立联邦监管机构的方案。随着民主党将于明年 1 月接掌国会，微软、Anthropic、OpenAI、Meta 与谷歌等公司正争取影响监管规则。</p><p><strong>争议与状态：</strong> Box 首席执行官阿伦·莱维认为，对前沿 AI 实施监管已不可避免；反对者则警告政府干预可能抬高行业门槛、固化头部优势并阻碍开源创新。据 TechCrunch 报道，其他前沿实验室负责人当时尚未对这一具体提议作出回应。需要明确的是，这只是企业高管的政策主张，并非法律：目前没有法案文本、机构设计方案或立法时间表，任何新规仍需国会立法与总统批准。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-24/0"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Policy &amp; Regulation · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-12-24/10.html">CNNIC Reports 711 Million Generative AI Users in China, With 1,245 Services Filed</a><div class="crumb">2026-12-24</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-24.html">← 2026-12-24 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

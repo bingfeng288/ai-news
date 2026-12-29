@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">特朗普在爱尔兰对记者表示，提出 AI 风险的批评者是「非常消极的势力」，在提「不会发生的事」，美国必须保持对中国的领先。</p>
       <p><strong>政治层面的反作用力</strong></p><ul><li><strong>表态：</strong> 2026 年 9 月 13 日，特朗普总统在爱尔兰敦莫克的高尔夫球场对记者表示，拒绝放慢 AI 发展的呼吁。「我们在 AI 上领先中国。我们是世界上最先进的国家，坦白说我希望能保持这样，因为谁赢得 AI，谁就赢得一切。」他补充说，「我们可以设置护栏」，但批评者是「非常消极的势力，他们不该提这些，他们在提一些不会发生的事」。他还称这句话是「我想出来的说法，而且它是真的」。</li><li><strong>起因：</strong> 此番言论出现在 Anthropic CEO Dario Amodei 发表《We Must Pace the Frontier》呼吁全行业减速的次日——该呼吁获得 OpenAI 的奥特曼、谷歌 DeepMind 董事长 Demis Hassabis 与马斯克的背书。此前 Anthropic 研究员 Jacob Coxon 离职并警告 AI 可能在十年内杀死全人类，使争论进一步升温。Amodei 将中美 AI 竞争形容为给发展设定「限速」时最棘手的难题。</li><li><strong>共和党立场：</strong> 众议院议长迈克·约翰逊警告称，若中国可能赶超，美国不能实施禁令。前 AI 事务负责人 David Sacks 称企业不应等待政府许可再行部署。</li><li><strong>民主党立场：</strong> 参议员 Ruben Gallego 与众议院少数党领袖哈基姆·杰弗里斯批评共和党立场，要求加快 AI 监管。参议员伯尼·桑德斯则敦促特朗普与习近平暂停先进 AI 研发。</li><li><strong>市场反应：</strong> 对科技股抛售的担忧令 Tech 100 指数差价合约在周一开盘前下跌约 1%，市场担心减速会限制支撑科技股估值的数据中心支出。分析师指出了其中的张力：前沿训练节奏放慢并不必然减少芯片、电力与基础设施支出，且没有任何超大规模云厂商下调资本支出指引。</li><li><strong>更大的裂痕：</strong> 这一事件集中体现了数月来逐渐成形的分歧——前沿实验室请求被监管，而以国家安全为优先的白宫把这一请求视为竞争劣势，国会两党则在「问题在于 AI 进步太快还是监管太少」上各执一词。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-14/3"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Policy &amp; Regulation · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-14/0.html">Rival AI Chiefs Converge on &#39;Pacing the Frontier&#39; — and Trump Rejects It Outright</a><div class="crumb">2026-09-14</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-14/4.html">DOJ Probes Whether Nvidia&#39;s $17 Billion Groq Deal Was Built to Dodge Antitrust Review</a><div class="crumb">2026-09-14</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-14/8.html">UNESCO Global Forum on AI Ethics Opens in Riyadh</a><div class="crumb">2026-09-14</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-14.html">← 2026-09-14 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

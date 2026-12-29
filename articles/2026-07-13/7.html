@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Cursor 发布了 Sand，这是其首款面向办公人员而非开发者的 AI 智能体，这家编程工具公司正面临 SpaceX 600 亿美元的收购，可能重塑其产品路线图。</p>
       <p>Cursor 发布了 Sand，这是其首款面向办公人员而非开发者的 AI 智能体，这家 AI 编程工具公司正面临 SpaceX 600 亿美元的收购，可能重塑其产品路线图。</p><p>产品：Sand</p><ul><li>Sand 是一款面向办公生产力的 AI 智能体：邮件起草、会议总结、文档创建和数据分析</li><li>集成 Google Workspace、Microsoft 365、Notion 和 Slack</li><li>与 Cursor 的开发者工具不同，Sand 强调自然语言交互，无需编程知识</li><li>产品瞄准一直未被专注于软件工程的 AI 智能体工具充分服务的知识工作者</li></ul><p>SpaceX 收购背景：</p><ul><li>SpaceX 对 Cursor 的 600 亿美元收购案于 2026 年 6 月首次报道</li><li>该交易由 SpaceX 构建覆盖编程、生产力和消费者应用的整合 AI 平台的雄心推动</li><li>马斯克表示 Cursor 将成为 xAI 产品生态的&quot;核心支柱&quot;，与 Grok 和 X 并列</li><li>监管审查仍在进行中，FTC 正在审查潜在的反垄断影响</li></ul><p>产品路线图不确定性：</p><ul><li>Cursor 现有 1500 万+开发者用户对收购对编程工具独立性的影响表示担忧</li><li>部分企业客户已开始评估替代方案（GitHub Copilot、Codeium）作为对冲</li><li>Sand 的发布表明无论收购结果如何，Cursor 都在超越编程工具的多元化道路上</li><li>内部消息称收购时间表可能延长至 2026 年 Q4</li></ul><p>市场影响：</p><ul><li>SpaceX-Cursor 的成功整合将打造一个独特广泛的产品套件：Grok（聊天）、Cursor（编程）、Sand（生产力）、X（分发）</li><li>OpenAI、Anthropic 和 Google 等竞争对手均在扩展基于智能体的生产力工具</li><li>办公生产力 AI 智能体市场预计到 2028 年将超过 500 亿美元，推动激烈竞争</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-07-13/7"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-07-13/2.html">TSMC Posts Record Q2 Revenue, Jumps 36% Year-on-Year on Surging AI Chip Demand</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/3.html">Anthropic Tells Australia Its $21.6 Billion Data Center Investment Hinges on Copyright Clarity</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/6.html">Helsing Raises $1.8 Billion in Series E, Crowned Europe&#39;s $18 Billion Defense-AI Champion</a><div class="crumb">2026-07-13</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-07-13.html">← 2026-07-13 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

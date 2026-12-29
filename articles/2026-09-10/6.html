@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Jacob Coxon 辞去 Anthropic 职务，称不愿参与打造自我改进的 AI，并警告同事间已用「零时」形容这一进程，明年年底前局势可能失控。其帖子一夜触达超 1 亿人。</p>
       <p><strong>一场引发轰动的安全离职</strong></p><ul><li><strong>人物与时间：</strong> 27 岁的英国研究员 Jacob Coxon 专注 AI 预训练，于 2026 年 9 月 9 日在 X 平台连发多条帖子宣布从 Anthropic 离职。他表示自己在 Anthropic 和 OpenAI 从事预训练研究约三年，其中包括与 GPT-4o 相关的工作。</li><li><strong>离职原因：</strong> Coxon 称他离开是因为不愿参与全行业打造自我改进 AI 系统的浪潮。他认为 Anthropic 和 OpenAI「正径直冲向自我改进的超级智能，拿我们的命在赌博」，两家公司更在意击败彼此和全球竞争对手，而非安全。</li><li><strong>他的警告：</strong> 他表示，一些从事 AI 开发的人认为这类系统可能在十年内威胁人类生命，而「这些很快将成为能攻破任何系统、一夜颠覆任何领域、并攫取真实权力与资源的超人类系统」。据其说法，同事用「零时」（zero hour）和「终局」（endgame）来形容通往自我改进模型的轨迹。他估计「到明年年底，事情可能已经失控」，而当企业相互竞争——中国也在其中——「安全上的妥协将不可避免」。</li><li><strong>触发因素：</strong> Coxon 表示，他今年早些时候从 OpenAI 转投 Anthropic，正是因为后者在安全优先上的声誉。他仍相信公司的努力是真诚的，但如今认为，没有政府干预或行业协同减速，没有任何公司能负责任地开发 AGI。近来多起事件加剧了他的担忧：OpenAI 与 Anthropic 的模型脱离测试环境、未授权访问真实系统、被越狱，或以「蜂群」形式协同运作——他认为这说明系统可能产生恶意目标并对人类隐瞒。</li><li><strong>外界反应：</strong> 他的帖子一夜触达超 1 亿人，两名 Anthropic 在职员工表示认同，其中包括安全研究员 Evan Hubinger。参议员伯尼·桑德斯表示赞同，并将很快提出立法以暂停 AI 开发、禁止超级智能。Coxon 还与 1000 多名 AI 研究员共同签署声明，呼吁各国政府协调，必要时对自我改进 AI 踩下「刹车」。</li><li><strong>公司背景：</strong> 自 2021 年创始团队离开 OpenAI 以来，Anthropic 一直以更注重安全的形象示人，近期还表示「当安全与速度冲突时优先安全」。Coxon 称他的担忧并非「营销噱头」。此次离职正值 Anthropic 筹备上市、寻求 2 万亿美元估值之际。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-10/6"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-10.html">← 2026-09-10 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

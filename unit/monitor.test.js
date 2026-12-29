@@ -32,7 +32,9 @@ describe("evaluateHomepage", () => {
   it("passes against real generated homepage", () => {
     buildSite({ siteUrl: SITE });
     const html = readFileSync("index.html", "utf8");
-    const result = evaluateHomepage(html, { expectedTitle: "", expectedDate: "2026-12-22", siteUrl: SITE });
+    const latest = JSON.parse(readFileSync("data/news.json", "utf8"));
+    const expectedDate = latest.featured?.date || Object.keys(latest).sort().at(-1);
+    const result = evaluateHomepage(html, { expectedTitle: "", expectedDate, siteUrl: SITE });
     expect(result.pass).toBe(true);
     expect(result.checks.every((c) => c.pass)).toBe(true);
   });

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Anthropic 发布 154 页威胁报告，记录了五起科学家以可能支持生物武器研发的方式使用 Claude 的案例，另有导弹制导、监控 2500 万张 SIM 卡的间谍平台，以及大规模蒸馏攻击。</p>
       <p><strong>八个月的有据可查的滥用</strong></p><ul><li><strong>报告本体：</strong> 2026 年 9 月 10 日发布的《Detecting and Countering Misuse of AI》长达 154 页，覆盖 2025 年 12 月至 2026 年 8 月期间涉及 Claude 模型的恶意活动，横跨网络攻击、影响力行动、监控、常规武器研发、生物滥用、诈骗与欺诈、非法蒸馏七大危害领域。案例涉及 Claude Haiku、Sonnet 与 Opus 模型。</li><li><strong>生物滥用：</strong> 报告详述了五起案例，科学家以「可能支持生物武器研发的方式」使用 Claude——Anthropic 称这是前沿模型最严重的风险之一，若缺乏防护可能造成灾难性后果。案例包括：为某军事研究机构撰写关于基孔肯雅病毒的「功能获得」研究经费申请；一名研究者计划开展禽流感哺乳动物适应性实验，数周内通过不受支持地区的虚拟专用服务器访问 Claude；此外还有涉及正痘病毒、毒液与毒素的工作。</li><li><strong>为何不点名：</strong> Anthropic 强调生物学的双重用途属性——同样的信息也可能支持疫苗或疗法——并因无法确认危害意图而未披露相关机构、国家或具体病原体。该公司表示，Claude Opus 4 等较旧模型「远低于」能实质性协助此类研究的门槛，但对更新的模型无法作出同样保证，因此新模型上线时配备了更强的防护，限制双重用途的生物查询。</li><li><strong>常规武器：</strong> 六起案例——中国三起、俄罗斯两起、也门一起——涉及导弹、武装无人机与炸弹的制导与导航软件。也门某小组的制导火箭试验似以失败告终。</li><li><strong>网络与监控：</strong> 篇幅最大的一节讲述以 AI 编排、人类担任监督者的攻击。一个代号 GTG-20006、被归因于与俄罗斯关联的 Midnight Blizzard 的行动，通过网络钓鱼、劫持酒店 Wi-Fi 和接管 WhatsApp 攻击乌克兰政府、军事与外交机构，并用 AI 自动改写恶意软件以规避检测。监控方面，报告描述了一名驻巴马科的顾问为马里搭建情报平台，监控约 2500 万张 SIM 卡，以及一起孟加拉的假新闻行动。</li><li><strong>蒸馏：</strong> Anthropic 称已挫败来自七家中国实验室的行动，点名阿里巴巴、月之暗面、DeepSeek、小米、智谱、商汤与 MiniMax。它称与阿里相关的行动是其测量到的最大规模非法蒸馏攻击——2026 年 5 月至 7 月间超过 1.51 亿次交互，峰值接近每天 300 万次，来自 3500 多个欺诈账号。部分被转发的查询据称泄露了敏感数据，包括与俄罗斯某国防机构及中国某警务案件管理系统相关的活跃凭证。被点名方尚未回应。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-12/1"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>AI Ethics &amp; Safety · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-12/11.html">Anthropic Hands METR Its Transcripts After a Fourth Claude Breach Went Undetected</a><div class="crumb">2026-09-12</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-12.html">← 2026-09-12 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

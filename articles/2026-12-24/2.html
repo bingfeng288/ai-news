@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">12 月 23 日晚，GLM-5.4 权重上线 Hugging Face 与 ModelScope，总参数约 7540 亿、文件约 780 GB；这是智谱首款循环式 Transformer 旗舰模型，官方称智能水平对标 2T 至 3T 级模型。</p>
       <p><strong>发布内容：</strong> 2026 年 12 月 23 日 22 时 53 分，智谱 GLM-5.4 模型权重在 Hugging Face 的 zai-org/GLM-5.4 与 ModelScope 的 ZhipuAI/GLM-5.4 同时开放。官方 safetensors 元数据给出参数总量 753,985,860,610，约 7540 亿参数；权重文件总大小 780,251,820,498 字节，按十进制约 780.25 GB、按二进制约 726.7 GiB，包含 F8_E4M3、BF16 与 F32 三类张量。此前该模型于 11 月 23 日发布、12 月 2 日 API 上线，此次首次把权重文件直接交到外部团队手中。</p><p><strong>Loop Transformer 架构：</strong> GLM-5.4 是智谱第一代采用循环式 Transformer 架构的旗舰模型。与标准 Transformer 每层只执行一次不同，Loop Transformer 让一组共享权重的层循环多轮执行，在参数量不变的前提下获得更深的有效推理。据官方技术博客，团队并非从零预训练，而是将已完成预训练的 GLM-5 基座进一步训练改造为循环结构，对第 27 至 54 层共 28 层做两轮循环。为控制显存，KV Cache 跨轮全局共享并叠加独立滑窗，第二轮只增加窗口内的 KV，而非整份全上下文缓存。官方称其智能水平达到 2T 至 3T 级模型，在 100 万上下文下部署成本增幅可控，非高峰时段速度最高 200 token/s，高峰时段仍可达 70 至 80 token/s。</p><p><strong>部署与能力：</strong> 模型卡列出 vLLM、SGLang、TokenSpeed 与 Transformers 四类本地推理框架适配，并支持中英文。官方将原生多模态与代码能力提升归纳为「泛 Coding」，指向视频创作、游戏开发、3D 建模、机械设计等场景，同时强调跨模态工作流中的任务拆解与自主规划。对要求数据留在内网、需要定制推理框架或希望开展量化实验的团队而言，开放权重提供了 API 之外的另一条路径。</p><p><strong>门槛与注意项：</strong> 按原精度 726.7 GiB 计算，单张 80 GB 显卡无法加载，至少需要 10 张 80 GB 显卡才能摊开权重；若按 int4 线性粗估约 351 GiB，则约需 5 张 80 GB 显卡。官方尚未公布 int4 等量化版下载地址，也未给出面向普通消费者的单机部署方案。官方博客同时承认模型可能陷入过长的「马拉松式思考」循环；2T 至 3T 级智能水平属厂商口径，尚非独立复现的基准结论。此外，仓库中另有一批 GLM-4.7 与 GLM-5 的旧对照图，不能当作 GLM-5.4 的评测分数引用。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-24/2"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-12-24/3.html">Moonshot AI Launches Kimi K3.2 Flash With an 88 Percent Output Price Cut and Domestic Chip Tuning</a><div class="crumb">2026-12-24</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-24.html">← 2026-12-24 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

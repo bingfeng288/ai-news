@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这笔交易把云端规模电子表格嵌入 Genie，让 2 万家客户——包括《财富》500 强中的 70%——拥有一个熟悉的网格界面，用来核对智能体对数据做了什么。</p>
       <p><strong>这次收购</strong></p><ul><li><strong>交易内容：</strong> Databricks 收购了云端规模电子表格系统背后的西雅图初创公司 Row Zero，作为其智能体 AI 战略的一部分。Row Zero 的技术将被直接嵌入 Databricks 平台及其 Genie AI 助手，让非技术团队无需离开数据环境即可通过熟悉的网格界面分析数据集。</li><li><strong>为什么要一张表格：</strong> Row Zero 由 CEO Breck Fresen 与前 AWS 工程师 Nick End 于 2021 年创立，目标是打造一款能在云端规模下无延迟处理数百万行的电子表格。公司去年完成 1000 万美元 A 轮融资，将自身定位为比 Microsoft Excel 与 Google Sheets 更快、更安全的替代品。End 的理由是：即便 AI 智能体做更多数据分析，人类仍需要一个熟悉的界面来核验结果。</li><li><strong>CEO 的框架：</strong> Databricks CEO Ali Ghodsi 表示：「我越来越觉得，AI 时代的关键将是人类如何与 AI 交互。电子表格就是这样一种每个商业分析师都喜爱的界面。」Databricks 在全球拥有 2 万家机构客户，其中包括《财富》500 强中的 70%，年化营收已突破 70 亿美元，同比增长超过 80%。公司近期刚完成由 Coatue 领投的 50 亿美元战略融资，估值 1900 亿美元。</li><li><strong>独立产品去向：</strong> Fresen 表示，Row Zero 的独立产品将继续为现有用户保留，而团队重心转向将该技术嵌入 Databricks 平台——「交付给用户的速度会提升。」</li><li><strong>底层逻辑：</strong> 这次收购押注的是：企业 AI 缺失的那块拼图不是更好的聊天界面，而是验证界面。当智能体直接对受治理的企业数据编写查询并生成结果摘要时，仍然需要有人核对计算过程。Row Zero 联合创始人 End 表示，拥有数据治理基础与 Genie 这类 AI 同事工具的 Databricks，「是最有条件引领这一转变的公司之一」。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-28/10"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-28/7.html">Nscale Is Going for a $35 Billion New York IPO — and Betting Investors Will Fund the Buildout</a><div class="crumb">2026-09-28</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-28/8.html">Cognition&#39;s Devin Doubles to $1 Billion in Annualized Revenue in Four Months</a><div class="crumb">2026-09-28</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-28.html">← 2026-09-28 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

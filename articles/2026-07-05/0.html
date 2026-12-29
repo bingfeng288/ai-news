@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">华盛顿结束了对 Anthropic 最先进 AI 模型的短暂出口禁令，此前该公司部署了新的安全措施，将越狱尝试重定向到较弱的模型。Fable 5 于 7 月 1 日重新向公众开放。</p>
       <p>Anthropic 最先进的人工智能系统本周恢复公众访问，此前华盛顿解除了因担心该技术可能被武器化而实施的短暂出口禁令。</p><p><strong>时间线：</strong></p><ul><li>美国商务部于 6 月 12 日下令 Anthropic 立即阻止外国访问 Fable 5 和 Mythos 5</li><li>Anthropic 无法实时验证用户国籍，将两个模型全部下线</li><li>触发原因：亚马逊研究人员发现 Fable 5 的安全防护可被绕过，从而发现软件漏洞并生成漏洞利用代码</li><li>6 月 26 日，Mythos 5 部分恢复，面向约 100 个可信美国组织</li><li>7 月 1 日，Fable 5 重新向公众开放</li></ul><p><strong>修复方案：</strong></p><p>Anthropic 部署了新的安全措施，可捕获恶意请求并静默重定向到较弱的模型 Opus 4.8。公司承认该修复并非完美，警告一些无害查询将被阻止，且让任何 AI 完全免疫越狱&quot;可能是不可能的&quot;。</p><p><strong>变化内容：</strong></p><ul><li>网络安全模型 Mythos 5 通过&quot;Glasswing 计划&quot;扩展到更多国内外合作伙伴</li><li>Fable 5 重新对公众开放</li><li>如果 Anthropic 未能履行承诺，商务部可随时重新实施限制</li><li>Anthropic 同意报告恶意活动并与政府合作制定未来发布的协议</li></ul><p><strong>更广泛的背景：</strong></p><p>这一事件是白宫推动在 AI 模型更广泛发布前进行审查的一部分。特朗普总统签署了行政命令，鼓励开发者将强大的新系统提交最多 30 天的政府评估。OpenAI 上周确认，应华盛顿要求推迟了 GPT-5.6 的全面公开发布。</p><p>Anthropic 正在加深与美国政府的关系，向指定机构授予两种模型的提前访问权限，并与亚马逊、微软、谷歌及其他 Glasswing 合作伙伴合作，为评估和修复越狱问题创建共享标准。五角大楼此前将该公司标记为&quot;供应链风险&quot;，原因是其拒绝允许其 AI 用于大规模国内监控或完全自主武器。</p><p>Anthropic 和 OpenAI 均已秘密提交了 IPO 申请。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-07-05/0"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Policy &amp; Regulation · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-07-05/1.html">OpenAI&#39;s Altman Pitches US Government a 5% Stake Worth $42.6 Billion — If Rivals Follow Suit</a><div class="crumb">2026-07-05</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-07-05.html">← 2026-07-05 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这家 CDN 老牌厂商拿下覆盖 Anthropic CPU 工作负载的合约后，盘后股价一度上涨 20%。Anthropic 获得最多约占 Akamai 5% 的认股权证，随采购额逐步归属。</p>
       <p><strong>一份 116 亿美元合同，部分以股权支付</strong></p><ul><li><strong>交易内容：</strong> Akamai Technologies 于 2026 年 9 月 24 日宣布与 Anthropic 达成一份为期七年、金额 116 亿美元的合约，Akamai 股价盘后一度上涨 20%。该协议通过 Akamai Cloud 的分布式 AI 基础设施与软件支持 Anthropic 的 CPU 工作负载需求，并叠加在 Akamai 今年早些时候宣布的逾 28 亿美元多年期云基础设施服务承诺之上。Akamai 联合创始人兼 CEO 汤姆·莱顿表示：「Anthropic 正在推动 AI 革命，我们非常荣幸他们选择 Akamai 的能力来大规模构建和运营 AI 基础设施。」</li><li><strong>认股权证：</strong> Akamai 向 Anthropic 发行认股权证，可认购无投票权的可转换 B 系列优先股，按转换后基准相当于 770 万股 Akamai 普通股——最多约占 Akamai 已发行普通股的 5%——行权价为每股 111.33 美元。与 116 亿美元承诺相关，预计约 2% 的已发行普通股将归属；其余约 3% 将在七年权证期限内通过承诺额扩大、最多再增加 90 亿美元采购而归属。每多采购 30 亿美元云服务，约归属 1% 的已发行普通股。</li><li><strong>数字细节：</strong> 与 116 亿美元承诺相关的资本开支总额估计约为 55 亿美元。Akamai 预计不影响 2026 年营收指引，但 2026 年资本开支将增加约 17 亿美元，用于锁定和预购关键供应链部件，其中包括内存。该笔 17 亿美元的增量资本开支发生在合同签署当年，显示 Akamai 需要在收入确认前先行投入大量资金以保障交付能力。</li><li><strong>为何是 CPU：</strong> 这笔交易针对的是 CPU 工作负载，而非占据 AI 头条的 GPU。Anthropic 购买的是分布式云算力，用于大规模运行模型和智能体中非加速的那部分工作。这意味着推理服务中的数据预处理、请求路由、上下文管理、工具调用编排以及部分轻量级模型推理等环节可以在 CPU 集群上完成，而 GPU 集群则专注于最重型的矩阵运算。Akamai 的分布式网络架构恰好契合此类遍布全球、靠近用户的 CPU 密集型负载。</li><li><strong>需求信号：</strong> 同一周内密集落地的算力承诺凸显了 AI 基础设施需求的持续性，而内存被列为 Akamai 预购的关键部件之一——背景是全球 HBM 短缺与 AI 供应链成本上升。除 Akamai 与 Anthropic 的 116 亿美元合约外，近期多家云厂商与模型公司相继宣布大规模多年期算力采购协议，反映出模型训练与推理对底层资源的争夺已从 GPU 扩展至 CPU、内存、网络带宽等更广泛的供应链环节。Akamai 明确将内存列入预购清单，说明高带宽存储器及服务器 DRAM 的供应紧张已开始影响非 GPU 基础设施的交付节奏与成本结构。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-25/3"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Infrastructure · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-25/4.html">Oracle&#39;s Force Majeure Notice on a Stargate Data Center Rattles AI Infrastructure Financing</a><div class="crumb">2026-09-25</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-25/11.html">Alibaba Unveils the Zhenwu V900, Calling It &#39;the Most Powerful AI Chip in China&#39;</a><div class="crumb">2026-09-25</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-25.html">← 2026-09-25 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

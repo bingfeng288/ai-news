@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">在旧金山举行的投资者日上，部分现有与潜在投资者讨论的估值约为 1.5 万亿美元，低于此前对 11 月上市的 2 万亿美元预期，起因是最新的财务披露。</p>
       <p><strong>从 2 万亿到 1.5 万亿</strong></p><ul><li><strong>这个数字：</strong> 据四位知情人士透露，部分 Anthropic 现有投资者及即将参与其首次公开募股的潜在投资者，正在考虑将其估值下调至约 1.5 万亿美元，这一变化源于该公司最新披露的财务数据。三位知情人士称，部分出席周三在旧金山举行的 Anthropic 投资者日活动的人士讨论了约 1.5 万亿美元的估值水平，较此前投资者对 11 月股票出售所预期的约 2 万亿美元出现显著回落。The Information 早些时候已报道投资者正在考虑较低估值。以上信息均来自路透社等媒体报道，并非公司确认数据。</li><li><strong>为何下调：</strong> 直接触发因素是 Anthropic 最新财务披露所暗示的营收增速放缓，而这一信号又叠加在更广泛的背景之上——市场对 AI 融资成本不断膨胀的担忧正在加剧。同一周，信贷市场已出现明显压力：CoreWeave 的债券收益率约为 15%，违约保险成本接近 1,000 个基点，纳斯达克指数单周跌幅超过 2%。值得注意的是，Anthropic 此前公布的第三季度业绩表现强劲，路透社报道其当季营收增长 45%，达到近 170 亿美元。分析师认为，这些业绩可能有助于 IPO 推进，但不足以打消市场对 AI 交易的疑虑。</li><li><strong>底层张力：</strong> 核心问题在于算术。2 万亿美元的估值要求营收增速持续以复利方式扩张，才能同时支撑这一估值倍数以及招股书中所披露的巨额支出承诺。如果营收增长仅仅是从「超常」减速至「非常强劲」，估值倍数就会随之压缩——从 2 万亿降至 1.5 万亿所反映的正是这一过程。这并非在断言 Anthropic 正在失败，而是在说：市场此前为其成功所标定的价格过高了。</li><li><strong>风向标效应：</strong> 这一变化的意义远超单一公司。Anthropic 的 IPO 是检验投资者是否愿意按照 AI 行业私下自我赋予的估值水平为前沿 AI 提供资金的关键测试案例。如果最终成交价低于此前预期，将迫使所有私有 AI 公司重新定价；而这一时点恰好与信贷市场开始对 AI 相关风险收取显著更高溢价的月份重合。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-10-17/3"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-10-17/0.html">AI&#39;s Debt Problem Goes Mainstream: CoreWeave Default Odds Hit 63% as the Nasdaq Falls 2%</a><div class="crumb">2026-10-17</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-10-17.html">← 2026-10-17 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

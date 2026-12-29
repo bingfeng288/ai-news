@@ -6,6 +6,8 @@ import { icon, CATEGORY_ICONS } from "./icons.js";
 import { bookmarkButton } from "./bookmarks.js";
 import { visibleArticles } from "./filters.js";
 import { renderReaderTools, renderArticleToc } from "./reader.js";
+import { makeArticleKey } from "./social-core.js";
+import { renderSocialBar, renderCommentsPanel } from "./social-widget.js";
 import {
   findArticle as findArticlePure,
   escapeHtml,
@@ -141,6 +143,7 @@ export function renderDetailPage(id) {
   const relatedArticles = (state.newsData?.articles || [])
     .filter((a) => a.category === article.category && a.id !== article.id)
     .slice(0, 3);
+  const socialKey = makeArticleKey(article.date, article.id);
 
   detailPage.innerHTML = `
     <div class="detail-container">
@@ -161,6 +164,8 @@ export function renderDetailPage(id) {
         ${renderReaderTools(article)}
         <aside class="article-toc hidden" id="article-toc"></aside>
         <div class="detail-content">${buildContentHtml(data.content)}</div>
+        ${renderSocialBar(socialKey)}
+        ${renderCommentsPanel(socialKey)}
       </div>
       ${
         relatedArticles.length > 0
@@ -187,6 +192,7 @@ export function renderDetailPage(id) {
       }
     </div>`;
   renderArticleToc(detailPage);
+  window.__mountSocial?.(socialKey);
   window.__updateReadingProgress?.();
   window.scrollTo({ top: 0, behavior: "instant" });
 }

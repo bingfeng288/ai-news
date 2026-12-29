@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">35B 总参数 MoE、单次激活约 3B，支持边听边看边说、边思考边行动；同时发布端侧原生智能生产系统 AgentCPM，官方称刷新开源全双工全模态模型 SOTA。</p>
       <p><strong>发布内容：</strong> 2026 年 12 月 23 日，面壁智能与 OpenBMB 在北京举办首届技术开放日，正式亮相原生全双工全模态智能体 MiniCPM-o 5.5，并发布软硬件一体化的端侧原生智能生产系统 AgentCPM。MiniCPM-o 5.5 采用 MoE 架构，总参数 35B、每次推理激活约 3B，在上一代 MiniCPM-o 2.6 与 4.5 同时看、听、说的基础上，把思考与工具调用纳入原生全双工交互机制，实现「边听边看边说、边思考边行动」。官方称其刷新开源全双工全模态模型 SOTA，为 100B 参数以下最强全模态模型，但发布时未给出可独立核验的第三方基准分数。</p><p><strong>交互与架构：</strong> 该模型依托 OmniAgent-Flow 架构弥合高实时视听交互与长程复杂任务之间的节奏落差，并通过 DuFlex 框架支持随场景自定义的交互形态。面壁展示了前后台协同模式：前台模型持续感知用户所处环境与上下文，负责实时交互和简单任务；复杂编程等任务交由后台云端模型完成。这样当用户学习、做饭或操作电脑时，模型可以持续获取画面和声音并调用工具，而不必等待用户把需求完整描述成文字。</p><p><strong>端侧验证：</strong> 借助自研 LES 2.0 推理加速方案——把 MoE 专家预读扩展至预填充阶段，结合剪枝、混合量化与 NPU 加 GPU 协同——团队首次在搭载 M4 芯片的 iPad 上跑通 MiniCPM-o 5.5 本地全双工全模态实时交互原型。面壁同时说明，当前端侧原型尚未包含完整的工具调用能力，模型权重计划后续开源。</p><p><strong>软硬一体与自研工具链：</strong> 同期发布的 AgentCPM 由端侧原生智能操作系统 AgentCPM OS、行业 Agent 全生命周期工作台 AgentCPM Studio 与 mBox 端侧智能硬件家族组成，覆盖构建、评测、部署与持续演进。据公司披露，在物业空间治理场景中，该系统 2 至 3 天即可嵌入已有平台完成首版上线；另一场景中经现场数据回流优化，新点位独立测试准确率由 49% 提升至 77%。团队还推出 Forge 锻造工程，其中由 AI 从零编写的训练框架 ForgeTrain 已用于 MiniCPM5 生产级预训练，在英伟达、华为平台七组典型配置中吞吐量达专家实现的 1.05 至 1.33 倍。上述指标均为公司口径。面壁联合创始人刘知远将愿景从 AGI for Lives 调整为 AI for Lives，强调行业问题正从模型能力转向系统生命力与真实世界反馈闭环。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-24/4"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-24.html">← 2026-12-24 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">大规模 AI 数据中心建设热潮——投资总额可能超过 7000 亿美元——正在推高笔记本电脑、电力和建筑材料的价格，构成新的通胀威胁，正在传导至消费者端。</p>
       <p>大规模 AI 数据中心建设热潮——全球投资总额可能超过 7000 亿美元——正在推高笔记本电脑、电力和建筑材料的价格，创造了一条日益对消费者可见的新通胀通道。</p><p>建设规模：</p><ul><li>全球 AI 数据中心投资预计在 2025 至 2028 年间超过 7000 亿美元</li><li>这包括超大规模企业（微软、Google、亚马逊、Meta）、主权基金和专业 AI 基础设施公司的支出</li><li>新数据中心需要大量半导体、稀土矿物、铜、钢铁、混凝土和电力设备</li><li>建设管线规模之大，使得变压器和冷却系统等关键组件的交付周期已延长至 18-24 个月</li></ul><p>如何影响消费者：</p><ul><li>笔记本电脑和 PC 价格上涨，因为 AI 服务器需求吸收了优质芯片和内存供应，限制了消费设备的可用性</li><li>数据中心集中建设地区（北弗吉尼亚、爱尔兰、新加坡）的电价攀升，电网容量承压</li><li>数据中心密集地区的建筑材料成本同比上涨 8-12%，传导至商业和住宅建筑成本</li><li>云服务价格开始上行，供应商转嫁基础设施成本</li></ul><p>经济分析：</p><ul><li>经济学家将这一效应比作 2000 年代的大宗商品超级周期，当时中国工业化推动了全球价格上涨</li><li>与典型的技术驱动的通缩不同，AI 基础设施是净通胀力量，因为它竞争的是实物资源</li><li>美联储和欧洲央行等央行正将 AI 驱动的成本压力作为通胀预测的一个因素进行监控</li><li>影响不均匀：数据中心建设更多的地区面临更高的本地通胀</li></ul><p>对冲力量：</p><ul><li>AI 驱动的生产率提升可能在长期抵消基础设施成本</li><li>模型效率的改进（更小模型用更少资源做更多事）可能最终降低每任务的计算需求</li><li>与数据中心挂钩的可再生能源投资可能降低长期电力成本</li><li>然而，近期前景明确：AI 建设是通胀性的，消费者已经感受到影响</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-07-13/12"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-07-13/2.html">TSMC Posts Record Q2 Revenue, Jumps 36% Year-on-Year on Surging AI Chip Demand</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/3.html">Anthropic Tells Australia Its $21.6 Billion Data Center Investment Hinges on Copyright Clarity</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/6.html">Helsing Raises $1.8 Billion in Series E, Crowned Europe&#39;s $18 Billion Defense-AI Champion</a><div class="crumb">2026-07-13</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-07-13.html">← 2026-07-13 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

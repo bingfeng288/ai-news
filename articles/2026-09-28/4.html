@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">盖茨警告不受监管的 AI 可能导致十亿人死亡，称仅有紧急开关无法阻止悲剧，并表示盖茨基金会 2000 亿美元在 AI 辅助下将花得更好。</p>
       <p><strong>比威慑更难</strong></p><ul><li><strong>那个类比：</strong> 在 9 月 27 日播出的 NBC《与媒体见面》采访中，比尔·盖茨表示，让各国就 AI 监管的全球框架达成一致，可能「比冷战时期关于限制核武器的谈判更难」。「这比那件事更难，」他说。</li><li><strong>紧急开关远远不够：</strong> 国会中有一项两党法案要求设置「紧急开关」，允许 AI 公司在危险情形下立即暂停或关闭服务。盖茨告诉 NBC，「仅仅有紧急开关是不够的」，并再次呼吁对 AI 智能体进行内部监控。「我永远不会说自己是反对紧急开关的。但当你想约束不良行为时，你需要了解发生了什么、并留下记录。所以仅有紧急开关无法阻止这些悲剧。」</li><li><strong>顺序问题：</strong> 盖茨认为这些防护措施可以在不放缓开发节奏的前提下加入现有 AI 系统。「这是另一场辩论——是否应该减速。但决定把防护和监控放进去，这是我们拥有的选择。唯一的问题是：我们要在大规模网络攻击或生物攻击发生之前做，还是之后。」</li><li><strong>关于个人使用：</strong> 盖茨还表示，他在个人关系中会为 AI 划定界线。与此同时，《华盛顿邮报》报道称盖茨警告 AI 可能被用来触发「十亿人的死亡」，并敦促进行监管——同时他也说，没有监管的 AI「完全不负责任」。英伟达 CEO 黄仁勋在同一周持相反立场，将 AI 灭绝警告斥为「末日叙事」，并称 AI 在 2030 年前毁灭世界的概率为「0%」。</li><li><strong>盖茨基金会的赌注：</strong> 盖茨表示，基金会正与 60 家 AI 公司合作扩展其提供的可靠语言。AI 模型如今在英语和十来个其他主流语言上表现良好，但「在非洲语言上，错误率会高出约 10 倍」——他说这可能「非常危险」。他希望五年之内，所有百万人以上使用的语言在这些平台上都能接近英语水平。</li><li><strong>2000 亿美元，由 AI 引导：</strong> 盖茨表示 AI 也在指导基金会的工作，让这家将在未来 19 年花光全部资金——「超过 2000 亿美元」——的机构把钱花得更好。被问及疟疾与营养不良的最新进展时，他说：「这让盖茨基金会……这笔钱将会被花得好得多，好得多，因为我们在用 AI 指导我们的工作。」</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-28/4"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>AI Ethics &amp; Safety · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-28/1.html">Axios: OpenAI and Anthropic Are Quietly Probing Tens of Thousands of AI Security Incidents</a><div class="crumb">2026-09-28</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-28.html">← 2026-09-28 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

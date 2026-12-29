@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">慕尼黑国防科技初创公司 Helsing 以 180 亿美元估值完成 18 亿美元 E 轮融资，创下欧洲 AI 国防领域迄今最大投资之一。</p>
       <p>慕尼黑国防科技初创公司 Helsing 以 180 亿美元估值完成 18 亿美元 E 轮融资，创下欧洲 AI 国防领域迄今最大的投资之一，巩固了其作为欧洲大陆国防 AI 领导者的地位。</p><p>融资详情：</p><ul><li>18 亿美元 E 轮融资，投后估值 180 亿美元</li><li>由 General Catalyst 和 Lightspeed Venture Partners 领投，主权财富基金参投</li><li>自 2021 年成立以来总融资现已超过 35 亿美元</li><li>本轮估值约为 2025 年底 D 轮 50 亿美元估值的 4 倍</li></ul><p>Helsing 做什么：</p><ul><li>为国防系统构建 AI 驱动的软件，包括实时战场态势感知、自主无人机协同和威胁检测</li><li>部署于多个北约国家，包括德国、英国和北欧国家</li><li>核心产品包括战斗机 AI 传感器融合和自主海军系统</li><li>公司强调&quot;人在环中&quot;设计和北约互操作性</li></ul><p>国防 AI 热潮原因：</p><ul><li>自 2025 年以来欧洲北约成员国大幅增加国防支出，AI 系统是重中之重</li><li>乌克兰战争展示了 AI 赋能无人机和战场情报的决定性作用</li><li>各国政府更倾向于从本土或盟友国防科技公司采购，而非依赖美国或中国供应商</li><li>随着 ESG 框架演化，此前对国防科技持谨慎态度的风投已接纳该领域</li></ul><p>竞争格局：</p><ul><li>Anduril（美国）以约 280 亿美元估值仍为全球最大国防科技初创公司</li><li>Shield AI（美国）和 Palantir（美国）是 Helsing 在 AI 国防软件方面的主要竞争对手</li><li>泰雷兹和 BAE 系统等欧洲国防巨头也在大力投资 AI，但缺乏初创公司的敏捷性</li><li>Helsing 180 亿美元的估值使其市值超过多家公开上市的欧洲国防承包商</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-07-13/6"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-07-13/2.html">TSMC Posts Record Q2 Revenue, Jumps 36% Year-on-Year on Surging AI Chip Demand</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/3.html">Anthropic Tells Australia Its $21.6 Billion Data Center Investment Hinges on Copyright Clarity</a><div class="crumb">2026-07-13</div></li><li><a href="https://news.one-person-testing.top/articles/2026-07-13/7.html">Cursor Launches &#39;Sand&#39; AI Agent for Office Workers as SpaceX&#39;s $60B Acquisition Looms</a><div class="crumb">2026-07-13</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-07-13.html">← 2026-07-13 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

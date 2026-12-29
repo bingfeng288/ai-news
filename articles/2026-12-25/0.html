@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">新模型在 OSWorld 2.1 上较上一代提升 6.8 个百分点至 74.9%，公测反馈显示提速 25%、总 Token 消耗减少逾 30%，API 定价维持输入每百万 0.5 元、输出每百万 2 元。</p>
       <p><strong>发布与定位：</strong> 2026 年 12 月 24 日，腾讯混元正式发布并开源 Hy4.1 flash，主打高频生产力任务。距离 11 月 16 日 Hy4 flash 发布刚过一个多月。腾讯表示，本次进一步扩大后训练规模，重点改进日常工作、前端编程与电脑操作能力，同时保持 API 定价不变：输入每百万 Tokens 0.5 元、输出每百万 Tokens 2 元、命中缓存每百万 Tokens 0.02 元。</p><p><strong>电脑操作与速度：</strong> 在自动电脑操作基准 OSWorld 2.1 上，Hy4.1 flash 任务成功率达到 74.9%，较 Hy4 flash 的 68.1% 提升 6.8 个百分点。腾讯称该模型擅长网页操作、表单填写与文件整理，自动电脑操作能力已在 WorkBuddy 正式上线。数千人参与的公测中，自愿反馈案例显示新版本相比 Hy4 flash 提速 25%，总 Token 消耗减少 30% 以上。训练侧将 WorkBuddy Harness 引入强化学习，并扩充覆盖典型日常工作场景的数据，在 PPT 编辑、Word 文档处理和表格处理上较上一代显著提升。</p><p><strong>前端与生态接入：</strong> 腾讯称其「许愿式」前端编程能力大幅超越 Hy4 flash，在 SVG、2D 动画、Code2Img 和视觉设计等任务上超过 Hy4。据媒体披露的评测，WorkBuddy 场景下综合得分较 Hy4 flash 提升 6.64 分、任务通过率达 95.24%；与 DeepSeek V4.1 Flash（1214 版本）相比，在综合效果接近的情况下平均任务耗时降低约 23%、单任务成本降低约 83%。目前该模型已接入 WorkBuddy（限免至 2027 年 1 月 31 日）、元宝、ima、企业微信智能助理大圆、QQ、Marvis、腾讯新闻等产品，API 同步上线腾讯云 TokenHub、OpenRouter、OpenCode、Hermes Agent；vLLM 与 SGLang 已完成适配，Fireworks AI、硅基流动等国内外推理平台将陆续上线。</p><p><strong>边界与口径：</strong> 腾讯同时说明，模型在跨应用协作与精细化专业任务上仍有进步空间，更适合高频、链路较短且有一定容错的任务。上述成绩来自官方披露的基准与自愿公测反馈，尚无独立第三方复现。腾讯表示 flash 系列计划每两三周迭代一次。相关信息经腾讯官方、羊城晚报、凤凰网科技与 IT 之家等多方报道交叉印证。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-25/0"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Large Language Models · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-12-25/10.html">Microsoft Admits Most Front-End Code of Windows 11&#39;s Rebuilt Photos Gallery Was Written by AI Agents</a><div class="crumb">2026-12-25</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-25.html">← 2026-12-25 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

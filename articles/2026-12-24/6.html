@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">The Information 估算 OpenAI 2027 年需支付至少 900 亿美元算力费用、2028 年升至 1200 亿至 1600 亿美元；CFO 称持有 1300 亿美元现金，但 11 月年化营收约 500 亿美元与 9 月基本持平。</p>
       <p><strong>估算来源：</strong> 2026 年 12 月 23 日，科技媒体 The Information 根据公开合约、OpenAI 过往财务预测及知情人士消息估算，OpenAI 2027 年至少需要支付 900 亿美元算力费用，2028 年将进一步升至 1200 亿至 1600 亿美元。实际支出仍取决于算力设施的交付与部署进度。这一数字处于公司此前规划的截至 2030 年约 7500 亿美元算力总支出框架内。</p><p><strong>主要合约：</strong> 报道拆解了多项已公开承诺：微软涉及额外 2500 亿美元 Azure 云服务采购，须于 2032 年或之前履行，未来数年每年料涉及至少数百亿美元；甲骨文 3000 亿美元算力合约预计 2027 年 6 月开始收费，当年约 250 亿美元，2028 年约 500 亿美元，2029 至 2031 年每年约 600 亿美元。《华尔街日报》另援引标普全球评级估计，OpenAI 约占甲骨文订单储备的一半。</p><p><strong>现金与营收对照：</strong> 首席财务官萨拉·弗莱尔本月初透露公司持有约 1300 亿美元现金，短期尚无资金耗尽风险。但据媒体汇总的预测，OpenAI 2026 年现金消耗约 450 亿美元，较此前 250 亿美元的预估高出约八成；2027 年预计再消耗 400 亿美元。营收方面，2026 年预计 350 亿美元、2027 年目标 1050 亿美元，意味着一年内需增至三倍；而《华尔街日报》报道称，截至 11 月的两个月内，年化营收一直徘徊在 500 亿美元附近，与 9 月基本持平。仅 2027 年 900 亿美元算力支出就相当于当年预计营收的近 86%——这是规模对照，不能直接推算利润率或净现金消耗，因其他开支及付款与会计处理同样影响结果。</p><p><strong>上市与融资阻力：</strong> OpenAI 今年 6 月证实已向 SEC 秘密提交 S-1 注册声明草案，近期报道指向 2027 年上半年可能上市，但时间、估值与发行规模尚未敲定。公司自 10 月起寻求以 1.25 万亿美元估值融资 200 亿美元，11 月完成首轮约 110 亿美元交割，部分既有投资者选择不参与；路透社还报道，银行对其扩大 52 亿美元未使用信贷额度存在阻力。营收增速放缓与到期算力付款叠加，使上市融资时间表承压。</p><p><strong>口径说明：</strong> 上述 2027 与 2028 年付款数字为 The Information 基于公开合约与预测的媒体估算，并非审计财报，OpenAI 未就具体金额公开置评。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-24/6"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-24.html">← 2026-12-24 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

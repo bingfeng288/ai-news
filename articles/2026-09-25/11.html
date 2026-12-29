@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">这款平头哥加速器宣称性能是 5 月前代产品的三倍，配备 216GB 内存，计划 2027 年一季度商用，并配套一条 10 万亿参数 Qwen 路线图。</p>
       <p><strong>造出出口管制逼出来的那颗芯片</strong></p><ul><li><strong>芯片本身：</strong> 2026 年 9 月，在杭州云栖大会上，阿里云发布新一代 AI 芯片真武 V900，由旗下半导体公司平头哥研发。公司称其性能是 2026 年 5 月发布的前代真武 M890 的三倍，配备 216GB 内存，足以支撑参数达数万亿级的模型。CEO 吴泳铭称其为「中国当下最强的 AI 芯片」。该芯片计划 2027 年第一季度量产并商用，可支持多达 50 万颗芯片的超级集群。消息公布后，阿里巴巴股价上涨约 5%。</li><li><strong>路线图：</strong> 真武 V900 的内存容量并非孤立指标，而是与阿里通义千问（Qwen）模型路线图直接绑定。路线图中规划了一颗 10 万亿参数的 Qwen 模型，其单卡推理与训练对 HBM 容量提出极高要求，因此内存容量取代原始吞吐量成为核心参数。这意味着芯片设计先于模型落地，以 216GB 容量为未来超大模型预留空间，避免因显存不足而无法加载或切分过度。</li><li><strong>催生它的约束：</strong> 真武 V900 的存在很大程度上源于美国出口管制仍限制对华出口先进芯片。中国获取英伟达高端数据中心组件持续受限，先进部署的可用供应面临削减风险。据阿里云表述，这款国产加速器被明确地定位为中国对「英伟达缺位」的回应，目标是在无法稳定获得英伟达旗舰产品的情况下，提供可规模化部署的替代方案。</li><li><strong>供应链难题：</strong> 此次发布正值全球 HBM 短缺，而 V900 的核心卖点恰恰是 216GB 内存容量。HBM 供应紧张直接制约其量产节奏与集群部署规模，且主要产能掌握在 SK 海力士、三星、美光等非中国大陆厂商手中。这意味着 V900 能否按计划在 2027 年第一季度顺利量产，其硬约束可能不在阿里巴巴掌控之内，而取决于全球存储供应链的分配与地缘政治变量。</li><li><strong>信号意义：</strong> 真武 V900 并非单一部件发布，而是一次全栈式布局的信号：芯片、超级集群架构与前沿级模型路线图三者合一。阿里试图以「芯片—集群—模型」闭环，降低中国 AI 发展对美国硬件政策的长期依赖。若该路线图兑现，中国头部云厂商将首次在国产芯片上训练并部署 10 万亿参数级模型，其成败将检验出口管制倒逼下的自主替代能否从单点突破走向系统可用。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-25/11"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Infrastructure · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-25/3.html">Akamai Lands an $11.6 Billion, Seven-Year Anthropic Cloud Deal — and Hands Over a Stake</a><div class="crumb">2026-09-25</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-25/4.html">Oracle&#39;s Force Majeure Notice on a Stargate Data Center Rattles AI Infrastructure Financing</a><div class="crumb">2026-09-25</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-25.html">← 2026-09-25 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

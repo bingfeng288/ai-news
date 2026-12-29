@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">工业深科技占比从 12.8% 翻倍至 23.7%。最受关注的初创公司包括海底数据中心、把权重烧进硅片的芯片、1600 美元人形机器人与脑细胞计算。</p>
       <p><strong>科幻般的构想，克制的估值</strong></p><ul><li><strong>批次：</strong> Y Combinator 2026 夏季 Demo Day 于 2026 年 9 月 10 日举行，约 235 家公司，较上一批多出约 20%。据报道，工业深科技的占比从 12.8% 翻倍至 23.7%。值得注意的是，投资人评选出的九家最热门初创公司中，没有一家是 AI 应用公司。据 TechCrunch 对早期投资人的调研，这一批的想法「像科幻小说」，但估值比近期几批更为克制。</li><li><strong>能源与电力：</strong> 由麻省理工工程师创办的 Automarine（亦写作 Atomarine）计划把数据中心置于海上驳船，利用海水实现近乎免费的冷却，目标是 2028 年完成燃气动力试点，2032 年转向浮动核动力船舶。该公司声称通过意向书获得逾 40 亿美元的客户兴趣，被认为是本批估值最高的初创公司之一。</li><li><strong>芯片与网络：</strong> Dipole Labs 为 AI 数据中心构建光网络硬件，其光交换机让数据始终以光的形式传输，跳过「光—电—光」转换，从而降低能耗与发热。由帝国理工学院 AI 博士与牛津理论物理学家创办的 Lamb Labs 研发定制推理芯片——「模型处理单元」（MPU）——把 AI 模型权重直接硬编码进硅片，以消除内存带宽瓶颈。Parasma 则探索训练人类脑细胞进行计算，作为比现代 AI 硬件更节能的替代方案。</li><li><strong>机器人：</strong> Praxis AI 采集人们执行工作任务的真实视频与数据来训练机器人，据报道覆盖 150 多个环境。Nori 是面向家务（清洁、叠衣）的人形机器人，定价约 1600 美元，远低于约 2 万美元的 Neo 基准；发布六周即报告近 50 万美元销售额。Cosmic Robotics 打造用于重物搬运的自主机器人，已在美国用于安装太阳能板，截至 2027 年手握 2500 万美元合同。Waddle Labs 提供 API 层，让基于 LLM 的智能体生成并验证机器人控制代码，使机器人能接受自然语言指令。</li><li><strong>国防：</strong> Isengard Industries 部分由前澳大利亚陆军军官创办，目标是在盟国以远低于传统承包商成本的方式量产喷气动力打击与反无人机系统。该公司报告 1000 万美元收入，一位联合创始人此前曾把一家专注乌克兰的无人机初创公司做到 6000 万美元规模。</li><li><strong>保留意见：</strong> 转向硬科技带来与软件不同的风险轮廓——资本密集的支出、漫长的开发周期，以及能源、核能与国防领域的监管障碍。分析师提醒，许多公司自报的数据——包括合同、收入与意向书——缺乏独立核验，而关键考验将是从原型走向具备成本效益的量产。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-15/8"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>Business · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-09-15/0.html">Z.AI Raises About $5 Billion to Build a &#39;Fully Self-Training&#39; System — the Very Thing Amodei Just Asked the Industry to Slow</a><div class="crumb">2026-09-15</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-15/3.html">Dreamforce Opens With Salesforce Betting Its Pricing Model on Agents</a><div class="crumb">2026-09-15</div></li><li><a href="https://news.one-person-testing.top/articles/2026-09-15/7.html">Suno Launches v6, Its First Model Family Trained on Licensed Music</a><div class="crumb">2026-09-15</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-15.html">← 2026-09-15 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">国际音乐出版商联合会称，在被接触的数十个国家中，澳大利亚似乎是唯一考虑放宽版权法的国家，并指责 AI 公司试图「让盗窃合法化」。</p>
       <p><strong>澳大利亚成了例外</strong></p><ul><li><strong>核心指控：</strong> 国际音乐出版商联合会（ICMP）声称，生成式 AI 模型已在未获授权、未付报酬的情况下，被用于训练包含 Kylie Minogue、Nick Cave 等澳大利亚知名音乐人作品的数据集。ICMP 是全球音乐版权领域的最高行业机构，代表 Sony、Warner、Universal 三大唱片公司及六大洲数千家独立出版商。该机构强调这一指控基于其自身调查与行业监测，目前尚无法院判决或监管裁定予以确认。</li><li><strong>游说攻防：</strong> ICMP 警告称，在其接触的数十个被 AI 公司游说放宽版权限制的国家中，澳大利亚似乎是唯一一个正在认真考虑让步的司法辖区。ICMP 总干事 John Phelan 对《卫报》澳大利亚版表示，AI 公司正在要求政策制定者「把盗窃合法化」（legitimise larceny），并试图以投资为筹码施压——「他们正试图胁迫澳大利亚政策制定者接受『你不这么做，我们就不投资』的逻辑」。</li><li><strong>政府立场：</strong> 澳大利亚政府内部呈现明显张力。总理 Anthony Albanese 今年 7 月曾公开表示，如果艺术家不能保留对作品是否被用于 AI 训练以及获得多少报酬的控制权，那将是「盗窃」行为。与此同时，澳大利亚已拒绝 OpenAI 与 Anthropic 提出的在模型训练中绕过版权法的请求，要求两家公司必须先与澳大利亚权利人协商授权协议。但据 ICMP 透露，这些公司仍在持续施压，试图推动政府改变这一立场。</li><li><strong>为何是澳大利亚：</strong> 澳大利亚之所以成为试验场，与其市场结构直接相关。它是一个中等规模的英语市场，拥有运转良好的版权制度，同时 AI 政策辩论活跃。AI 公司若在此获得让步，将在与美、英、欧等更大市场的谈判中援引为先例；反之，若澳大利亚拒绝放宽，将显著增强其他地区权利人的谈判地位。这种不对称性正是出版商选择在单一司法辖区投入重兵、而非等待全球性解决方案的原因。</li><li><strong>先例意义：</strong> 这场争端处于全球训练数据诉讼浪潮的关键节点。出版商与艺术家已在多个司法辖区并行推进索赔，而澳大利亚的裁决可能成为对「现行法律是否已涵盖未经授权的版权作品训练」这一问题的早期权威回答。ICMP 的立场是：依据澳大利亚现行法律，未经与每一位权利人达成许可的训练使用「可能被认定为非法」，因此行业的诉求是执行现有法律，而非推动立法新增权利。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-10-19/6"></div>
   </article>
   <section class="related" aria-label="Related articles"><h2>AI Ethics &amp; Safety · More</h2><ul><li><a href="https://news.one-person-testing.top/articles/2026-10-19/7.html">Investigation Finds Signs of AI Writing in Michelin Guide Restaurant Descriptions</a><div class="crumb">2026-10-19</div></li></ul></section>
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-10-19.html">← 2026-10-19 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

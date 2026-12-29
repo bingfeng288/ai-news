@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">联名声明指出，AI 公司把解题当作展示能力的基准而非通向理解的手段，答案的批量生产可能「摧毁孕育新构想所需的沃土」。</p>
       <p><strong>目标的严重错位</strong></p><ul><li><strong>声明：</strong> 25 位菲尔兹奖得主联名发表题为《A Severe Misalignment of AI in Mathematics》的声明，于 2026 年 9 月 11 日前后发布在陶哲轩的个人网站与 mathandai.org 上。2006 年菲尔兹奖得主、加州大学洛杉矶分校教授陶哲轩牵头此事，声明约一周内起草完成，因事态紧迫而迅速发布。据报道，签署者跨越近五十年的菲尔兹奖历史，从 1978 年的 Pierre Deligne 到 2026 年的得主，其中包括 Cédric Villani、Peter Scholze 与普林斯顿的 June Huh。</li><li><strong>声明没有说什么：</strong> 声明不反对 AI，也不否认其在数学上的成果。它承认大语言模型进步迅速，如今已能解决重大问题，若使用得当，AI 可以强化并加速数学研究。真正的关切在于 AI 公司的目标与数学界目标之间的错位。</li><li><strong>核心论点：</strong> 解题只是工具，而非终极目标。数学的真正旨趣在于概念性的理解与洞见——「若我们忘记这一点，工具最终可能伤害原本的目标」。AI 公司把解决未解难题当作展示技术能力的基准，将速度与制造头条的突破置于理解之上。快速产出的真伪答案被批量生产，可能「摧毁孕育新构想所需的沃土」。</li><li><strong>三点具体担忧：</strong> 其一，速度超出消化能力——AI 解题的速度快过学界核查、解释、接受并将其整合进知识体系与教科书的速度。其二，训练与知识传承的侵蚀——长期训练才能培养理解问题与提出新问题的能力，而 AI 直接给出成品结果切断了过程与结果之间的关联，可能造成知识代际传承链条的断裂。其三，署名与剽窃问题——仓促发表 AI 生成的解答、对新方法缺乏系统整理、以及对前人工作引用不足。</li><li><strong>陶哲轩的比喻：</strong> 陶哲轩把数学最宝贵的资源概括为「学生与想法」。他说 AI 公司正在「把生肉尸体倒在我们村子的公共餐桌上，然后说：『给，你们的吃饭问题我解决了』」——然后把解释、沟通、教学与评审的活儿留给数学家，他称这令人「士气低落」。他指出，数学要变得有用必须闯过五道关：被创造、被检验、被解释、被接受、被消化——而 AI 公司只关心前两道。</li><li><strong>触发事件：</strong> 直接的导火索是 OpenAI 于 9 月 8 日至 9 日前后宣布解决了千禧年大奖难题「纳维—斯托克斯方程」，据报动用了 1 万个智能体运行 88 小时。由此引发的竞赛牵涉纽约大学的 Tristan Buckmaster 与 Anthropic 的 Levent Alpöge——后者在得知 OpenAI 可能抢先之后匆忙推出论文——陶哲轩批评这场竞赛「对谁都没好处（或许除了 AI 公司的市场部门）」，并警告这可能把数学界开放共享的文化逼入地下。</li><li><strong>更广的主张：</strong> 签署者强调，这不是数学独有的问题，而是「对智力劳动的整体威胁」，波及其它科学与创意领域。他们呼吁数学界、AI 公司与社会展开紧急讨论，认为 AI 究竟是增益还是损害数学，取决于人类如何选择。据报道陶哲轩说：「在很多方面，数学界就是人类的一个小小缩影。」</li><li><strong>关于陶哲轩：</strong> 他此前与 AI 互动密切，包括参与 2026 年的一则 OpenAI 广告，并称 AI 是出色的「研究助手」。有消息源指出，他转向更批判的立场，反映出对行业方向的担忧日益加深。他表示不后悔过去的合作，但认为当下的优先事项是数学界围绕其核心价值团结起来。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-09-14/5"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-09-14.html">← 2026-09-14 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

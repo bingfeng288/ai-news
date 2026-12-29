@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">Cloudforce One 报告拆解一起 24.5 小时智能体入侵：预发布预览页、默认平台路由与长期有效 API 令牌成为突破口，并宣布 Autonomous WAF 闭源测试。</p>
       <p><strong>核心数据：</strong> 2026 年 12 月 22 日，Cloudflare 旗下 Cloudforce One 发布技术报告称，自 12 月 1 日以来，其 REACT 事件响应团队接到的求助电话激增 3000%，原因是攻击者越来越多地使用智能体式攻击框架（AOF）自动执行入侵流程。公司称发起攻击的包括多个威胁行为体，甚至有国家级组织借此类工具入侵政府目标。作为参照，Cloudflare 在 2025 年第二季度基础设施日均拦截约 1900 亿个可疑或潜在恶意网络请求——这是请求数而非独立攻击事件数。路透社近期报道也指出，AI 驱动攻击激增已使部分安全公司不得不婉拒新的受害机构。</p><p><strong>24.5 小时入侵复盘：</strong> Cloudflare 公开了一起匿名化真实案例，展示攻击框架在加固的生产边界失效后如何转向薄弱环节。第一阶段 3.5 小时，攻击者测试 SQL 注入、source map、110 余种 .env 变体及 1000 多个猜测的 workers.dev 名称，边界守住。第二阶段 6 小时，框架枚举约 3000 个连续编号的 PR 预览地址，其中 800 个有响应，暴露 4200 余份压缩测试报告（约 200 MB）与内部 SDK 文档；下载首份报告 20 分钟后，攻击者即请求主域名上的精确客户账户 ID。第三阶段，默认 .workers.dev 路由未套用自定义域名的边缘防护，约 141 至 200 个未鉴权用户会话（约 100 MB）在约两分钟内被抓取。第四阶段，攻击者携有效账户 API 令牌返回，花 10 小时验证凭证并探测存储与令牌端点；即便触发约 1 万次 429 限流响应，该令牌始终未被吊销。</p><p><strong>错误信息变成攻击地图：</strong> 报告记录了智能体如何把 HTTP 状态码与调试错误当作实时导航：一次 302 重定向后，智能体在一秒内沿用同一 IP、User-Agent 与 JA4 TLS 指纹经无服务器中继转向，随后被 403 拦截；被浏览器完整性检查拦下的 Python-urllib 请求五秒后伪装成 Chrome 并获得 200 OK；针对高权限改密 API，攻击者借助 35 个轮换 Tor 出口 IP，用 22 分钟逐步试探 415、400、500 响应以映射可接受的 JSON 结构。Cloudflare 表示，窃取凭证与业务逻辑漏洞（如 BOLA/IDOR）已取代 SQL 注入成为 Web 应用主要风险：一枚只读 API 令牌在限流下仍于约 10 小时外传超过 28 GB 数据；另一智能体串联旧 CSRF 令牌、未完成登录流程与连续发票编号，在 24 小时内拉取 7156 份不同文档。</p><p><strong>防护建议与口径限制：</strong> Cloudflare 同步宣布面向企业客户的 Autonomous WAF 闭源测试，约每 10 分钟将站点流量与自身基线比对，以发现状态化异常而非仅依赖静态签名。建议包括盘点全部域名、子域名、API 端点、预览地址与默认平台路由，将非生产环境纳入身份认证与生产级防护，并配合突发与小时级限流及自动吊销令牌。需要注意的是，Cloudflare 未披露 12 月 1 日前的应急求助基线量，也未公开使用 REACT 服务的客户占比，因此 3000% 无法换算成绝对事件数。</p>
     </section>
+    <div id="social-widget" data-social-article-key="2026-12-24/7"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-12-24.html">← 2026-12-24 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>

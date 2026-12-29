@@ -71,6 +71,43 @@ gtag('js', new Date());
     .static-theme-toggle { position:fixed; right:20px; bottom:20px; z-index:99; width:42px; height:42px; border-radius:50%; border:1px solid var(--gold); background:var(--navy); color:var(--gold); font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.2); }
     @media (max-width:600px) { h1{font-size:25px;} main.wrap{padding:20px 16px 44px;} }
     [hidden] { display:none !important; }
+    .hidden { display:none !important; }
+    .social-auth-hint { margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .social-auth-hint a { font-weight:700; }
+    .social-bar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:32px 0 20px; padding:12px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+    .social-action { display:inline-flex; align-items:center; gap:8px; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--body); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+    .social-action:hover, .social-action.active { border-color:var(--gold); color:var(--gold-hover); background:rgba(184,137,46,.1); }
+    .social-count { font-family:var(--mono); font-size:12px; color:var(--muted); }
+    .social-share-wrap { position:relative; }
+    .social-share-menu { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:196px; padding:8px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:2px; }
+    .social-share-title { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:6px 10px; }
+    .social-share-menu button, .social-share-menu a { display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:0; border-radius:6px; background:transparent; color:var(--body); font:inherit; font-size:13px; text-align:left; text-decoration:none; cursor:pointer; }
+    .social-share-menu button:hover, .social-share-menu a:hover { background:var(--surface); color:var(--gold-hover); }
+    .social-feedback { margin-left:auto; font-size:12px; color:var(--gold-hover); }
+    .social-comments { margin:28px 0; padding:24px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+    .social-comments-title { display:flex; align-items:center; gap:8px; font-family:var(--display); font-size:20px; color:var(--navy); margin:0 0 16px; }
+    [data-theme="dark"] .social-comments-title { color:var(--text); }
+    .social-comments-title svg { color:var(--gold); }
+    .social-comments-count { font-family:var(--mono); font-size:12px; color:var(--muted); background:var(--surface); border-radius:999px; padding:2px 9px; }
+    .social-notice { margin-bottom:12px; padding:8px 12px; border-left:3px solid var(--gold); background:rgba(184,137,46,.12); color:var(--body); font-size:12px; border-radius:6px; }
+    .social-form { margin-bottom:24px; }
+    .social-input { width:100%; min-height:92px; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--body); font:inherit; font-size:14px; line-height:1.6; resize:vertical; }
+    .social-input:focus { outline:0; border-color:var(--gold); }
+    .social-form-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .social-submit { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 16px; border:1px solid var(--gold); border-radius:6px; background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .social-submit:disabled { opacity:.5; cursor:not-allowed; }
+    .social-comment-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .social-comment { display:flex; gap:12px; align-items:flex-start; }
+    .social-avatar { flex:none; width:34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold); display:grid; place-items:center; font-family:var(--mono); font-weight:700; font-size:13px; }
+    .social-comment-body { flex:1; min-width:0; }
+    .social-comment-head { display:flex; align-items:center; gap:8px; }
+    .social-author { font-weight:700; font-size:13px; color:var(--body); }
+    .social-time { font-family:var(--mono); font-size:11px; color:var(--muted); }
+    .social-delete { margin-left:auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:pointer; }
+    .social-delete:hover { color:#b8423e; background:var(--surface); }
+    .social-comment-text { margin:4px 0 0; color:var(--body); font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+    .social-empty { padding:16px; text-align:center; font-size:13px; color:var(--muted); background:var(--surface); border-radius:6px; }
+    @media (max-width:600px) { .social-comments{padding:16px;} .social-share-menu{left:0;right:auto;} .social-feedback{width:100%;margin-left:0;} }
   </style>
 </head>
 <body>
@@ -97,11 +134,16 @@ gtag('js', new Date());
       <p class="lead">该模型在 DeepSWE v1.1 上取得 77%，高于 9 月的 74.2%；同期开放搜索 API，每 1,000 次请求 75 美分，11 月 1 日前经 Harness、Claude Code 与 Codex 调用免费。</p>
       <p><strong>一次小更新，一扇更大的门</strong></p><ul><li><strong>发布内容：</strong> DeepSeek 于 2026 年 10 月 17 日周六下午晚些时候发布了 DeepSeek-V4.1-Flash-1017，并通过 X 平台的一系列帖子称该更新「基准表现更强、任务完成更快、输出比上一版更短」。其 Hugging Face 模型卡将此次发布称为一次「小更新」，称其「减少了任务执行时间和输出长度」；DeepSeek 未说明具体幅度。距离该公司 9 月 10 日发布原版 V4.1-Flash 刚过五周多一点，后者是新架构家族中最小的模型。权重以 MIT 许可证发布在 Hugging Face 上，模型已在 DeepSeek 的网页端和移动端应用中上线。API 用户通过现有的 deepseek-flash 模型 ID 访问，价格不变，更新日志建议使用 Harness 0.2.1-rc.1 或更高版本。该模型原生支持图像，上下文窗口最高可达 100 万 token。</li><li><strong>基准表现：</strong> DeepSeek 自测显示，该更新在 DeepSWE v1.1 软件工程测试上完成了 77% 的任务，高于 9 月版本的 74.2%；同一张表中 Anthropic 的 Claude Opus 5 为 74%。但 DeepSeek 公布的 11 项基准中有 7 项仍由 Anthropic 的模型领先，Humanity&#39;s Last Exam 上的差距接近 14 个百分点。需要明确的是，这些都是该公司自行公布的结果，并非独立评测。</li><li><strong>面向智能体调优：</strong> 此次更新主要针对智能体软件调优，包括 DeepSeek 自家的 DeepSeek Harness 工具，以及腾讯的两款产品——编码助手 CodeBuddy 和面向办公场景的桌面智能体 WorkBuddy。WorkBuddy 自 9 月 10 日模型发布起就已提供 V4.1-Flash。战略层面的解读是：DeepSeek 正在优化「每个已完成任务的成本」，而非纸面能力上限——当智能体长时间无人值守运行时，这才是真正重要的指标。</li><li><strong>搜索 API：</strong> 第二个发布是 DeepSeek 首次向外部开发者开放其自研搜索引擎，通过 Search API 每次查询最多返回 50 条排序后的网页结果，另有一个独立的 Fetch API 可将单个网页转换为 Markdown。两者均为每 1,000 次成功请求收费 0.75 美元，通过 DeepSeek Harness、Anthropic 的 Claude Code 或 OpenAI 的 Codex 发起的调用在 11 月 1 日前免费。这是 DeepSeek 首次向公众开放其专有搜索 API。</li><li><strong>背后的宕机事件：</strong> 这些发布紧随 10 月 15 日近五小时的 API 宕机之后，第一财经将其列为 DeepSeek 今年最严重的事故之一。该公司致歉，按用户此前一周的消费额度发放了积分补偿，并表示将消除系统中的单点依赖，以防同类故障再次发生。彭博社援引部分专家的分析称，算力短缺是原因之一。值得玩味的是：一家在推出更便宜推理和免费 API 访问的公司，几周前自己的容量刚刚耗尽。</li></ul>
     </section>
+    <div id="social-widget" data-social-article-key="2026-10-19/1"></div>
   </article>
   
   <p class="crumb"><a href="https://news.one-person-testing.top/archive/2026-10-19.html">← 2026-10-19 全部文章 / All articles</a> · <a href="https://news.one-person-testing.top/">返回首页 / Back to Home</a></p>
 </main>
 <footer><div class="wrap">© 2026 AI News · <a href="https://news.one-person-testing.top/llms.txt" style="color:var(--gold)">llms.txt</a> · <a href="https://news.one-person-testing.top/sitemap.xml" style="color:var(--gold)">sitemap.xml</a></div></footer>
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');if(l==='en'||l==='zh'){document.querySelectorAll('.lang-'+l).forEach(function(n){n.hidden=true;});}})();</script>
+<script src="https://news.one-person-testing.top/js/public-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="https://news.one-person-testing.top/js/i18n.js"></script>
+<script type="module" src="https://news.one-person-testing.top/js/modules/social-widget.js"></script>
 </body>
 </html>
