@@ -172,7 +172,14 @@ export function renderNewsletterSection() {
 
 export function openAuthModal(mode, { email } = {}) {
   authMode = ["login", "register", "reset", "update"].includes(mode) ? mode : "login";
-  if (typeof email === "string" && email) rememberedEmail = email.trim();
+  const resolvedEmail =
+    typeof email === "string"
+      ? email.trim()
+      : authMode === "update"
+        ? (window.currentUser?.email || "").trim()
+        : rememberedEmail;
+  // In update mode never carry over a previous account's address.
+  if (authMode === "update" || resolvedEmail) rememberedEmail = resolvedEmail;
   renderAuthModal();
   const modal = document.getElementById("auth-modal");
   if (modal) modal.style.display = "flex";
@@ -215,7 +222,21 @@ export function initAuthUI() {
   });
 
   // Opened automatically when Supabase completes a password-recovery callback.
-  window.__onPasswordRecovery = () => openAuthModal("update");
+  window.__onPasswordRecovery = (email) => {
+    openAuthModal("update", { email });
+    if (email || window.currentUser?.email) return;
+    // Bootstrap may still be loading the recovery session; fill as soon as it resolves.
+    window.supabaseClient?.auth?.getSession()
+      .then(({ data }) => {
+        const sessionEmail = data?.session?.user?.email;
+        const emailInput = getEl("auth-email");
+        if (sessionEmail && authMode === "update" && emailInput) {
+          rememberedEmail = sessionEmail.trim();
+          emailInput.value = rememberedEmail;
+        }
+      })
+      .catch(() => {});
+  };
 
   document.getElementById("auth-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();

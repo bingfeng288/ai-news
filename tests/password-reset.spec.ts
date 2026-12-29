@@ -139,13 +139,24 @@ test.describe("Password recovery", () => {
 
   test("PASSWORD_RECOVERY opens the set-new-password form", async ({ page }) => {
     await openLoginModal(page);
-    await page.evaluate(() => window.__onPasswordRecovery?.());
+    await page.evaluate(() => window.__onPasswordRecovery?.("reader@example.com"));
 
     await expect(page.locator("#auth-modal-title")).toHaveText("Set New Password");
     await expect(page.locator("#auth-password-label")).toHaveText("New Password");
     await expect(page.locator("#auth-confirm-field")).toBeVisible();
     await expect(page.locator("#auth-switch-row")).toBeHidden();
     await expect(page.locator("#auth-forgot-row")).toBeHidden();
+    await expect(page.locator("#auth-email")).toHaveValue("reader@example.com");
+    await expect(page.locator("#auth-email")).toHaveAttribute("readonly", "");
+  });
+
+  test("recovery session email is prefilled in the set-new-password form", async ({ page }) => {
+    await seedRecoverySession(page);
+    await openRecoveryModal(page);
+
+    await expect(page.locator("#auth-modal-title")).toHaveText("Set New Password");
+    await expect(page.locator("#auth-email")).toHaveValue("reader@example.com", { timeout: 15000 });
+    await expect(page.locator("#auth-email")).toHaveAttribute("readonly", "");
   });
 
   test("rejects short or mismatched new passwords before calling the API", async ({ page }) => {
@@ -248,6 +259,8 @@ test.describe("Password recovery", () => {
     );
 
     await expect(page.locator("#auth-modal-title")).toHaveText("Set New Password", { timeout: 10000 });
+    await expect(page.locator("#auth-email")).toHaveValue("reader@example.com");
+    await expect(page.locator("#auth-email")).toHaveAttribute("readonly", "");
     expect(page.url()).not.toContain("access_token");
     expect(page.url()).not.toContain("type=recovery");
   });

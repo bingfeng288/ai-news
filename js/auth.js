@@ -67,6 +67,25 @@ function isRecoveryCallbackUrl() {
     /[?&]code=/.test(window.location.search);
 }
 
+// Fallback: read the account email from the one-time recovery link's JWT payload
+// when the SDK has not materialized a session yet.
+function emailFromRecoveryUrl() {
+  try {
+    const url = new URL(window.location.href);
+    const direct = url.searchParams.get("email");
+    if (direct) return direct.trim();
+    const hashParams = new URLSearchParams(url.hash.replace(/^#/, ""));
+    const token = hashParams.get("access_token");
+    if (!token) return "";
+    let b64 = (token.split(".")[1] || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const payload = JSON.parse(atob(b64));
+    return typeof payload.email === "string" ? payload.email.trim() : "";
+  } catch (_e) {
+    return "";
+  }
+}
+
 function handlePasswordRecovery(session) {
   if (passwordRecoveryHandled) return;
   passwordRecoveryHandled = true;
@@ -74,8 +93,9 @@ function handlePasswordRecovery(session) {
     currentUser = session.user;
     syncAuthState();
   }
+  const email = session?.user?.email || currentUser?.email || emailFromRecoveryUrl();
   cleanRecoveryUrl();
-  window.__onPasswordRecovery?.();
+  window.__onPasswordRecovery?.(email);
 }
 
 async function initAuth() {
@@ -83,7 +103,11 @@ async function initAuth() {
 
   supabaseClient.auth.onAuthStateChange(async (event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-      if (session) await loadProfile();
+      if (session) {
+        currentUser = session.user;
+        syncAuthState();
+        await loadProfile();
+      }
       handlePasswordRecovery(session);
     } else if (event === "SIGNED_IN" && session) {
       currentUser = session.user;
