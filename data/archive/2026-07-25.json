@@ -19,7 +19,7 @@
   "articles": [
     {
       "id": 1,
-      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a761230?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
       "category": "business",
       "date": "2026-07-25",
       "publishedAt": "2026-07-26T08:44:12+08:00",
@@ -36,7 +36,7 @@
     },
     {
       "id": 2,
-      "image": "https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&h=400&fit=crop",
       "category": "ethics",
       "date": "2026-07-25",
       "publishedAt": "2026-07-26T08:44:12+08:00",

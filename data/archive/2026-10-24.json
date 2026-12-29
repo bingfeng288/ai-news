@@ -36,7 +36,7 @@
     },
     {
       "id": 2,
-      "image": "https://images.unsplash.com/photo-1460454414544-c46e4fa0a3b8?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
       "category": "business",
       "date": "2026-10-24",
       "publishedAt": "2026-10-24T08:02:48+08:00",
@@ -70,7 +70,7 @@
     },
     {
       "id": 4,
-      "image": "https://images.unsplash.com/photo-1478166130743-945880741273?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
       "category": "cv",
       "date": "2026-10-24",
       "publishedAt": "2026-10-24T08:02:48+08:00",
@@ -138,7 +138,7 @@
     },
     {
       "id": 8,
-      "image": "https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&h=400&fit=crop",
       "category": "robotics",
       "date": "2026-10-24",
       "publishedAt": "2026-10-24T08:02:48+08:00",

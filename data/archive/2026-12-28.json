@@ -19,7 +19,7 @@
   "articles": [
     {
       "id": 1,
-      "image": "https://images.unsplash.com/photo-1591488320449-011228d68264?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
       "category": "business",
       "publishedAt": "2026-12-28T07:32:52+08:00",
       "date": "2026-12-28",

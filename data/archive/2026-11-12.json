@@ -19,7 +19,7 @@
   "articles": [
     {
       "id": 1,
-      "image": "https://images.unsplash.com/photo-1460454414544-c46e4fa0a3b8?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
       "category": "policy",
       "date": "2026-11-12",
       "publishedAt": "2026-11-12T22:30:48+08:00",
@@ -36,7 +36,7 @@
     },
     {
       "id": 2,
-      "image": "https://images.unsplash.com/photo-1478166130743-945880741273?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
       "category": "business",
       "date": "2026-11-12",
       "publishedAt": "2026-11-12T22:30:48+08:00",
@@ -104,7 +104,7 @@
     },
     {
       "id": 6,
-      "image": "https://images.unsplash.com/photo-1497925921958-8a62f3d1a50d?w=600&h=400&fit=crop",
+      "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop",
       "category": "robotics",
       "date": "2026-11-12",
       "publishedAt": "2026-11-12T22:30:48+08:00",

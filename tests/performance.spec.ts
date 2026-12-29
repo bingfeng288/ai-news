@@ -60,6 +60,19 @@ test.describe("Performance & Data Loading", () => {
   });
 
   test("should have no console errors on page load", async ({ page }) => {
+    // Cloudflare Web Analytics only authorises the production origin. On the
+    // local test server its beacon fails CORS preflight and logs console noise
+    // unrelated to application code, so stub the analytics endpoints here.
+    await page.route("**/*cloudflareinsights.com/**", (route) =>
+      route.request().url().endsWith(".js")
+        ? route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "",
+          })
+        : route.fulfill({ status: 204, body: "" })
+    );
+
     const errors: string[] = [];
     page.on("console", (msg) => {
       if (msg.type() === "error") {
