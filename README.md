@@ -78,7 +78,7 @@ ai-news/
 ├── supabase/
 │   └── social.sql       # 评论/点赞/转发建表、RLS 与统计 RPC / social schema & RLS
 ├── api/                 # Vercel serverless（邮件订阅、简报）/ serverless functions
-├── tests/               # Playwright 端到端测试（13 spec / 105 用例 × 3 设备）/ E2E tests
+├── tests/               # Playwright 端到端测试（14 spec / 108 用例 × 3 设备）/ E2E tests
 ├── unit/                # Vitest 单元测试（解析、生成、监控）/ unit tests (Vitest)
 ├── testing/             # Python pytest 套件（UI / API / 性能 + 用例文档）/ pytest suite
 ├── scripts/
@@ -135,9 +135,9 @@ Add `https://news.one-person-testing.top/**` (and `http://localhost:3456/**` for
 
 ## 测试 / Testing
 
-端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性、性能、社交互动（评论 / 点赞 / 转发）与找回密码等 **13 个 spec 文件、105 个用例**，并在 3 种设备上执行：
+端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性、性能、社交互动（评论 / 点赞 / 转发）、找回密码与 i18n 缓存安全等 **14 个 spec 文件、108 个用例**，并在 3 种设备上执行：
 
-E2E tests use Playwright across **13 spec files / 105 cases**, executed on 3 device projects:
+E2E tests use Playwright across **14 spec files / 108 cases**, executed on 3 device projects:
 
 - `chromium` — 桌面 Chrome / Desktop Chrome
 - `mobile-chrome` — Pixel 5 移动端 / Mobile
@@ -229,6 +229,8 @@ SPA 的 SEO 根因是爬虫拿到的初始 HTML 没有文章正文。为此所�
 | `llms.txt` | GEO 入口：站点说明、分类、近 15 期链接与引用指引 |
 | `llms-full.txt` | GEO 全量索引：全部文章双语标题与摘要 |
 | `og-default.svg` | 社交分享默认图（深蓝+金） |
+
+本地 JS 资源统一带内容指纹 `?v=<8位>`（`scripts/lib/asset-version.mjs`）。任何 `js/` 改动会同时刷新首页与全部静态页的脚本 URL，避免浏览器 4 小时强缓存导致新旧 JS 混用（例如新弹窗配旧词典、界面裸露 `auth.xxx` 原始键）；`t()` 同时对缺键做跨语言回退。
 
 ```bash
 npm run build:site   # 生成/刷新全部静态产物（幂等）

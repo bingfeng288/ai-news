@@ -2,6 +2,7 @@
 // Pure functions: produce deterministic HTML/XML/TXT from news editions.
 
 import { escapeHtml, buildContentHtml, estimateReadTime, localized } from "../../js/utils.js";
+import { versionAssetUrl } from "./asset-version.mjs";
 
 export const DEFAULT_SITE_URL = "https://news.one-person-testing.top";
 
@@ -166,7 +167,7 @@ ${scriptsHtml}
 }
 
 /** Full standalone article page (bilingual, indexable, with NewsArticle + BreadcrumbList JSON-LD). */
-export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [], analyticsHtml = "", baiduVerification = "" } = {}) {
+export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related = [], analyticsHtml = "", baiduVerification = "", assetVersion = "" } = {}) {
   const en = localized(article, "en");
   const zh = localized(article, "zh");
   const canonical = articleUrl(article, siteUrl);
@@ -260,10 +261,10 @@ export function renderArticlePage(article, { siteUrl = DEFAULT_SITE_URL, related
     analyticsHtml,
     extraCss: SOCIAL_STATIC_CSS,
     scriptsHtml: [
-      `<script src="${escapeHtml(siteUrl)}/js/public-config.js"></script>`,
+      `<script src="${escapeHtml(versionAssetUrl(`${siteUrl}/js/public-config.js`, assetVersion))}"></script>`,
       `<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>`,
-      `<script src="${escapeHtml(siteUrl)}/js/i18n.js"></script>`,
-      `<script type="module" src="${escapeHtml(siteUrl)}/js/modules/social-widget.js"></script>`,
+      `<script src="${escapeHtml(versionAssetUrl(`${siteUrl}/js/i18n.js`, assetVersion))}"></script>`,
+      `<script type="module" src="${escapeHtml(versionAssetUrl(`${siteUrl}/js/modules/social-widget.js`, assetVersion))}"></script>`,
     ].join("\n"),
   });
 }

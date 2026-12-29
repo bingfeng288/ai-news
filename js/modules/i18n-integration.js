@@ -1,13 +1,25 @@
 // ===== i18n Integration =====
 import * as state from "./state.js";
 
-export function t(key) {
-  const keys = key.split(".");
-  let value = window.translations?.[state.currentLang];
-  for (const k of keys) {
+function lookup(key, lang) {
+  let value = window.translations?.[lang];
+  for (const k of key.split(".")) {
     value = value?.[k];
   }
-  return value || key;
+  return typeof value === "string" && value ? value : "";
+}
+
+export function t(key) {
+  // If the current-language dictionary is stale (CDN cache), fall back to the
+  // other language before ever exposing a raw "auth.xxx" key to the user.
+  const fallbackLang = state.currentLang === "zh" ? "en" : "zh";
+  return (
+    lookup(key, state.currentLang) ||
+    lookup(key, fallbackLang) ||
+    lookup(key, "en") ||
+    lookup(key, "zh") ||
+    key
+  );
 }
 
 export function updateContent() {

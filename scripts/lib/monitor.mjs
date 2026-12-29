@@ -39,7 +39,7 @@ export function evaluateHomepage(html, { expectedTitle, expectedDate = "", siteU
     { name: "hreflang en/zh", pass: /hreflang=["']en["']/i.test(text) && /hreflang=["']zh["']/i.test(text), detail: "bilingual alternates" },
     { name: "Open Graph", pass: /og:title/i.test(text) && /og:description/i.test(text), detail: "OG tags" },
     { name: "Baidu site verification", pass: /<meta[^>]+name=["']baidu-site-verification["'][^>]+content=["'][A-Za-z0-9_-]{8,64}["']/i.test(text), detail: "Baidu HTML tag" },
-    { name: "Social widget assets", pass: text.includes('src="js/public-config.js"') && text.includes('src="js/modules/social-widget.js"'), detail: "comments / likes / shares" },
+    { name: "Social widget assets", pass: /src="js\/public-config\.js(?:\?v=[a-f0-9]{8})?"/.test(text) && /src="js\/modules\/social-widget\.js(?:\?v=[a-f0-9]{8})?"/.test(text), detail: "comments / likes / shares" },
     { name: "JSON-LD valid", pass: ld.length > 0 && types.includes("WebSite") && types.includes("ItemList"), detail: `types=${types.join(",")}` },
     { name: "prerendered articles", pass: /href=["'][^"']*\/articles\/\d{4}-\d{2}-\d{2}\/\d+\.html/i.test(text), detail: "crawlable article links" },
   ];

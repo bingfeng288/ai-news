@@ -55,6 +55,7 @@ import {
   normalizeVerification,
   renderBaiduMeta,
 } from "./lib/baidu.mjs";
+import { computeAssetVersion, versionAssetUrl } from "./lib/asset-version.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -99,6 +100,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
   const analyticsHtml = [clarityHtml, gtmHtml, cloudflareHtml].filter(Boolean).join("\n");
   const baiduCode = normalizeVerification(baiduConfig.content);
   const baiduHtml = renderBaiduMeta({ content: baiduCode });
+  const assetVersion = computeAssetVersion(ROOT);
   const current = JSON.parse(readFileSync(join(ROOT, "data", "news.json"), "utf8"));
   const index = JSON.parse(readFileSync(join(ROOT, "data", "archive", "index.json"), "utf8"));
 
@@ -129,7 +131,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
       const related = edition.articles
         .filter((a) => a.category === article.category && a.id !== article.id)
         .slice(0, 3);
-      files.set(`articles/${article.date}/${article.id}.html`, renderArticlePage(article, { siteUrl, related, analyticsHtml, baiduVerification: baiduCode }));
+      files.set(`articles/${article.date}/${article.id}.html`, renderArticlePage(article, { siteUrl, related, analyticsHtml, baiduVerification: baiduCode, assetVersion }));
     }
   }
 
@@ -204,6 +206,10 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
   indexHtml = replaceNthBlock(indexHtml, GTM_START, GTM_END, gtmHtml ? `    ${gtmHtml}` : "") ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, CLOUDFLARE_START, CLOUDFLARE_END, cloudflareHtml ? `    ${cloudflareHtml}` : "") ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, BAIDU_START, BAIDU_END, baiduHtml ? `    ${baiduHtml}` : "") ?? indexHtml;
+  indexHtml = indexHtml.replace(
+    /(<script\b[^>]*\ssrc=")(js\/[^"?]+\.js)(")/g,
+    (_match, prefix, src, suffix) => `${prefix}${versionAssetUrl(src, assetVersion)}${suffix}`
+  );
   files.set("index.html", indexHtml);
 
   let changed = 0;
@@ -230,6 +236,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
     gtm: gtmConfig.containerId || "disabled",
     cloudflare: cloudflareConfig.token ? "enabled" : "disabled",
     baidu: baiduCode || "disabled",
+    assetVersion,
   };
 }
 
@@ -250,7 +257,7 @@ export function main(argv = process.argv.slice(2)) {
     if (summary.staleFiles.length) console.log(`[build-site] stale: ${summary.staleFiles.slice(0, 10).join(", ")}`);
     return summary;
   }
-  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity} gtm=${summary.gtm} cloudflare=${summary.cloudflare} baidu=${summary.baidu}`);
+  console.log(`[build-site] editions=${summary.editions} articlePages=${summary.articlePages} files=${summary.totalFiles} changed=${summary.changed} clarity=${summary.clarity} gtm=${summary.gtm} cloudflare=${summary.cloudflare} baidu=${summary.baidu} assets=${summary.assetVersion}`);
   return summary;
 }
 
