@@ -207,7 +207,7 @@ export function buildSite({ siteUrl = DEFAULT_SITE_URL, now = new Date(), checkO
   indexHtml = replaceNthBlock(indexHtml, CLOUDFLARE_START, CLOUDFLARE_END, cloudflareHtml ? `    ${cloudflareHtml}` : "") ?? indexHtml;
   indexHtml = replaceNthBlock(indexHtml, BAIDU_START, BAIDU_END, baiduHtml ? `    ${baiduHtml}` : "") ?? indexHtml;
   indexHtml = indexHtml.replace(
-    /(<script\b[^>]*\ssrc=")(js\/[^"?]+\.js)(")/g,
+    /(<script\b[^>]*\ssrc=")(js\/[^"?]+\.js)(?:\?[^"]*)?(")/g,
     (_match, prefix, src, suffix) => `${prefix}${versionAssetUrl(src, assetVersion)}${suffix}`
   );
   files.set("index.html", indexHtml);

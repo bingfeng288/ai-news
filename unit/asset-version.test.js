@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { computeAssetVersion, versionAssetUrl } from "../scripts/lib/asset-version.mjs";
 import { renderArticlePage } from "../scripts/lib/site-gen.mjs";
 import { buildSite } from "../scripts/build-site.mjs";
@@ -58,5 +58,15 @@ describe("asset version stamping", () => {
     const b = buildSite({ checkOnly: true });
     expect(a.assetVersion).toMatch(/^[a-f0-9]{8}$/);
     expect(a.assetVersion).toBe(b.assetVersion);
+  });
+
+  it("refreshes existing version stamps in index.html after js changes", () => {
+    const { assetVersion } = buildSite({ checkOnly: true });
+    const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+    const srcs = [...html.matchAll(/<script\b[^>]*\ssrc="(js\/[^"]+\.js[^"]*)"/g)].map((m) => m[1]);
+    expect(srcs.length).toBeGreaterThanOrEqual(5);
+    for (const src of srcs) {
+      expect(src).toContain(`?v=${assetVersion}`);
+    }
   });
 });
