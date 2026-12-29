@@ -75,7 +75,8 @@ const renderCommentItem = (c) => {
   const t = formatCommentTime(c.created_at);
   const when = t.key ? st(t.key, { n: t.count }) : t.absolute;
   const mine = Boolean(window.currentUser && window.currentUser.id === c.user_id);
-  const identity = c.author_email || c.user_id || "";
+  // user_id is enforced by RLS and never exposes an email address.
+  const identity = c.user_id || "";
   return `
     <li class="social-comment" data-comment-id="${escapeHtml(c.id)}">
       <div class="social-avatar" aria-hidden="true">${escapeHtml(maskAuthor(identity).slice(0, 1).toUpperCase())}</div>
@@ -227,7 +228,7 @@ async function loadSocial(key) {
       window.currentUser
         ? client.from("article_likes").select("article_key").eq("article_key", key).eq("user_id", window.currentUser.id).maybeSingle()
         : Promise.resolve({ data: null, error: null }),
-      client.from("comments").select("id,article_key,user_id,body,author_email,created_at").eq("article_key", key).order("created_at", { ascending: false }).limit(100),
+      client.from("comments").select("id,article_key,user_id,body,created_at").eq("article_key", key).order("created_at", { ascending: false }).limit(100),
     ]);
     if (likeRes.error) throw likeRes.error;
     if (commentRes.error) throw commentRes.error;

@@ -29,7 +29,6 @@ test.describe("Social features: comments, likes and shares", () => {
               article_key: "2026-12-29/0",
               user_id: "22222222-2222-4222-8222-222222222222",
               body: "Great coverage of embodied AI <script>alert(1)</script>",
-              author_email: "marsclaw@qq.com",
               created_at: "2026-12-29T10:00:00Z",
             },
           ]),
@@ -41,14 +40,22 @@ test.describe("Social features: comments, likes and shares", () => {
   });
 
   test("renders social bar, counts and escaped comments on detail page", async ({ page }) => {
+    const commentQueries: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("/rest/v1/comments?")) commentQueries.push(r.url());
+    });
     await openArticle(page);
     await expect(page.locator('.social-bar [data-social-count="likes"]').first()).toHaveText("3");
     await expect(page.locator('.social-bar [data-social-count="shares"]').first()).toHaveText("2");
     await expect(page.locator("#social-comment-list .social-comment")).toHaveCount(1);
-    await expect(page.locator(".social-author")).toHaveText("ma***");
+    await expect(page.locator(".social-author")).toHaveText("22***");
     await expect(page.locator(".social-author")).not.toContainText("@");
     await expect(page.locator(".social-comment-text")).toContainText("<script>alert(1)</script>");
+    await expect(page.locator("#social-notice")).toBeHidden();
     expect(await page.locator("#social-comment-list script").count()).toBe(0);
+    // Regression: comments.author_email does not exist in supabase/social.sql (PostgreSQL 42703).
+    expect(commentQueries.length).toBeGreaterThan(0);
+    for (const url of commentQueries) expect(url).not.toContain("author_email");
   });
 
   test("share menu exposes channels and does not break hash routing", async ({ page }) => {

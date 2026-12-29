@@ -133,6 +133,27 @@ describe("social configuration contracts", () => {
     }
   });
 
+  it("only selects and inserts columns that exist in public.comments", () => {
+    const sql = readFileSync(resolve(process.cwd(), "supabase/social.sql"), "utf8");
+    const block = sql.match(/create table if not exists public\.comments \(([\s\S]*?)\n\);/)?.[1] || "";
+    const columns = new Set([...block.matchAll(/^ {2}([a-z_]+)\s+/gm)].map((m) => m[1]));
+    expect([...columns]).toEqual(["id", "article_key", "user_id", "body", "language", "created_at"]);
+
+    const widget = readFileSync(resolve(process.cwd(), "js/modules/social-widget.js"), "utf8");
+    const selects = [...widget.matchAll(/\.from\("comments"\)\.select\("([^"]+)"\)/g)].map((m) =>
+      m[1].split(",").map((f) => f.trim())
+    );
+    expect(selects.length).toBeGreaterThan(0);
+    for (const fields of selects) {
+      for (const field of fields) expect(columns.has(field)).toBe(true);
+    }
+
+    const insertBlock = widget.match(/\.from\("comments"\)\.insert\(\{([\s\S]*?)\n {2}\}\)/)?.[1] || "";
+    const insertKeys = [...insertBlock.matchAll(/^\s{4}([a-z_]+):/gm)].map((m) => m[1]);
+    expect(insertKeys.length).toBeGreaterThan(0);
+    for (const key of insertKeys) expect(columns.has(key)).toBe(true);
+  });
+
   it("ships a public client config without a service_role key", () => {
     const src = readFileSync(resolve(process.cwd(), "js/public-config.js"), "utf8");
     expect(src).toContain("window.__PUBLIC_CONFIG__");
