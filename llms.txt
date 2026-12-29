@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-29
-Total editions: 94
+Latest edition: 2026-12-30
+Total editions: 95
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-29.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-30.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 94 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 95 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2026-12-30](https://news.one-person-testing.top/archive/2026-12-30.html): 11 articles
+  - Google Confirms Theft of Gemini 4 Model Code in Christmas-Eve Cloud Breach → https://news.one-person-testing.top/articles/2026-12-30/0.html
+  - Ant Robotics Unit Lingbo Raises 6 Billion Yuan in Series A for Embodied Foundation Models → https://news.one-person-testing.top/articles/2026-12-30/1.html
+  - China's Public Security Ministry Warns of AI-Driven Attacks on Bank-Enterprise Direct-Link Payment Ports → https://news.one-person-testing.top/articles/2026-12-30/2.html
 - [2026-12-29](https://news.one-person-testing.top/archive/2026-12-29.html): 11 articles
   - Tencent Hunyuan Unveils Hypa: Reusing Coding-Agent Harnesses Lifts Robot Task Success from 34.0% to 64.7% → https://news.one-person-testing.top/articles/2026-12-29/0.html
   - Origin Robotics Opens 5B Embodied Model DM1-Flash, Reporting 62.92% Zero-Shot Real-Robot Success → https://news.one-person-testing.top/articles/2026-12-29/1.html
@@ -84,10 +88,6 @@ License: MIT
   - Google Opens Gemini Agent Globally and Gives AI Coworkers Their Own Inboxes → https://news.one-person-testing.top/articles/2026-12-10/0.html
   - EU Names AWS and Azure First Cloud Gatekeepers Under the Digital Markets Act → https://news.one-person-testing.top/articles/2026-12-10/1.html
   - New York Times Sues Musk AI Unit Over Grok Training Data → https://news.one-person-testing.top/articles/2026-12-10/2.html
-- [2026-12-09](https://news.one-person-testing.top/archive/2026-12-09.html): 11 articles
-  - Google Launches Nano Banana 3: Image Model Splits Scenes Into Editable Layers → https://news.one-person-testing.top/articles/2026-12-09/0.html
-  - Anthropic Bars All Users From Using Claude to Break Cryptography → https://news.one-person-testing.top/articles/2026-12-09/1.html
-  - DeepSeek Ships First Multimodal Model in V4 Family Under MIT License → https://news.one-person-testing.top/articles/2026-12-09/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.

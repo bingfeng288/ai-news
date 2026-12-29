@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 94
+Editions: 95
+
+## 2026-12-30 — https://news.one-person-testing.top/archive/2026-12-30.html
+
+### Google Confirms Theft of Gemini 4 Model Code in Christmas-Eve Cloud Breach
+URL: https://news.one-person-testing.top/articles/2026-12-30/0.html
+Date: 2026-12-30T07:35:03+08:00 | Category: AI Ethics & Safety
+EN: An attacker using an employee-credential flaw copied code for Gemini 4 Hydrogen and Carbon from an isolated test environment; Alphabet filed an 8-K, and Google has not said whether model weights were taken.
+ZH: 谷歌确认圣诞节期间两款 Gemini 4 模型代码被窃取，权重是否外泄仍未说明 — 攻击者利用涉及员工凭证的漏洞进入独立云测试环境，取得 Gemini 4 Hydrogen 与 Carbon 相关版本代码副本；Alphabet 向 SEC 提交 8-K，谷歌未披露是否涉及模型权重。
+
+### Ant Robotics Unit Lingbo Raises 6 Billion Yuan in Series A for Embodied Foundation Models
+URL: https://news.one-person-testing.top/articles/2026-12-30/1.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Business
+EN: More than 20 industrial and financial investors joined the round, the second-largest single financing in China's embodied AI sector, while no post-money valuation was disclosed.
+ZH: 蚂蚁灵波完成 60 亿元 A 轮融资，加码具身原生基础模型与场景交付 — 20 余家产业及财务投资机构参投，资金用于具身原生基础模型研发和商业化落地；经济参考报称这是国内具身智能行业单笔融资第二高，未公布投后估值。
+
+### China's Public Security Ministry Warns of AI-Driven Attacks on Bank-Enterprise Direct-Link Payment Ports
+URL: https://news.one-person-testing.top/articles/2026-12-30/2.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Policy & Regulation
+EN: The Criminal Investigation Bureau says hackers used AI to scan OA and ERP systems, forge payment instructions and steal corporate funds, and issued a seven-point checklist plus incident-response steps.
+ZH: 公安部刑侦局提示银企直联遭 AI 攻击：多家支付机构端口被入侵，已有企业资金被盗 — 黑客借助 AI 批量扫描企业 OA、ERP 系统并伪造付款指令；公安机关公布七项防范措施与异常划款应急处置流程，要求保留完整日志、切勿关机重启。
+
+### Ant Group Open-Sources LLaDA3.0-Live, a 7.9B Full-Duplex Chinese-English Voice Model
+URL: https://news.one-person-testing.top/articles/2026-12-30/3.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Large Language Models
+EN: Weights and Apache 2.0 inference code are public with a 0.60s interruption stop and 94.3 conversational dynamics score, but the weight license is unstated and benchmarks are vendor-reported.
+ZH: 蚂蚁 inclusionAI 开源全双工语音模型 LLaDA3.0-Live：打断后 600 毫秒停、支持边听边说边委派 — 7.9B MoE（激活 1.3B）权重与 Apache 2.0 推理代码发布，官方称对话动态 94.3 分、任务委派 53.0%；权重许可未明且成绩均为厂商自测。
+
+### Sand.ai Open-Sources MAGI-2, a 482B-Native Audio-Video Generation Model
+URL: https://news.one-person-testing.top/articles/2026-12-30/4.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Computer Vision
+EN: Base weights and PyTorch inference code are now public; the MoE model activates about 27–28B parameters per token and outputs 540p/720p video with synchronized sound.
+ZH: Sand.ai 正式开源 MAGI-2 视频生成模型：482B 原生音画同出，权重约 965GB — 开放基础模型权重与纯 PyTorch/FlashAttention 推理代码，支持 540p/720p 有声视频；vLLM、SGLang 及多家国产芯片厂商启动 Day 0 适配，部署门槛仍高。
+
+### Reuters: Google's 2027 AI Chip Output May Match Nvidia as Meta Agrees to Lease Crux TPU Capacity
+URL: https://news.one-person-testing.top/articles/2026-12-30/5.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Infrastructure
+EN: Two unnamed sources say Google's foundry output will roughly equal Nvidia's next year and Meta has agreed to rent most of joint venture Crux AI's 2027 TPU capacity; none of the companies confirmed the reports.
+ZH: 路透：谷歌 2027 年 AI 芯片产量预计与英伟达大致持平，Meta 拟租用 Crux AI 多数 TPU 算力 — 两名知情人士称谷歌明年在台积电等代工厂的产量将追平英伟达，另一知情人士称 Meta 已同意租下谷歌与黑石合资公司 2027 年大部分 TPU 算力；相关公司均未证实。
+
+### Five Frontier AI Chiefs Agree to Testify Together Before US House Committee on February 9
+URL: https://news.one-person-testing.top/articles/2026-12-30/6.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Policy & Regulation
+EN: Incoming Energy and Commerce chair Frank Pallone says Musk, Altman, Amodei, Pichai and Zuckerberg will appear voluntarily as Democrats prepare enforceable AI safety rules.
+ZH: 美国五大 AI 企业 CEO 同意 2 月 9 日首次同台出席众议院 AI 安全听证会 — 帕隆宣布马斯克、奥尔特曼、阿莫代伊、皮查伊、扎克伯格自愿作证、无需传票；民主党重掌两院后将 AI 监管列为优先事项，听证会尚未举行、相关法案亦未通过。
+
+### New York Times Publishes Leaked Remarks by Meta AI Chief Alexandr Wang; He Says They Were Taken Out of Context
+URL: https://news.one-person-testing.top/articles/2026-12-30/7.html
+Date: 2026-12-30T07:35:03+08:00 | Category: AI Ethics & Safety
+EN: A recording from a private founder gathering quotes Wang saying AI will outperform humans at earning money and building companies; he later told the Times he was asked to explore controversial scenarios.
+ZH: 纽约时报曝光 Meta 首席 AI 官闭门录音言论，亚历山大·王回应称遭断章取义 — 录音显示其称 AI 在赚钱和创办企业上终将超越人类、巨头可能掏空社会经济；本人称系受邀探讨争议性情景、言论被曲解，与扎克伯格公开立场形成反差。
+
+### FDA Schedules January 25 Panel Review of WRClear, an AI Seeking to Autonomously Sign Off Normal Mammograms
+URL: https://news.one-person-testing.top/articles/2026-12-30/8.html
+Date: 2026-12-30T07:35:03+08:00 | Category: AI in Healthcare
+EN: The Class III PMA application covers autonomous finalization of non-suspicious screening reports without radiologist review; the advisory vote is non-binding and no performance data accompany the notice.
+ZH: FDA 排期 2027 年 1 月 25 日审议 WRClear：AI 拟无需放射医师复核自主签发乳癌筛查正常报告 — 该软件走 Class III PMA 路径，拟对判定无可疑病灶的 2D 钼靶病例自主生成并定稿报告；专家组投票仅为咨询性质，联邦公报通知未披露性能数据。
+
+### Shared Predictive Brain Plus Local Action Experts Lifts Multi-Robot Manipulation to 86.8% on RoboFactory
+URL: https://news.one-person-testing.top/articles/2026-12-30/9.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Robotics
+EN: The ICLR 2027 paper separates team-level anticipation from per-robot control, reaching 86.8% on RoboFactory and 73.5% on RoboTwin 2.0 while allowing individual controllers to be swapped.
+ZH: 多机器人协作新框架：共享"预测脑"加本地动作专家，RoboFactory 平均成功率达 86.8% — arXiv:2612.45387 将团队级未来预测与单机动作生成解耦，在 RoboFactory 与 RoboTwin 2.0 上均超过集中式与分散式基线，且单个控制器可独立替换。
+
+### C2A-Kernel-Bench Tests 10 Coding Agents on 115 Real CUDA-to-Ascend Kernel Migrations
+URL: https://news.one-person-testing.top/articles/2026-12-30/10.html
+Date: 2026-12-30T07:35:03+08:00 | Category: Research
+EN: Top four agents pass 91–97% of tasks on physical Ascend 910B3 NPUs, but final speed varies widely; authors stress that a first correct port is only the starting line.
+ZH: C2A-Kernel-Bench：115 个真实算子测试编码智能体把 CUDA 迁移到昇腾，跑通只是起点 — 浙大与国科大团队在物理昇腾 910B3 上评测 10 个前沿模型：前四名通过率 91%–97%，但首版跑通后继续优化仍带来 2.41–4.05 倍提速，成绩为作者自报。
 
 ## 2026-12-29 — https://news.one-person-testing.top/archive/2026-12-29.html
 
