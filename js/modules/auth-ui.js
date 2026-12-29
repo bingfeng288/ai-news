@@ -221,6 +221,12 @@ export function initAuthUI() {
     openAuthModal("reset", { email });
   });
 
+  // Failed/expired Supabase recovery links should give users an actionable way to retry.
+  window.__onPasswordRecoveryError = (errorCode) => {
+    openAuthModal("reset");
+    setMessages(t(errorCode === "otp_expired" ? "auth.errorLinkExpired" : "auth.errorLinkInvalid"));
+  };
+
   // Opened automatically when Supabase completes a password-recovery callback.
   window.__onPasswordRecovery = (email) => {
     openAuthModal("update", { email });

@@ -47,7 +47,8 @@ function cleanRecoveryUrl() {
         changed = true;
       }
     }
-    if (/^(access_token|refresh_token|token_type|expires_in|type)=/.test(url.hash.replace(/^#/, ""))) {
+    const hashRaw = url.hash.replace(/^#/, "");
+    if (/^(access_token|refresh_token|token_type|expires_in|type|error|error_code|error_description)=/.test(hashRaw)) {
       url.hash = "";
       changed = true;
     }
@@ -56,6 +57,24 @@ function cleanRecoveryUrl() {
     }
   } catch (_e) {
     // Ignore malformed URLs.
+  }
+}
+
+// Supabase sends failed recovery links back with #error=access_denied&error_code=otp_expired...
+function authErrorFromUrl() {
+  try {
+    const url = new URL(window.location.href);
+    const hash = new URLSearchParams(url.hash.replace(/^#/, ""));
+    const query = url.searchParams;
+    const hasError = hash.has("error") || hash.has("error_code") ||
+      query.has("error_code") || (query.has("error") && query.has("error_description"));
+    if (!hasError) return null;
+    return {
+      code: hash.get("error_code") || query.get("error_code") || "",
+      description: hash.get("error_description") || query.get("error_description") || "",
+    };
+  } catch (_e) {
+    return null;
   }
 }
 
@@ -99,6 +118,11 @@ function handlePasswordRecovery(session) {
 }
 
 async function initAuth() {
+  const authError = authErrorFromUrl();
+  if (authError) {
+    cleanRecoveryUrl();
+    window.__onPasswordRecoveryError?.(authError.code);
+  }
   if (!supabaseClient) { updateAuthUI(); return; }
 
   supabaseClient.auth.onAuthStateChange(async (event, session) => {
@@ -106,9 +130,9 @@ async function initAuth() {
       if (session) {
         currentUser = session.user;
         syncAuthState();
-        await loadProfile();
       }
       handlePasswordRecovery(session);
+      if (session) await loadProfile();
     } else if (event === "SIGNED_IN" && session) {
       currentUser = session.user;
       await loadProfile();
@@ -127,13 +151,17 @@ async function initAuth() {
     session = result.data.session;
     if (session) {
       currentUser = session.user;
-      await loadProfile();
+      syncAuthState();
     }
   } catch (e) {
     console.warn("Supabase auth unavailable:", e.message);
   }
   if (pendingRecoverySession || isRecoveryCallbackUrl()) {
+    // Open the recovery form immediately; a slow profiles query must never block it.
     handlePasswordRecovery(pendingRecoverySession || session);
+    if (currentUser) await loadProfile();
+  } else if (session) {
+    await loadProfile();
   }
   updateAuthUI();
   window.__onAuthChanged?.();

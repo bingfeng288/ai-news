@@ -1,6 +1,11 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
 
 const AUTH_API = "**/pdocqxcnooowrymhvclb.supabase.co/auth/v1/**";
+const REST_API = "**/pdocqxcnooowrymhvclb.supabase.co/rest/v1/**";
+const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+const SUPABASE_UMD = path.resolve(__dirname, "../node_modules/@supabase/supabase-js/dist/umd/supabase.js");
 
 /** Seed a valid-format Supabase recovery session so updateUser() sends a real PUT. */
 async function seedRecoverySession(page: import("@playwright/test").Page) {
@@ -50,6 +55,24 @@ async function openLoginModal(page: import("@playwright/test").Page) {
 
 test.describe("Password recovery", () => {
   test.beforeEach(async ({ page }) => {
+    // These tests cover auth flows only; block unrelated external origins to avoid CDN stalls.
+    // Specific routes registered below take precedence over this catch-all.
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      if (url.startsWith("http://localhost:3456/") ||
+          url.includes("pdocqxcnooowrymhvclb.supabase.co") ||
+          url === SUPABASE_CDN) {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    // Serve the SDK from local node_modules so password recovery tests never depend on jsDelivr reachability.
+    await page.route(SUPABASE_CDN, (route) =>
+      route.fulfill({ status: 200, contentType: "application/javascript", body: fs.readFileSync(SUPABASE_UMD, "utf8") })
+    );
+    await page.route(REST_API, (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: "{}" })
+    );
     await page.route(AUTH_API, async (route) => {
       const url = route.request().url();
       if (url.includes("/recover")) {
@@ -263,5 +286,28 @@ test.describe("Password recovery", () => {
     await expect(page.locator("#auth-email")).toHaveAttribute("readonly", "");
     expect(page.url()).not.toContain("access_token");
     expect(page.url()).not.toContain("type=recovery");
+  });
+
+  test("expired recovery link opens reset modal with actionable error and cleans URL", async ({ page }) => {
+    await page.goto(
+      "/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired&sb="
+    );
+
+    await expect(page.locator("#auth-modal-title")).toHaveText("Reset Password", { timeout: 10000 });
+    await expect(page.locator("#auth-error")).toContainText("expired");
+    await expect(page.locator("#auth-email")).toBeEditable();
+    await expect(page.locator("#auth-submit-btn")).toHaveText("Send Reset Link");
+    expect(page.url()).not.toContain("otp_expired");
+    expect(page.url()).not.toContain("error=access_denied");
+  });
+
+  test("expired recovery link shows localized error in Chinese", async ({ page }) => {
+    await page.goto(
+      "/?lang=zh#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired&sb="
+    );
+
+    await expect(page.locator("#auth-modal-title")).toHaveText("重置密码", { timeout: 10000 });
+    await expect(page.locator("#auth-error")).toContainText("重置链接已过期");
+    await expect(page.locator("#auth-submit-btn")).toHaveText("发送重置链接");
   });
 });

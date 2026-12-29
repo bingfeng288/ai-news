@@ -84,8 +84,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   watchSystemTheme();
   initMobileMenu();
-  if (typeof window.initAuth === "function") window.initAuth();
+  // Register UI callbacks before auth bootstrap so recovery/error hooks are never missed.
   initAuthUI();
+  if (typeof window.initAuth === "function") window.initAuth();
 
   // Static article pages link back here with ?auth=login to enable comments/likes.
   const authParam = new URLSearchParams(window.location.search).get("auth");
