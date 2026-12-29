@@ -26,6 +26,22 @@ function setMessages(errorText = "", successText = "") {
   }
 }
 
+/** Map Supabase reset errors to an actionable message instead of login's "invalid credentials". */
+function resetErrorMessage(error) {
+  const raw = `${error?.message || ""} ${error?.error_description || ""} ${error?.error || ""} ${error?.code || ""}`.toLowerCase();
+  console.warn("Password reset request failed:", error?.status || "", error?.message || error?.error || "");
+  if (
+    error?.status === 429 ||
+    /rate.?limit|too many|only request this after|seconds|over_email_send/.test(raw)
+  ) {
+    return t("auth.errorRateLimited");
+  }
+  if (/invalid format|invalid email|valid email address/.test(raw)) {
+    return t("auth.errorInvalidEmail");
+  }
+  return t("auth.errorResetFailed");
+}
+
 function renderAuthModal({ preserveMessages = false } = {}) {
   const title = getEl("auth-modal-title");
   const submitBtn = getEl("auth-submit-btn");
@@ -256,7 +272,7 @@ export function initAuthUI() {
 
     if (authMode === "reset") {
       if (!email) {
-        setMessages(t("auth.errorInvalid"));
+        setMessages(t("auth.errorInvalidEmail"));
         return;
       }
       submitBtn.disabled = true;
@@ -264,8 +280,13 @@ export function initAuthUI() {
       const { error } = await window.requestPasswordReset(email);
       submitBtn.disabled = false;
       submitBtn.textContent = t("auth.resetAction");
-      // Always show the neutral message to avoid disclosing whether the email exists.
-      setMessages("", error ? t("auth.errorInvalid") : t("auth.resetSent"));
+      if (error) {
+        // Errors belong in the error element (red), never the success element (green).
+        setMessages(resetErrorMessage(error));
+      } else {
+        // Show the neutral message to avoid disclosing whether the email exists.
+        setMessages("", t("auth.resetSent"));
+      }
       return;
     }
 

@@ -310,4 +310,43 @@ test.describe("Password recovery", () => {
     await expect(page.locator("#auth-error")).toContainText("重置链接已过期");
     await expect(page.locator("#auth-submit-btn")).toHaveText("发送重置链接");
   });
+
+  test("rate-limited reset request shows an actionable error in the red error slot", async ({ page }) => {
+    await page.route("**/auth/v1/recover**", (route) =>
+      route.fulfill({
+        status: 429,
+        contentType: "application/json",
+        body: JSON.stringify({
+          error: "over_email_send_rate_limit",
+          error_description: "Email rate limit exceeded",
+        }),
+      })
+    );
+
+    await openLoginModal(page);
+    await page.locator("#auth-forgot-link").click();
+    await page.locator("#auth-email").fill("reader@example.com");
+    await page.locator("#auth-submit-btn").click();
+
+    await expect(page.locator("#auth-error")).toContainText("Too many reset requests");
+    await expect(page.locator("#auth-success")).toBeHidden();
+    await expect(page.locator("#auth-error")).not.toContainText("Invalid email or password");
+    await expect(page.locator("#auth-submit-btn")).toHaveText("Send Reset Link");
+  });
+
+  test("failed reset request shows a localized error in Chinese", async ({ page }) => {
+    await page.route("**/auth/v1/recover**", (route) =>
+      route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ msg: "Service unavailable" }) })
+    );
+
+    await page.goto("/?lang=zh");
+    await page.waitForSelector(".hero-card", { timeout: 10000 });
+    await page.locator("#auth-btn").click();
+    await page.locator("#auth-forgot-link").click();
+    await page.locator("#auth-email").fill("reader@example.com");
+    await page.locator("#auth-submit-btn").click();
+
+    await expect(page.locator("#auth-error")).toContainText("重置链接发送失败");
+    await expect(page.locator("#auth-success")).toBeHidden();
+  });
 });
