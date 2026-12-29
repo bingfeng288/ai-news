@@ -1,5 +1,5 @@
 /* global supabase, updateAuthUI */
-/* exported initAuth, signUp, signIn, signOut, toggleSubscription, updateEmailLanguage, currentUser, currentProfile */
+/* exported initAuth, signUp, signIn, requestPasswordReset, updatePassword, signOut, toggleSubscription, updateEmailLanguage, currentUser, currentProfile */
 // Supabase Auth Module
 const config = { ...(window.__PUBLIC_CONFIG__ || {}), ...(window.__APP_CONFIG__ || {}) };
 const SUPABASE_URL = config.SUPABASE_URL;
@@ -17,6 +17,16 @@ window.supabaseClient = supabaseClient;
 
 let currentUser = null;
 let currentProfile = null;
+let passwordRecoveryHandled = false;
+let pendingRecoverySession = null;
+
+// Supabase parses the recovery URL during createClient(), which can emit
+// PASSWORD_RECOVERY before initAuth() registers its listener. Capture it early.
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") pendingRecoverySession = session || pendingRecoverySession;
+  });
+}
 
 // Keep window.* mirrors in sync with the local state. auth-ui.js (a module)
 // reads window.currentUser / window.currentProfile, but primitives/objects are
@@ -26,24 +36,56 @@ function syncAuthState() {
   window.currentProfile = currentProfile;
 }
 
+// Remove one-time recovery tokens from the address bar after Supabase consumes them.
+function cleanRecoveryUrl() {
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of ["code", "type", "error", "error_code", "error_description", "auth"]) {
+      if (url.searchParams.has(key)) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (/^(access_token|refresh_token|token_type|expires_in|type)=/.test(url.hash.replace(/^#/, ""))) {
+      url.hash = "";
+      changed = true;
+    }
+    if (changed) {
+      history.replaceState("", document.title, url.pathname + url.search + url.hash);
+    }
+  } catch (_e) {
+    // Ignore malformed URLs.
+  }
+}
+
+function isRecoveryCallbackUrl() {
+  const href = window.location.href;
+  const hash = window.location.hash.replace(/^#/, "");
+  return /(?:^|[#?&])type=recovery(?:&|$)/.test(href) ||
+    /^(access_token|refresh_token)=/.test(hash) ||
+    /[?&]code=/.test(window.location.search);
+}
+
+function handlePasswordRecovery(session) {
+  if (passwordRecoveryHandled) return;
+  passwordRecoveryHandled = true;
+  if (session) {
+    currentUser = session.user;
+    syncAuthState();
+  }
+  cleanRecoveryUrl();
+  window.__onPasswordRecovery?.();
+}
+
 async function initAuth() {
   if (!supabaseClient) { updateAuthUI(); return; }
-  try {
-    const {
-      data: { session },
-    } = await supabaseClient.auth.getSession();
-    if (session) {
-      currentUser = session.user;
-      await loadProfile();
-    }
-  } catch (e) {
-    console.warn("Supabase auth unavailable:", e.message);
-  }
-  updateAuthUI();
-  window.__onAuthChanged?.();
 
   supabaseClient.auth.onAuthStateChange(async (event, session) => {
-    if (event === "SIGNED_IN" && session) {
+    if (event === "PASSWORD_RECOVERY") {
+      if (session) await loadProfile();
+      handlePasswordRecovery(session);
+    } else if (event === "SIGNED_IN" && session) {
       currentUser = session.user;
       await loadProfile();
     } else if (event === "SIGNED_OUT") {
@@ -54,6 +96,23 @@ async function initAuth() {
     updateAuthUI();
     window.__onAuthChanged?.();
   });
+
+  let session = null;
+  try {
+    const result = await supabaseClient.auth.getSession();
+    session = result.data.session;
+    if (session) {
+      currentUser = session.user;
+      await loadProfile();
+    }
+  } catch (e) {
+    console.warn("Supabase auth unavailable:", e.message);
+  }
+  if (pendingRecoverySession || isRecoveryCallbackUrl()) {
+    handlePasswordRecovery(pendingRecoverySession || session);
+  }
+  updateAuthUI();
+  window.__onAuthChanged?.();
 }
 
 async function loadProfile() {
@@ -82,6 +141,25 @@ async function signIn(email, password) {
     email,
     password,
   });
+  return { data, error };
+}
+
+async function requestPasswordReset(email) {
+  if (!supabaseClient) return { data: null, error: new Error("Auth unavailable") };
+  const redirectTo = `${window.location.origin}/`;
+  const { data, error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo,
+  });
+  return { data, error };
+}
+
+async function updatePassword(password) {
+  if (!supabaseClient) return { data: null, error: new Error("Auth unavailable") };
+  const { data, error } = await supabaseClient.auth.updateUser({ password });
+  if (!error && data?.user) {
+    currentUser = data.user;
+    syncAuthState();
+  }
   return { data, error };
 }
 
@@ -129,6 +207,8 @@ async function updateEmailLanguage(lang) {
 window.initAuth = initAuth;
 window.signUp = signUp;
 window.signIn = signIn;
+window.requestPasswordReset = requestPasswordReset;
+window.updatePassword = updatePassword;
 window.signOut = signOut;
 window.toggleSubscription = toggleSubscription;
 window.updateEmailLanguage = updateEmailLanguage;

@@ -3,6 +3,104 @@ import { t } from "./i18n-integration.js";
 import { escapeHtml } from "../utils.js";
 
 let authMode = "login";
+let rememberedEmail = "";
+
+function getEl(id) {
+  return document.getElementById(id);
+}
+
+function setVisible(el, visible) {
+  if (el) el.style.display = visible ? "" : "none";
+}
+
+function setMessages(errorText = "", successText = "") {
+  const errorEl = getEl("auth-error");
+  const successEl = getEl("auth-success");
+  if (errorEl) {
+    errorEl.textContent = errorText;
+    errorEl.style.display = errorText ? "block" : "none";
+  }
+  if (successEl) {
+    successEl.textContent = successText;
+    successEl.style.display = successText ? "block" : "none";
+  }
+}
+
+function renderAuthModal({ preserveMessages = false } = {}) {
+  const title = getEl("auth-modal-title");
+  const submitBtn = getEl("auth-submit-btn");
+  const switchText = getEl("auth-switch-text");
+  const switchLink = getEl("auth-switch-link");
+  const emailInput = getEl("auth-email");
+  const passwordInput = getEl("auth-password");
+  const confirmInput = getEl("auth-confirm-password");
+  const passwordLabel = getEl("auth-password-label");
+  const forgotLink = getEl("auth-forgot-link");
+  const hint = getEl("auth-hint");
+
+  if (!title || !submitBtn || !emailInput || !passwordInput) return;
+
+  const isLogin = authMode === "login";
+  const isRegister = authMode === "register";
+  const isReset = authMode === "reset";
+  const isUpdate = authMode === "update";
+
+  if (!preserveMessages) setMessages();
+  emailInput.value = rememberedEmail;
+  emailInput.readOnly = isUpdate;
+  passwordInput.value = "";
+  if (confirmInput) confirmInput.value = "";
+
+  setVisible(getEl("auth-password-field"), !isReset);
+  setVisible(getEl("auth-confirm-field"), isUpdate);
+  setVisible(getEl("auth-forgot-row"), isLogin);
+  setVisible(getEl("auth-switch-row"), !isUpdate);
+  setVisible(hint, isReset || isUpdate);
+
+  passwordInput.required = !isReset;
+  passwordInput.autocomplete = isUpdate ? "new-password" : "current-password";
+  passwordInput.minLength = 6;
+  if (confirmInput) {
+    confirmInput.required = isUpdate;
+    confirmInput.minLength = 6;
+  }
+
+  if (passwordLabel) {
+    const labelKey = isUpdate ? "auth.newPassword" : "auth.password";
+    passwordLabel.textContent = t(labelKey);
+    passwordLabel.setAttribute("data-i18n", labelKey);
+  }
+
+  if (hint) hint.textContent = isReset ? t("auth.resetHint") : isUpdate ? t("auth.updateHint") : "";
+  if (forgotLink) {
+    forgotLink.textContent = t("auth.forgotPassword");
+    forgotLink.setAttribute("data-i18n", "auth.forgotPassword");
+  }
+
+  if (isLogin) {
+    title.textContent = t("auth.loginTitle");
+    submitBtn.textContent = t("auth.loginAction");
+    submitBtn.disabled = false;
+    if (switchText) switchText.textContent = t("auth.noAccount");
+    if (switchLink) switchLink.textContent = t("auth.register");
+  } else if (isRegister) {
+    title.textContent = t("auth.registerTitle");
+    submitBtn.textContent = t("auth.registerAction");
+    submitBtn.disabled = false;
+    if (switchText) switchText.textContent = t("auth.hasAccount");
+    if (switchLink) switchLink.textContent = t("auth.login");
+  } else if (isReset) {
+    title.textContent = t("auth.resetTitle");
+    submitBtn.textContent = t("auth.resetAction");
+    submitBtn.disabled = false;
+    if (switchText) switchText.textContent = "";
+    if (switchLink) switchLink.textContent = t("auth.backToLogin");
+  } else {
+    title.textContent = t("auth.updateTitle");
+    submitBtn.textContent = t("auth.updateAction");
+    submitBtn.disabled = false;
+  }
+}
 
 export function updateAuthUI() {
   const authBtn = document.getElementById("auth-btn");
@@ -72,39 +170,25 @@ export function renderNewsletterSection() {
   }
 }
 
-export function openAuthModal(mode) {
-  authMode = mode;
+export function openAuthModal(mode, { email } = {}) {
+  authMode = ["login", "register", "reset", "update"].includes(mode) ? mode : "login";
+  if (typeof email === "string" && email) rememberedEmail = email.trim();
+  renderAuthModal();
   const modal = document.getElementById("auth-modal");
-  const title = document.getElementById("auth-modal-title");
-  const submitBtn = document.getElementById("auth-submit-btn");
-  const switchText = document.getElementById("auth-switch-text");
-  const switchLink = document.getElementById("auth-switch-link");
-  const errorEl = document.getElementById("auth-error");
-  const successEl = document.getElementById("auth-success");
-
-  errorEl.style.display = "none";
-  successEl.style.display = "none";
-  document.getElementById("auth-email").value = "";
-  document.getElementById("auth-password").value = "";
-
-  if (mode === "login") {
-    title.textContent = t("auth.loginTitle");
-    submitBtn.textContent = t("auth.loginAction");
-    switchText.textContent = t("auth.noAccount");
-    switchLink.textContent = t("auth.register");
-  } else {
-    title.textContent = t("auth.registerTitle");
-    submitBtn.textContent = t("auth.registerAction");
-    switchText.textContent = t("auth.hasAccount");
-    switchLink.textContent = t("auth.login");
-  }
-
-  modal.style.display = "flex";
-  document.getElementById("auth-email")?.focus();
+  if (modal) modal.style.display = "flex";
+  const focusTarget = authMode === "update" ? getEl("auth-password") : getEl("auth-email");
+  focusTarget?.focus();
 }
 
 export function closeAuthModal() {
-  document.getElementById("auth-modal").style.display = "none";
+  const modal = document.getElementById("auth-modal");
+  if (modal) modal.style.display = "none";
+}
+
+/** Refresh dynamic modal labels when the site language changes. */
+export function refreshAuthModalLabels() {
+  const modal = document.getElementById("auth-modal");
+  if (modal && modal.style.display !== "none") renderAuthModal({ preserveMessages: true });
 }
 
 export function initAuthUI() {
@@ -121,19 +205,67 @@ export function initAuthUI() {
   });
 
   document.getElementById("auth-switch-link")?.addEventListener("click", () => {
-    openAuthModal(authMode === "login" ? "register" : "login");
+    const next = authMode === "reset" ? "login" : authMode === "login" ? "register" : "login";
+    openAuthModal(next);
   });
+
+  document.getElementById("auth-forgot-link")?.addEventListener("click", () => {
+    const email = getEl("auth-email")?.value.trim() || "";
+    openAuthModal("reset", { email });
+  });
+
+  // Opened automatically when Supabase completes a password-recovery callback.
+  window.__onPasswordRecovery = () => openAuthModal("update");
 
   document.getElementById("auth-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("auth-email").value.trim();
-    const password = document.getElementById("auth-password").value;
-    const errorEl = document.getElementById("auth-error");
-    const successEl = document.getElementById("auth-success");
-    const submitBtn = document.getElementById("auth-submit-btn");
+    const email = getEl("auth-email").value.trim();
+    const password = getEl("auth-password").value;
+    const confirmPassword = getEl("auth-confirm-password")?.value || "";
+    const submitBtn = getEl("auth-submit-btn");
 
-    errorEl.style.display = "none";
-    successEl.style.display = "none";
+    if (email) rememberedEmail = email;
+    setMessages();
+
+    if (authMode === "reset") {
+      if (!email) {
+        setMessages(t("auth.errorInvalid"));
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("auth.resetSending");
+      const { error } = await window.requestPasswordReset(email);
+      submitBtn.disabled = false;
+      submitBtn.textContent = t("auth.resetAction");
+      // Always show the neutral message to avoid disclosing whether the email exists.
+      setMessages("", error ? t("auth.errorInvalid") : t("auth.resetSent"));
+      return;
+    }
+
+    if (authMode === "update") {
+      if (password.length < 6) {
+        setMessages(t("auth.errorPasswordShort"));
+        return;
+      }
+      if (password !== confirmPassword) {
+        setMessages(t("auth.errorPasswordMismatch"));
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("auth.updating");
+      const { error } = await window.updatePassword(password);
+      submitBtn.disabled = false;
+      submitBtn.textContent = t("auth.updateAction");
+      if (error) {
+        setMessages(error.message || t("auth.errorInvalid"));
+        return;
+      }
+      await window.signOut?.();
+      openAuthModal("login");
+      setMessages("", t("auth.passwordUpdated"));
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent =
       authMode === "login" ? t("auth.loggingIn") : t("auth.registering");
@@ -141,21 +273,20 @@ export function initAuthUI() {
     if (authMode === "login") {
       const { error } = await window.signIn(email, password);
       if (error) {
-        errorEl.textContent = t("auth.errorInvalid");
-        errorEl.style.display = "block";
+        setMessages(t("auth.errorInvalid"));
       } else {
         closeAuthModal();
       }
     } else {
       const { error } = await window.signUp(email, password);
       if (error) {
-        errorEl.textContent = error.message.includes("already registered")
-          ? t("auth.errorExists")
-          : error.message;
-        errorEl.style.display = "block";
+        setMessages(
+          error.message.includes("already registered")
+            ? t("auth.errorExists")
+            : error.message
+        );
       } else {
-        successEl.textContent = t("auth.checkEmail");
-        successEl.style.display = "block";
+        setMessages("", t("auth.checkEmail"));
       }
     }
 

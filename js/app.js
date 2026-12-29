@@ -4,7 +4,7 @@ import { toggleLanguage, updateLangButton, updateContent } from "./modules/i18n-
 import { renderHero, renderNewsGrid, renderCategories, renderDetailPage } from "./modules/views.js";
 import { loadNews } from "./modules/data.js";
 import { handleRoute } from "./modules/router.js";
-import { initAuthUI, renderNewsletterSection, openAuthModal } from "./modules/auth-ui.js";
+import { initAuthUI, renderNewsletterSection, openAuthModal, refreshAuthModalLabels } from "./modules/auth-ui.js";
 import {
   renderFilterToolbar,
   initFilterToolbar,
@@ -22,6 +22,7 @@ window.__rerenderCallback = () => {
   // renderNewsletterSection(), so [data-i18n] does not cover it.
   // Re-render it here or it keeps the previous language until reload.
   renderNewsletterSection();
+  refreshAuthModalLabels();
   renderFilterToolbar({ editions: getEditions() });
 
   if (state.newsData) {

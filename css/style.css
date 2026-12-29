@@ -1792,6 +1792,30 @@ input:focus-visible,
   transform: none;
 }
 
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.82rem;
+}
+
+.auth-forgot-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-forgot-row a:hover {
+  text-decoration: underline;
+}
+
+.auth-hint {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0 0 0.9rem;
+}
+
 .auth-switch {
   text-align: center;
   margin-top: 1.25rem;

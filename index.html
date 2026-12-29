@@ -208,15 +208,23 @@ gtag('js', new Date());
             <label for="auth-email" data-i18n="auth.email">Email</label>
             <input type="email" id="auth-email" required autocomplete="email" />
           </div>
-          <div class="auth-field">
-            <label for="auth-password" data-i18n="auth.password">Password</label>
+          <div class="auth-field" id="auth-password-field">
+            <label for="auth-password" id="auth-password-label" data-i18n="auth.password">Password</label>
             <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" />
           </div>
+          <div class="auth-field" id="auth-confirm-field" style="display: none;">
+            <label for="auth-confirm-password" data-i18n="auth.confirmPassword">Confirm New Password</label>
+            <input type="password" id="auth-confirm-password" minlength="6" autocomplete="new-password" />
+          </div>
+          <p class="auth-hint" id="auth-hint" style="display: none;"></p>
           <p class="auth-error" id="auth-error" style="display: none;"></p>
           <p class="auth-success" id="auth-success" style="display: none;"></p>
+          <div class="auth-forgot-row" id="auth-forgot-row">
+            <a href="javascript:void(0)" id="auth-forgot-link" data-i18n="auth.forgotPassword">Forgot password?</a>
+          </div>
           <button type="submit" class="auth-submit-btn" id="auth-submit-btn">Sign In</button>
         </form>
-        <p class="auth-switch">
+        <p class="auth-switch" id="auth-switch-row">
           <span id="auth-switch-text">Don't have an account?</span>
           <a href="javascript:void(0)" id="auth-switch-link">Register</a>
         </p>

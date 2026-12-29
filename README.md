@@ -18,7 +18,7 @@
 - 暗色 / 亮色主题切换 · Dark / light theme toggle
 - 新闻网格、分类筛选、文章详情、相关推荐 · News grid, category filter, detail view, related articles
 - 阅读历史（基于 hash 路由 + localStorage，上限 20 条）· Reading history via hash routing + localStorage (capped at 20)
-- Supabase 用户认证与订阅偏好 · Supabase auth and subscription preferences
+- Supabase 用户认证、订阅偏好与找回密码（邮件重置链接 → 设置新密码）· Supabase auth, subscription preferences and password recovery via email
 - Resend 邮件订阅与每日简报 · Email subscription and daily newsletter via Resend
 - 历史版本浏览 · Edition history browsing
 - 每日 7:30 自动化更新（RSS 采集 + 交叉核验 + 静态重建 + 推送 GitHub）· Daily 07:30 automated update with RSS crawling, verification and static rebuild
@@ -78,7 +78,7 @@ ai-news/
 ├── supabase/
 │   └── social.sql       # 评论/点赞/转发建表、RLS 与统计 RPC / social schema & RLS
 ├── api/                 # Vercel serverless（邮件订阅、简报）/ serverless functions
-├── tests/               # Playwright 端到端测试（12 spec / 97 用例 × 3 设备）/ E2E tests
+├── tests/               # Playwright 端到端测试（13 spec / 105 用例 × 3 设备）/ E2E tests
 ├── unit/                # Vitest 单元测试（解析、生成、监控）/ unit tests (Vitest)
 ├── testing/             # Python pytest 套件（UI / API / 性能 + 用例文档）/ pytest suite
 ├── scripts/
@@ -125,13 +125,19 @@ Run `supabase/social.sql` once in Supabase Dashboard → SQL Editor (idempotent)
 
 `js/public-config.js` contains only the Supabase URL and publishable/anon key (public by design, enforced by RLS); never store a server-side secret there. Local `js/config.js` takes precedence.
 
+### 找回密码重定向配置 / Password reset redirect URLs
+
+在 Supabase Dashboard → Authentication → URL Configuration → Redirect URLs 中添加 `https://news.one-person-testing.top/**`（本地开发可加 `http://localhost:3456/**`），否则重置密码邮件中的链接会被 Supabase 拒绝。登录弹窗点击「忘记密码？」发送重置邮件，用户点击邮件链接后自动打开「设置新密码」表单并清除地址栏中的一次性令牌。
+
+Add `https://news.one-person-testing.top/**` (and `http://localhost:3456/**` for local development) under Supabase Dashboard → Authentication → URL Configuration → Redirect URLs, otherwise links in password reset emails are rejected. The "Forgot password?" link sends a reset email; clicking the email link opens the "Set New Password" form automatically and strips one-time tokens from the URL.
+
 ---
 
 ## 测试 / Testing
 
-端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性、性能与社交互动（评论 / 点赞 / 转发）等 **12 个 spec 文件、97 个用例**，并在 3 种设备上执行：
+端到端测试基于 [Playwright](https://playwright.dev/)，覆盖首页、导航路由、i18n、主题、阅读历史、图片可用性、响应式、可访问性、性能、社交互动（评论 / 点赞 / 转发）与找回密码等 **13 个 spec 文件、105 个用例**，并在 3 种设备上执行：
 
-E2E tests use Playwright across **12 spec files / 97 cases**, executed on 3 device projects:
+E2E tests use Playwright across **13 spec files / 105 cases**, executed on 3 device projects:
 
 - `chromium` — 桌面 Chrome / Desktop Chrome
 - `mobile-chrome` — Pixel 5 移动端 / Mobile
