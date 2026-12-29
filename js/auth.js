@@ -125,17 +125,18 @@ async function initAuth() {
   }
   if (!supabaseClient) { updateAuthUI(); return; }
 
-  supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
       if (session) {
         currentUser = session.user;
         syncAuthState();
       }
       handlePasswordRecovery(session);
-      if (session) await loadProfile();
+      if (session) loadProfileQuietly();
     } else if (event === "SIGNED_IN" && session) {
       currentUser = session.user;
-      await loadProfile();
+      syncAuthState();
+      loadProfileQuietly();
     } else if (event === "SIGNED_OUT") {
       currentUser = null;
       currentProfile = null;
@@ -159,9 +160,9 @@ async function initAuth() {
   if (pendingRecoverySession || isRecoveryCallbackUrl()) {
     // Open the recovery form immediately; a slow profiles query must never block it.
     handlePasswordRecovery(pendingRecoverySession || session);
-    if (currentUser) await loadProfile();
+    if (currentUser) loadProfileQuietly();
   } else if (session) {
-    await loadProfile();
+    loadProfileQuietly();
   }
   updateAuthUI();
   window.__onAuthChanged?.();
@@ -176,6 +177,14 @@ async function loadProfile() {
     .single();
   if (!error) currentProfile = data;
   syncAuthState();
+}
+
+// supabase-js awaits onAuthStateChange callbacks inside signInWithPassword().
+// A slow or failing profiles query must never hold the login promise hostage.
+function loadProfileQuietly() {
+  void loadProfile().catch((e) => {
+    console.warn("Profile load failed:", e?.message || e);
+  });
 }
 
 async function signUp(email, password) {

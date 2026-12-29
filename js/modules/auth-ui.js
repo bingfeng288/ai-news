@@ -266,81 +266,91 @@ export function initAuthUI() {
     const password = getEl("auth-password").value;
     const confirmPassword = getEl("auth-confirm-password")?.value || "";
     const submitBtn = getEl("auth-submit-btn");
+    const restoreSubmitButton = () => {
+      const labelKey = {
+        login: "auth.loginAction",
+        register: "auth.registerAction",
+        reset: "auth.resetAction",
+        update: "auth.updateAction",
+      }[authMode] || "auth.loginAction";
+      submitBtn.disabled = false;
+      submitBtn.textContent = t(labelKey);
+    };
 
     if (email) rememberedEmail = email;
     setMessages();
 
-    if (authMode === "reset") {
-      if (!email) {
-        setMessages(t("auth.errorInvalidEmail"));
+    try {
+      if (authMode === "reset") {
+        if (!email) {
+          setMessages(t("auth.errorInvalidEmail"));
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = t("auth.resetSending");
+        const { error } = await window.requestPasswordReset(email);
+        if (error) {
+          // Errors belong in the error element (red), never the success element (green).
+          setMessages(resetErrorMessage(error));
+        } else {
+          // Show the neutral message to avoid disclosing whether the email exists.
+          setMessages("", t("auth.resetSent"));
+        }
         return;
       }
+
+      if (authMode === "update") {
+        if (password.length < 6) {
+          setMessages(t("auth.errorPasswordShort"));
+          return;
+        }
+        if (password !== confirmPassword) {
+          setMessages(t("auth.errorPasswordMismatch"));
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = t("auth.updating");
+        const { error } = await window.updatePassword(password);
+        if (error) {
+          setMessages(error.message || t("auth.errorInvalid"));
+          return;
+        }
+        await window.signOut?.();
+        openAuthModal("login");
+        setMessages("", t("auth.passwordUpdated"));
+        return;
+      }
+
       submitBtn.disabled = true;
-      submitBtn.textContent = t("auth.resetSending");
-      const { error } = await window.requestPasswordReset(email);
-      submitBtn.disabled = false;
-      submitBtn.textContent = t("auth.resetAction");
-      if (error) {
-        // Errors belong in the error element (red), never the success element (green).
-        setMessages(resetErrorMessage(error));
+      submitBtn.textContent =
+        authMode === "login" ? t("auth.loggingIn") : t("auth.registering");
+
+      if (authMode === "login") {
+        const { error } = await window.signIn(email, password);
+        if (error) {
+          setMessages(t("auth.errorInvalid"));
+        } else {
+          closeAuthModal();
+        }
       } else {
-        // Show the neutral message to avoid disclosing whether the email exists.
-        setMessages("", t("auth.resetSent"));
+        const { error } = await window.signUp(email, password);
+        if (error) {
+          const message = error.message || "";
+          setMessages(
+            message.includes("already registered")
+              ? t("auth.errorExists")
+              : message
+          );
+        } else {
+          setMessages("", t("auth.checkEmail"));
+        }
       }
-      return;
+    } catch (err) {
+      console.warn("Auth request failed:", err);
+      setMessages(t("auth.errorRequestFailed"));
+    } finally {
+      restoreSubmitButton();
     }
-
-    if (authMode === "update") {
-      if (password.length < 6) {
-        setMessages(t("auth.errorPasswordShort"));
-        return;
-      }
-      if (password !== confirmPassword) {
-        setMessages(t("auth.errorPasswordMismatch"));
-        return;
-      }
-      submitBtn.disabled = true;
-      submitBtn.textContent = t("auth.updating");
-      const { error } = await window.updatePassword(password);
-      submitBtn.disabled = false;
-      submitBtn.textContent = t("auth.updateAction");
-      if (error) {
-        setMessages(error.message || t("auth.errorInvalid"));
-        return;
-      }
-      await window.signOut?.();
-      openAuthModal("login");
-      setMessages("", t("auth.passwordUpdated"));
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent =
-      authMode === "login" ? t("auth.loggingIn") : t("auth.registering");
-
-    if (authMode === "login") {
-      const { error } = await window.signIn(email, password);
-      if (error) {
-        setMessages(t("auth.errorInvalid"));
-      } else {
-        closeAuthModal();
-      }
-    } else {
-      const { error } = await window.signUp(email, password);
-      if (error) {
-        setMessages(
-          error.message.includes("already registered")
-            ? t("auth.errorExists")
-            : error.message
-        );
-      } else {
-        setMessages("", t("auth.checkEmail"));
-      }
-    }
-
-    submitBtn.disabled = false;
-    submitBtn.textContent =
-      authMode === "login" ? t("auth.loginAction") : t("auth.registerAction");
   });
 
   document.getElementById("user-menu-trigger")?.addEventListener("click", (e) => {
