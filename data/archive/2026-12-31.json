@@ -1,0 +1,191 @@
+{
+  "featured": {
+    "id": 0,
+    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=600&fit=crop",
+    "category": "ethics",
+    "publishedAt": "2026-12-31T07:30:22+08:00",
+    "date": "2026-12-31",
+    "en": {
+      "title": "NYT Reports SpaceX Engineers Distilled Claude to Train Grok for Over a Year; Musk Pushes Back",
+      "excerpt": "The New York Times reports SpaceX staff used Anthropic models to train Grok, prompting access cutoffs and an audit right; Musk says he initiated the pause and calls the impact negligible.",
+      "content": "**What the report says.** On December 30, The New York Times, citing more than a dozen current and former SpaceX and Tesla employees, reported that SpaceX engineers spent more than a year comparing Grok outputs with Anthropic's Claude and, in some cases, feeding Claude-generated answers directly into Grok training. That practice, known as distillation, is widely used in the industry but is prohibited by Anthropic's and most AI labs' terms of service. One project aimed to collect **1 million step-by-step Claude coding examples** (roughly 500 billion tokens) for a Grok coding model, and was stopped after about **100,000 examples** had been gathered.\n\n**The enforcement trail.** Anthropic detected unusual traffic patterns, including large volumes of near-identical prompts, and cut off SpaceX's official access in January 2026. According to the report, some engineers then switched to personal accounts and third-party gateways such as Blackbox AI. After Anthropic executives escalated their concerns in November, SpaceX and Tesla staff were told access was disabled immediately, and hundreds of data-labeling workers were barred from using outside models. The Times reports that Grok-training staff remain permanently cut off and that Anthropic gained a right to audit how SpaceX uses its models.\n\n**Musk's response.** Musk said on X that he, not Anthropic, ordered the pause, calling the reports half-truths and lies. He argued that Grok was trained on roughly **130 trillion tokens**, so a small number of Claude coding examples was immaterial, and added that using an AI tool on company data does not transfer ownership of that data to the tool vendor. He also said Tesla signed a long-term agreement with Anthropic last week.\n\n**Why the commercial relationship matters.** The dispute sits on top of a large compute partnership: Anthropic has agreed to spend up to **$120.5 billion** on SpaceX computing capacity through 2029, about $3 billion a month once fully delivered. That makes the rival-and-supplier overlap unusually concrete, and the attribution of who cut off whom remains contested between the reporting and Musk's account."
+    },
+    "zh": {
+      "title": "《纽约时报》称 SpaceX 工程师长期用 Claude 蒸馏训练 Grok，马斯克反驳",
+      "excerpt": "报道称 SpaceX 曾借 Anthropic 模型训练 Grok 并遭断供，Anthropic 获得审计权；马斯克称系自己主动暂停且影响极小。",
+      "content": "**报道内容。** 12 月 30 日，《纽约时报》援引十余名 SpaceX 与特斯拉现任及前员工称，SpaceX 工程师一年多来持续把 Grok 的回答与 Anthropic 的 Claude 对比，部分情况下还直接把 Claude 生成的答案用于 Grok 训练。这种「蒸馏」做法在业内普遍，但 Anthropic 与多数 AI 公司的服务条款均禁止未经授权用模型输出训练竞品。其中一个项目计划收集 **100 万条 Claude 分步编程样例**（约 5000 亿词元），最终在收集约 **10 万条**后叫停。\n\n**封禁与规避链条。** 报道称 Anthropic 通过大量高度相似提示词等异常流量识别出相关行为，2026 年 1 月一度切断 SpaceX 官方账号；部分工程师随后改用个人账户及 Blackbox AI 等第三方中转继续调用。11 月 Anthropic 高层正式交涉后，SpaceX 与特斯拉员工收到「立即停用」通知，数百名参与 Grok 训练的数据标注人员被禁止使用外部模型。《纽约时报》还称，参与 Grok 训练的人员此后未恢复权限，Anthropic 获得了审查 SpaceX 模型使用情况的权利。\n\n**马斯克回应。** 马斯克在 X 上反驳称，是自己主动暂停 SpaceX 与特斯拉使用 Anthropic 服务，并指报道充斥半真半假与不实信息。他表示 Grok 训练用了约 **130 万亿词元**，少量 Claude 编程样例无关紧要；企业用 AI 工具处理自身数据，不意味着工具供应商取得数据所有权。他另称特斯拉上周已与 Anthropic 签署长期协议。\n\n**为何商业关系是关键背景。** 双方同时是竞争者和供需方：据招股材料，Anthropic 已同意到 2029 年向 SpaceX 采购最高 **1205 亿美元**算力，全部交付后约合每月 30 亿美元。报道与马斯克说法在「谁先断供」这一事实点上仍有分歧，涉及匿名信源的部分尚无独立公开证据可完全核实。"
+    }
+  },
+  "articles": [
+    {
+      "id": 1,
+      "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
+      "category": "business",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Broadcom Lends Oracle Up to $15.7 Billion to Buy OpenAI's Jalapeño Chips, SEC Filings Show",
+        "excerpt": "Two SEC filings plus reporting identify a vendor-financing loop: Broadcom lends Oracle 5.5% fixed-rate credit to buy Broadcom-built Jalapeño accelerators, which Oracle may lease to OpenAI.",
+        "content": "**The transaction.** The Information reported on December 29, with follow-up from Caixin, CNA and others on December 30, that Broadcom agreed to lend Oracle up to **$15.7 billion** so Oracle can purchase Jalapeño, the inference accelerator co-designed by OpenAI and Broadcom and unveiled in June 2026. Under the likely structure, Oracle owns the chips and leases compute to OpenAI; total purchases may exceed the loan amount.\n\n**What the filings confirm, and what they do not.** Broadcom's FY2026 10-K discloses a secured delayed-draw term loan of up to $15.7 billion signed in October to support a customer's AI rack deployment, with draws through March 29, 2029, a five-year term per draw and a first-lien security interest in the equipment. Oracle's Q2 FY2027 10-Q discloses a matching $15.7 billion facility from a supplier at a **5.5% fixed rate**, repaid in 20 equal quarterly installments, with no outstanding borrowings as of November 30. Neither filing names the counterparty or the chip; those links come from reporting citing people familiar with the matter and were not independently verified by Reuters at publication.\n\n**Why the rate is notable.** Oracle's November bond issuance carried coupons of 7.0% for 2029 maturities, 7.45% for 2031 and 8.65% for the longest tranche. A 5.5% vendor loan is materially cheaper, reflecting that the lender is also the equipment seller and holds first lien on the hardware. Caixin reported that Oracle told Nvidia it would take Broadcom's financing if Nvidia would not offer a comparable supplier-credit structure; Nvidia reportedly preferred third-party debt with its own credit guarantee.\n\n**The circular-financing question.** OpenAI and Broadcom have said they aim to deploy **10 GW** of custom chips including Jalapeño and successors, a program estimated at roughly $180 billion. Supplier credit makes that buildout easier to fund but ties chip demand, Oracle's lease revenue and Broadcom's balance sheet into one chain: if OpenAI's compute spending slows, each link has to be repriced."
+      },
+      "zh": {
+        "title": "博通向甲骨文提供最高 157 亿美元贷款采购 OpenAI Jalapeño 芯片，SEC 文件揭示供应商融资闭环",
+        "excerpt": "两份 SEC 文件与媒体报道拼出一条循环链：博通以 5.5% 固定利率放贷，甲骨文采购博通代工芯片并可能转租给 OpenAI。",
+        "content": "**交易结构。** 12 月 29 日 The Information 首发、12 月 30 日财联社与中央社等跟进报道：博通同意向甲骨文提供最高 **157 亿美元**贷款，用于采购博通与 OpenAI 联合设计、今年 6 月发布的推理芯片 Jalapeño。按可能的安排，甲骨文直接持有芯片所有权，再把算力租给 OpenAI；实际采购总额可能高于贷款额。\n\n**监管文件证实了什么。** 博通 2026 财年 10-K 披露，今年 10 月与某客户签署最高 157 亿美元有担保延迟提款定期贷款，提款窗口至 2029 年 3 月 29 日，单笔期限 5 年，博通对所购 AI 机架享有第一顺位担保权。甲骨文 2027 财年第二财季 10-Q 披露了金额与提款截止日一致的供应商贷款，固定年利率 **5.5%**，分 20 个季度等额偿还，截至 11 月 30 日尚未提款。两份文件均未点明交易对手与芯片型号，这两层关联来自知情人士报道，路透当时表示无法独立核实。\n\n**利率为何显眼。** 甲骨文今年 11 月发行的 100 亿美元债券中，2029 年到期票息 7.0%、2031 年 7.45%、最长 20 年期达 8.65%。5.5% 的供应商贷款明显更低，原因在于出借人同时是设备卖方并持有设备第一顺位留置权。财联社称，甲骨文曾在谈判中向英伟达摊牌：若不提供类似供应商融资，博通愿意提供；英伟达则倾向由外部投资者出借、自己提供信用担保。\n\n**循环融资风险。** OpenAI 与博通规划部署含 Jalapeño 及后续几代在内的共 **10 吉瓦**定制芯片，项目成本据估约 1800 亿美元。供应商放贷降低了当期资金压力，却把芯片销售、甲骨文租金收入与 OpenAI 的算力支出绑成一条链；任一环节收入放缓，整条链都要重新算账。"
+      }
+    },
+    {
+      "id": 2,
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=400&fit=crop",
+      "category": "robotics",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Xiaomi Releases Xiaomi-Robotics-2, a General-Purpose Robot Foundation Model for Real-World Work",
+        "excerpt": "Xiaomi says one weight set handles 200+ unseen tasks, reaches 69.2% on RoboCasa365's non-agentic group, and ran two robots for 20 hours folding 3,294 bins in its car factory.",
+        "content": "**The release.** On December 30, Xiaomi unveiled Xiaomi-Robotics-2, which it calls China's first out-of-the-box general-purpose robot foundation model for real scenarios, and Lei Jun said the company plans to open-source it fully and offer an API. A single set of weights responds to natural-language instructions across more than **200 open tasks** in unseen environments, covering deformable-object handling, hinge operation, tool use and fine manipulation.\n\n**Measured results, with caveats.** On the RoboCasa365 simulation benchmark, Xiaomi-Robotics-2 scored **69.2%** average task success in the Non-agentic group, ranking first and improving 11.8 percentage points over the previous generation; the ranking is as of the December 25 leaderboard and the reported benchmark comparisons come from Xiaomi's disclosure. On 48 open tasks covering relocation, alignment, reorientation, articulation, reshaping and tool use, average task progress was 78.1% and task success 54.2% — a reminder that open-world reliability is still far from 100%. In six complex tasks, fine-tuning with just **20% of the demonstration data** (under 2 hours per task on average) beat the best baseline at equal data volume by more than 2x and matched prior models trained on five times as much data.\n\n**Long-horizon real-world tests.** In Xiaomi's car super factory, two robots ran continuously for **20 hours** folding **3,294 bins**. In a home setting, combined with an LLM task planner, a robot completed a 25-plus-minute laundry cycle from sofa to washer to folding and wardrobe storage without human intervention. Xiaomi says the model uses a VLM backbone with a Diffusion Transformer action decoder and flow matching, an asynchronous prefill inference framework for low-latency closed-loop control, and training data spanning 20-plus robot configurations plus egocentric and UMI data.\n\n**What remains unverified.** Vendor-run factory and household trials are not third-party audited, and sustained cycle time, fault recovery and operating cost at production scale are still open questions."
+      },
+      "zh": {
+        "title": "小米发布 Xiaomi-Robotics-2：面向真实场景的通用机器人基座模型",
+        "excerpt": "小米称一套权重可完成 200 多项未见任务、RoboCasa365 非智能体组达 69.2%，两台机器人在汽车工厂连续 20 小时折叠 3294 个料箱。",
+        "content": "**发布概况。** 12 月 30 日，小米发布新一代通用机器人基座模型 Xiaomi-Robotics-2，称其为国内首个「真实场景开箱即用」的具身模型；雷军表示计划近期全面开源并提供 API。一套权重、无需针对新场景额外训练，仅凭自然语言指令即可在未见环境完成 **200 多项开放任务**，覆盖柔性物体操作、铰链机构开合、工具使用与精细操作。\n\n**可核验的数字与边界。** 在 RoboCasa365 仿真基准上，该模型以 **69.2%** 平均任务成功率位列 Non-agentic 组第一，较上一代提升 11.8 个百分点（榜单截至 12 月 25 日，成绩由小米披露）。在 48 项开放任务定量评测中，平均任务进度 78.1%、任务成功率 **54.2%**，说明开放环境的稳定性仍远未到可无条件部署的程度。六项复杂操作任务的微调实验显示，仅用 **20% 示范数据**（平均每项不足 2 小时），成功率即超过同等数据量最优基线两倍，并达到上一代与 π0.5 使用五倍数据时的表现。\n\n**长时真机验证。** 在小米汽车超级工厂拆料箱工位，两台机器人连续自主作业 **20 小时**，累计折叠 **3294 个料箱**；家庭场景中结合大语言模型任务规划，机器人无需人工干预完成超过 25 分钟的衣物送洗、折叠与收纳全流程。技术路线上，模型以视觉语言模型为主干、DiT 为动作解码头并用流匹配生成连续动作，配合异步预填充推理框架降低闭环延迟，训练数据涵盖 20 多种机器人硬件配置以及人类第一视角与 UMI 无本体数据。\n\n**尚待验证的部分。** 工厂与家庭实测均为厂商自测，未经第三方审计；真实产线节拍、故障恢复率与规模化运维成本仍是落地关键。"
+      }
+    },
+    {
+      "id": 3,
+      "image": "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600&h=400&fit=crop",
+      "category": "cv",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Alibaba Releases Qwen-Image-3.5: 100+ Edit Rounds With Pixel-Level Consistency and 10-Image Fusion",
+        "excerpt": "Qwen-Image-3.5 supports up to 10 reference images, RGBA transparent output and hundreds of editing rounds; Alibaba says it scored 1,481 in Image Edit Arena, second globally.",
+        "content": "**What shipped.** On December 30, Alibaba's ATH team released Qwen-Image-3.5, a unified text-to-image and image-editing model, available through the Qwen API and Alibaba Cloud Model Studio. Compared with the previous generation, Alibaba says generation is faster and instruction following is more accurate, with changes concentrated in the edited region while untouched areas stay consistent across **more than 100 consecutive rounds**.\n\n**Concrete capabilities.** A single request accepts up to **10 reference images** combining people, products, props and backgrounds, alongside circle, mask and brush inputs. The model natively outputs **RGBA four-channel images** with an alpha channel, so transparent product shots, logos, icons and sprites can be produced directly without a separate cutout step. It renders dozens of languages and supports mixed-language text, aimed at advertising, e-commerce photography, storyboarding and social-media production.\n\n**Claimed benchmark position.** Alibaba says Qwen-Image-3.5 scored **1,481 points** in the Arena single-image editing leaderboard, 118 points above Qwen-Image-2.1, ranking first among Chinese models and second globally. Official demos include 158 rounds of writing a letter one character at a time and 500 rounds of outfit changes on a Mona Lisa image. These are vendor-reported evaluations and Arena results, not a controlled independent replication; throughput and cost should be measured on real production assets.\n\n**Why pixel-level consistency matters.** Multi-round editing typically drifts: faces, lettering and backgrounds shift after a handful of iterations. Keeping unedited regions stable is the difference between a novelty generator and a tool that can sit inside a design or e-commerce asset pipeline."
+      },
+      "zh": {
+        "title": "阿里发布 Qwen-Image-3.5：百轮编辑像素级一致，支持 10 图融合",
+        "excerpt": "支持最多 10 张参考图、RGBA 透明输出与数百轮连续编辑；阿里称其在 Image Edit Arena 获 1481 分，位列全球第二。",
+        "content": "**发布内容。** 12 月 30 日，阿里巴巴 ATH 团队发布新一代生编一体图像模型 Qwen-Image-3.5，已上线千问 AI 平台与阿里云百炼。官方称相比上一代生成更快、指令理解更准，并能把改动集中在指定区域，使未修改部分在 **超过 100 轮连续编辑**后仍保持一致。\n\n**关键能力。** 单次请求最多输入 **10 张参考图**，可同时提供人物、商品、道具与场景参考，并支持圈选、掩码、涂抹等形式；原生输出带 Alpha 通道的 **RGBA 四通道图像**，可直接生成透明背景商品图、Logo、图标与精灵图，省去单独抠图。模型支持数十种语言文字生成与多语种混排，面向电商摄影、品牌广告、影视分镜与社媒素材生产。\n\n**榜单口径与限制。** 阿里称该模型在 Arena 单图编辑榜获 **1481 分**，较 Qwen-Image-2.1 高 118 分，位列国产模型第一、全球第二；官方案例包括逐字写就的 158 轮家书与 500 轮《蒙娜丽莎》换装。上述成绩来自厂商披露与 Arena 榜单，并非独立复现实验；实际一致性、吞吐和单位成本仍需按业务素材实测。\n\n**为什么值得关注。** 多轮编辑的核心痛点是漂移：改三五轮后人脸、文字与背景就走样。能否让未编辑区域保持像素级稳定，决定了这类模型是演示玩具还是能嵌进设计与电商资产管线的生产工具。"
+      }
+    },
+    {
+      "id": 4,
+      "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=400&fit=crop",
+      "category": "llm",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Alibaba Launches Qwen-Audio-4 Trio: Real-Time Duplex, Dual-No.1 TTS and 153-Language ASR",
+        "excerpt": "Qwen-Audio-4 splits real-time interaction, speech synthesis and recognition into three models; TTS tops Artificial Analysis's synthesis and voice-cloning charts, with part of post-training on in-house Zhenwu 810 chips.",
+        "content": "**Three specialized models.** On December 30, Alibaba released the Qwen-Audio-4 series: Live for native full-duplex real-time interaction, TTS for speech synthesis and voice cloning, and ASR for recognition. All three are available via the Qwen AI platform API, with Live priced as low as **0.18 yuan per minute**.\n\n**Headline results.** Qwen-Audio-4-Live decides from context, tone and pauses when to listen, speak or intervene, supporting continuous task execution and voice edits mid-task. In Alibaba's FDB full-duplex evaluation it took **five firsts out of six metrics**, reportedly ahead of GPT-Live-1.2 and SeedDuplex. Qwen-Audio-4-TTS supports **138 languages, 24 dialects** and seven new Chinese-English accents; its DRAMA-Eval character error rate was 2.16% in Chinese and word error rate 3.69% in English, the lowest among evaluated models, and it took **both the speech-synthesis and voice-cloning No. 1 spots** on Artificial Analysis's blind leaderboard. ASR covers **153 languages**, separates multiple speakers in real time, reduced average error by 42.2% across 16 key languages versus the prior generation, and can read visual context from shared PPTs or documents.\n\n**Domestic-chip post-training.** Part of the post-training ran on Alibaba's in-house T-Head Zhenwu 810 (marketed as 810E), an inference/training chip launched in January 2026 and positioned against Nvidia's H20. Alibaba reports **4.65 million tokens and 60 hours of speech per card per hour** in joint language-acoustic training, an early step in migrating parts of its stack to domestic compute.\n\n**Interpretation caveat.** Benchmarks and throughput figures are vendor-reported; production teams should verify latency, speaker separation and cloning consent controls against their own audio."
+      },
+      "zh": {
+        "title": "阿里推出 Qwen-Audio-4 三模型：实时全双工、双榜第一 TTS 与 153 语种 ASR",
+        "excerpt": "实时交互、语音合成与识别拆为三个专项模型；TTS 在 Artificial Analysis 合成与音色复刻榜登顶，部分后训练运行在自研振武 810 芯片上。",
+        "content": "**三款专项模型。** 12 月 30 日，阿里发布 Qwen-Audio-4 系列，把实时交互（Live）、语音合成与音色复刻（TTS）、语音识别（ASR）拆成三个专项模型，均已通过千问 AI 平台开放 API，Live 每分钟低至 **0.18 元**。\n\n**核心成绩。** Qwen-Audio-4-Live 为原生全双工实时语音模型，可结合上下文、语气与停顿判断何时倾听、接话或介入，支持连续对话中执行与语音修改任务；FDB 全双工评测六项指标拿下 **五项第一**，官方称超过 GPT-Live-1.2 与 SeedDuplex。Qwen-Audio-4-TTS 支持 **138 种语言、24 种方言**并新增 7 种中英文口音，DRAMA-Eval 中文字错误率 2.16%、英文词错误率 3.69% 均为参评最低，并在 Artificial Analysis 盲测榜拿下**语音合成与声音复刻双项全球第一**。ASR 覆盖 **153 种语言**、可实时分离多说话人，16 个重点语种平均错误率较上代降 42.2%，还能结合共享屏幕中的 PPT 与文档读取视觉上下文。\n\n**国产芯片承接部分后训练。** 三款模型的部分后训练在阿里自研平头哥真武 810（官网名 810E）上完成，该芯片 2026 年 1 月上线，性能对标英伟达 H20。官方给出的口径是单卡每小时处理 **465 万词元与 60 小时语音**，初步实现向国产算力平台的迁移。\n\n**口径提醒。** 榜单成绩与吞吐数据均为官方披露，落地时仍须在自有音频上核验延迟、说话人分离准确率及音色授权合规。"
+      }
+    },
+    {
+      "id": 5,
+      "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600&h=400&fit=crop",
+      "category": "policy",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "South Korea Approves 9+ Trillion Won Plan for a Privately Led National Frontier AI Company",
+        "excerpt": "Seoul will put in 4.645 trillion won from 2027 and demand matching private capital, targeting 2T-4T parameter models, 10,000 Nvidia Vera Rubin GPUs and a possible 10T-parameter system.",
+        "content": "**The decision.** On December 30, South Korea's Ministry of Science and ICT announced that the government had approved a plan to establish a privately led frontier AI joint venture in **July 2027**, with total public and private funding exceeding **9 trillion won** (about $7 billion). The state will contribute **4.645 trillion won in 2027** and require private investors to commit at least an equal amount by 2030, according to reporting from Yonhap and Wallstreetcn.\n\n**Compute and model targets.** Bidders must present a plan to secure and operate **10,000 Nvidia Vera Rubin GPUs**, and demonstrate the ability to start developing a model of at least **2 trillion parameters** in 2027. Deputy Prime Minister and Science Minister Bae Kyung-hoon said initial models will target **2T–4T parameters**, with a longer-term push toward **10 trillion parameters**; first results could arrive by late 2027.\n\n**Why Seoul changed course.** The ministry argued that existing support programs cannot close the gap with US and Chinese giants: GPU support under its autonomous AI foundation-model program rose from roughly 500 B200-equivalent cards in H2 2025 to 768 in H1 2026 and 1,000 in H2 2026, still far below frontier scale. Officials also cited a shift toward recursive self-improvement, in which AI helps develop the next generation of AI, plus tighter overseas access to frontier capabilities.\n\n**What is not yet settled.** The private lead investor, exact capital call schedule and how the 10,000 Vera Rubin GPUs will be procured remain to be determined through the bidding process; the 10T-parameter goal is an aspiration rather than a committed delivery."
+      },
+      "zh": {
+        "title": "韩国通过 9 万亿韩元以上方案，扶持民间主导的国家前沿 AI 公司",
+        "excerpt": "政府自 2027 年投入 4.645 万亿韩元并要求民间配资，目标 2T–4T 参数模型、1 万张英伟达 Vera Rubin GPU，并酝酿 10T 参数系统。",
+        "content": "**计划内容。** 12 月 30 日，韩国科学技术信息通信部宣布政府审议通过前沿 AI 推进计划：拟于 **2027 年 7 月**成立由民间主导的 AI 合资公司，政府与民间合计出资逾 **9 万亿韩元**（约 70 亿美元）。据韩联社与华尔街见闻报道，政府将于 2027 年出资 **4.645 万亿韩元**，并要求民间资本在 2030 年前至少投入同等规模。\n\n**算力与模型指标。** 参与竞标的企业须提交确保并运营 **1 万块英伟达 Vera Rubin GPU** 的方案，并具备明年启动至少 2 万亿参数模型研发的能力。副总理兼科学技术信息通信部长裴庆勋表示，初期模型参数目标为 **2 万亿至 4 万亿**，未来挑战 **10 万亿参数**前沿模型，首批成果最快 2027 年底出炉。\n\n**为何加码。** 韩国官方认为现有扶持体系已难追赶中美巨头：按英伟达 B200 折算，自主 AI 基础模型项目给每支团队的 GPU 支持从 2025 年下半年约 500 块增至 2026 年上半年 768 块、下半年 1000 块，与前沿实验室的投入量级仍差距明显。文件同时提到「AI 开发下一代 AI」的递归自我改进趋势，以及主要国家将前沿 AI 视为战略资产并限制海外访问，加剧了对技术依赖的担忧。\n\n**尚未落定的部分。** 民间主导方、出资节奏与 1 万块 Vera Rubin 的具体采购路径需通过竞标确定；10 万亿参数目标目前是规划愿景，而非已承诺的交付结果。"
+      }
+    },
+    {
+      "id": 6,
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=400&fit=crop",
+      "category": "policy",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "France Pledges 130 Million Euros for AI Cyberdefense as PM Warns of Industrial-Scale Attacks",
+        "excerpt": "After attacks hit the National Assembly website and a tax property registry, Sébastien Lecornu said AI has industrialized cyberattacks and France may temporarily shut digital services to contain them.",
+        "content": "**The warning.** On December 30, French Prime Minister Sébastien Lecornu wrote on X that France faces a wave of cyberattacks of unprecedented scale and intensity, and that **AI now enables attacks at an industrial scale**. He said authorities may temporarily suspend certain digital services to contain intrusions while flaws are patched, adding that citizens will have to accept short interruptions to avoid far greater damage.\n\n**The immediate context.** Overnight between December 29 and 30, France's National Assembly website was defaced with a message signed 0xRuby and a legislative-elections portal was disrupted; Paris prosecutors opened an investigation. Earlier, the tax authority's property-registry consultation service was hit on the night of December 23, and AFP cited FrenchBreaches on claims that up to 81 million records, including roughly 35 million login details, may have been exposed. The economy ministry confirmed the breach but did not confirm the attacker's claimed record count. A press-card issuers' data exposure affecting nearly 157,000 people was also disclosed on December 22. Whether AI was used in the parliamentary defacement itself has **not been confirmed**.\n\n**The response.** Lecornu said securing existing government IT must take priority over building new digital services, ordered ANSSI to strengthen ministry protection, and said each minister will receive cybersecurity priorities in January 2027. Implementing decrees for the cybersecurity resilience law enacted on December 23 are to be issued within weeks, and he called for faster migration to post-quantum cryptography. France has earmarked **130 million euros under France 2030** to automate attack detection and vulnerability remediation, and is working with European firms including Mistral on sovereign AI cyberdefense.\n\n**Reading the numbers carefully.** ANSSI's 2025 overview recorded 3,586 security events and 1,366 confirmed incidents, so the current spike is a qualitative and political judgment backed by several high-profile breaches rather than a single audited annual statistic."
+      },
+      "zh": {
+        "title": "法国投入 1.3 亿欧元强化 AI 网络防御，总理警告攻击已「工业化」",
+        "excerpt": "国民议会网站与税务不动产登记系统遭攻击后，勒科尔尼称 AI 让网络攻击实现工业化，法国可能临时关闭数字服务以止损。",
+        "content": "**警告内容。** 12 月 30 日，法国总理塞巴斯蒂安·勒科尔尼在 X 发文称，法国正遭遇规模和强度均前所未有的网络攻击浪潮，**人工智能使攻击得以「工业化」**。他提醒民众，政府可能不得不暂时关闭部分数字服务以阻断扩散、修复漏洞，并称应接受这些短暂中断以避免更严重损失。\n\n**直接背景。** 12 月 29 日至 30 日夜间，法国国民议会网站被篡改，页面出现署名 0xRuby 的内容，另一选举信息门户也受干扰，巴黎检方已立案调查。此前 12 月 23 日夜间，税务总局不动产登记查询服务遭入侵；经济部确认发生数据泄露，但未确认攻击者自称窃取的 8100 万条记录（含约 3500 万条登录信息）的具体数量。12 月 22 日，记者证发放机构还披露近 15.7 万人相关信息受影响。需要明确的是，**国民议会网站事件是否使用了 AI 尚未获证实**。\n\n**应对措施。** 勒科尔尼要求把保障现有政府信息系统安全置于开发新数字应用之上，责成国家信息系统安全局（ANSSI）加强部委防护，2027 年 1 月为每位部长明确网络安全优先任务；12 月 23 日通过的网络安全韧性法实施细则须在数周内出台，并加快向后量子加密迁移。法国已在「法国 2030」计划下投入 **1.3 亿欧元**，用于自动化攻击检测与漏洞修复，并与包括 Mistral 在内的欧洲企业合作建设主权 AI 网络防御能力。\n\n**数字口径提示。** ANSSI 2025 年共处理 3586 起安全事件、确认 1366 起事故；本轮「空前」判断建立在近期多起高影响泄露之上，尚非单一年度审计统计可直接印证。"
+      }
+    },
+    {
+      "id": 7,
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop",
+      "category": "infra",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "SK Hynix Commits 6.53 Billion Euros to ASML DUV Scanners Through 2028",
+        "excerpt": "An SEC Form 6-K shows SK Hynix will buy 9.31 trillion won of DUV scanners plus installation and retrofit work, equal to 5.3% of its total assets, with final delivery expected by end-2028.",
+        "content": "**The filing.** On December 30, SK Hynix filed a Form 6-K with the US SEC disclosing a board decision to acquire deep-ultraviolet (DUV) scanners from **ASML Netherlands B.V.** to support memory semiconductor production. The acquisition value is **9.313 trillion won**, equivalent to **6.53 billion euros** (about $6.94 billion) at Hana Bank's December 29 reference rate of 1,426.26 won per euro, or **5.3%** of the company's 2025 total assets.\n\n**Scope and schedule.** The figure covers the scanners plus necessary new machinery, installation and modifications for deployment. Delivery spans two years and payment is made in installments as individual units arrive, with the final unit expected by **December 31, 2028**. The company notes actual amounts may change with delivery schedules and payment terms.\n\n**Context.** In March 2026, SK Hynix already announced an **11.95 trillion won** EUV lithography purchase from ASML, then reported as the largest publicly disclosed single order in ASML's history; together the two commitments reach roughly 13.44 billion euros at original contract currencies. Expanding both EUV and DUV capacity points to sustained memory demand from AI servers, including high-bandwidth memory.\n\n**Why it matters for AI supply chains.** AI infrastructure bottlenecks have shifted from GPUs alone to memory, packaging and lithography capacity. Long-lead equipment orders placed in late 2026 mostly affect 2027–2028 supply, so they are a capacity bet rather than an immediate change in 2026 output."
+      },
+      "zh": {
+        "title": "SK 海力士承诺 65.3 亿欧元采购 ASML DUV 光刻机，交付至 2028 年",
+        "excerpt": "SEC Form 6-K 显示采购额 9.31 万亿韩元，含安装与改造，占总资产 5.3%，预计 2028 年底前完成交付。",
+        "content": "**监管披露。** 12 月 30 日，SK 海力士向美国 SEC 提交 Form 6-K，披露董事会决定向 **ASML Netherlands B.V.** 采购深紫外（DUV）光刻机，用于支撑存储半导体生产。采购金额为 **9.313 万亿韩元**，按 Hana Bank 12 月 29 日 1 欧元兑 1426.26 韩元的基准汇率折算约 **65.3 亿欧元**（约 69.4 亿美元），相当于公司 2025 年末总资产的 **5.3%**。\n\n**范围与交付。** 该金额包含 DUV 设备本身以及部署运行所需的新增设备、安装与改造费用；设备分两年陆续取得，按单台交付分期付款，最后一台预计 **2028 年 12 月 31 日**前交付。公告明确实际金额可能随交付进度与付款条件调整。\n\n**与此前订单的关系。** 今年 3 月 SK 海力士已宣布以 **11.95 万亿韩元**采购 ASML 极紫外（EUV）设备，当时被称为 ASML 客户公开披露的最大单笔订单；按原合同币种计算，两笔合计约 134.4 亿欧元。EUV 与 DUV 同步扩产，反映 AI 服务器对存储与高带宽内存（HBM）的持续拉动。\n\n**对 AI 供应链的意义。** 算力瓶颈早已不只在 GPU，还延伸到存储、封装与光刻产能。2026 年底锁定的长周期设备主要影响 2027—2028 年供给，属于产能下注而非当期产出变化。"
+      }
+    },
+    {
+      "id": 8,
+      "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+      "category": "healthcare",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Shanghai AI Lab and 25 Institutions Report Medical AI Averages ~77 but Scores Just 21.7 on Prescription Review",
+        "excerpt": "A 51-task MedBench 6.0 evaluation finds strong medical Q&A and a sharp safety gap: 10 of 51 tasks failed, with models missing dosing frequency, drug interactions and pediatric overdoses.",
+        "content": "**The report.** On December 30, at the Pujiang Medical AI Conference, the Shanghai Artificial Intelligence Laboratory, together with 25 institutions including Zhongshan Hospital and Ruijin Hospital affiliated with Fudan University, released the *2026 Analysis Report on AI Development in Healthcare*. It reviews **61 publicly verifiable projects** across 24 provinces and runs **51 tasks** on MedBench 6.0 against mainstream models including DeepSeek, Gemini and ChatGPT. (Separate coverage from Shanghai government and People's Daily focused on the conference's medical AI public infrastructure and MedBench 6.0 upgrade.)\n\n**The capability gap.** Overall average score is about **77 points**, but it is heavily skewed: medical knowledge Q&A scores 89.1 and language generation 89.6, while medical safety and ethics reaches only 46.1, long-horizon agents 44.4, and **prescription review just 21.7**. Ten of the 51 tasks failed, and the spread between best and worst is 76.6 points. Typical errors include missing inappropriate dosing frequency, drug interactions and pediatric dose overruns; one neonatal imaging case scored zero, and one data-query item returned 8,367 lab records instead of 40.\n\n**Governance recommendation.** The report calls for risk stratification and full-process management, requiring human confirmation for high-risk actions such as issuing medical orders or modifying medical records. Shanghai's health commission already issued a notice in November 2026 stating no evaluation, no launch and barring medical agents from replacing human clinical decisions.\n\n**Scope limitation.** The evaluation rests on one benchmark system led by Shanghai AI Lab and on publicly verifiable projects; it is a strong signal about task-level reliability but not a universal ranking of all medical AI deployments."
+      },
+      "zh": {
+        "title": "上海 AI 实验室等 25 家机构发布医疗 AI 报告：均分约 77，处方审核仅 21.7 分",
+        "excerpt": "MedBench 6.0 的 51 项任务评测显示医疗问答表现强劲但安全短板突出：51 项中有 10 项不达标，模型漏检给药频次、药物相互作用与儿童过量。",
+        "content": "**报告发布。** 12 月 30 日，上海人工智能实验室联合复旦大学附属中山医院、瑞金医院等 25 家单位在浦江医学人工智能大会发布《2026 医疗健康领域人工智能发展分析报告》。报告统计了 24 个省份 **61 个公开可核项目**，并用 MedBench 6.0 对 DeepSeek、Gemini、ChatGPT 等主流模型开展 **51 项任务**实测（上观新闻、人民网上海另报道了同日医学 AI 公共底座与 MedBench 6.0 升级）。\n\n**能力落差。** 总体均分约 **77 分**，但分布极不均衡：医学知识问答 89.1、医学语言生成 89.6；医疗安全与伦理仅 46.1、长程智能体 44.4，**处方审核低至 21.7**。51 项任务中 10 项不及格，最高与最低相差 76.6 分。典型错误包括漏检给药频次不当、药物相互作用与儿童剂量超标；一例新生儿影像误判导致整题零分，一题数据查询把 40 条检验记录答成 8367 条。\n\n**治理建议。** 报告提出风险分层与全流程管理，要求医嘱下达、病历修改等高风险操作必须由人工确认。上海市卫健委已于 2026 年 11 月印发通知，明确「不测评、不上线」，医疗智能体不得替代人工诊疗决策。\n\n**口径限制。** 评测基于上海 AI Lab 主导的一套基准体系，项目样本以公开可核项目为主；它清楚揭示了「知识问答强、高风险执行弱」的任务级差距，但不是对所有医疗 AI 部署的通用排名。"
+      }
+    },
+    {
+      "id": 9,
+      "image": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop",
+      "category": "research",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Google Research PanGlyph Lifts Non-Latin OCR to 95.9% Across 25 Writing Systems",
+        "excerpt": "A 63-language, 25-script benchmark (WOCR) plus a two-branch fine-tuning and RL recipe raises Gemma 4's non-Latin character accuracy from 86.8% to 95.9% without large real-document labels.",
+        "content": "**The paper.** Google Research's Raphael Merx, Richa Tiwari, Trevor Cohn and Raj Dabre submitted *PanGlyph: Expanding VLMs to the long tail of writing systems* (arXiv:2612.45915) on December 29, with coverage on December 30. The authors note that most vision-language models read fewer than ten scripts well and OCR evaluations rarely extend beyond Latin and Chinese.\n\n**Benchmark and method.** They introduce **WOCR**, a language-parallel OCR benchmark covering **63 languages and 25 scripts**, with 150 synthetic pages per language. The PanGlyph recipe trains two branches: synthetic-page fine-tuning of the vision encoder and language model to learn glyphs, plus reinforcement learning that teaches the model to call a tool for rotating, cropping and enhancing difficult pages. Averaging the two sets of weights preserves both skills without needing large volumes of real annotated documents.\n\n**Results.** Applied to Gemma 4, the recipe raises character accuracy on WOCR's non-Latin subset from **86.8% to 95.9%**, on par with Gemini-3.8-Flash, and adds **8 percentage points** to tool-assisted reading of real document pages. Gains carry over to low-resource scripts (e.g., Khmer 49.5% to 84.8%), a smaller model and another model family. Character accuracy is measured as grapheme-level normalized edit distance similarity with a 95% paired bootstrap over pages.\n\n**Limits.** The real-document FinePDFs-hard set covers 31 languages and 24 scripts with only 10 pages per language, a small sample; the released Google Research repository provides the benchmark, rendering and scoring code rather than the complete training pipeline."
+      },
+      "zh": {
+        "title": "谷歌研究 PanGlyph 将非拉丁文字 OCR 准确率提升至 95.9%",
+        "excerpt": "提出覆盖 63 种语言、25 种文字的 WOCR 基准与双分支微调＋强化学习方案，无需大量真实文档标注即把 Gemma 4 非拉丁字符准确率从 86.8% 提到 95.9%。",
+        "content": "**论文概况。** 谷歌研究院 Raphael Merx、Richa Tiwari、Trevor Cohn 与 Raj Dabre 于 12 月 29 日提交预印本 *PanGlyph: Expanding VLMs to the long tail of writing systems*（arXiv:2612.45915），12 月 30 日被 arXivDaily 等收录。作者指出，多数视觉语言模型仅能良好识读不足十种文字，OCR 评测也鲜少超出拉丁与中文范围。\n\n**基准与方法。** 团队提出 **WOCR** 语言并行 OCR 基准，覆盖 **63 种语言、25 种文字系统**，每种语言 150 页合成页面。PanGlyph 配方分两路训练：一路用合成页微调视觉编码器与语言模型以学习字形；另一路用强化学习训练模型调用旋转、裁剪、增强等图像处理工具读取难页；最后平均两路权重，同时保留两项能力，且不依赖大量真实标注文档。\n\n**实验结果。** 应用于 Gemma 4 后，WOCR 非拉丁子集的字符准确率由 **86.8% 提升至 95.9%**，达到 Gemini-3.8-Flash 水平；工具辅助读取真实文档页面的准确率再提高 **8 个百分点**。增益可迁移到低资源文字（如高棉语由 49.5% 升至 84.8%）、更小尺寸模型及另一模型家族。字符准确率按字素级归一化编辑距离相似度计算，并做 95% 配对自助法显著性检验。\n\n**局限。** 真实文档集 FinePDFs-hard 覆盖 31 种语言、24 种文字，但每种语言仅 10 页，样本偏小；开源仓库 google-research/wocr 提供基准、渲染与评分代码，并非完整训练管线。"
+      }
+    },
+    {
+      "id": 10,
+      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
+      "category": "ethics",
+      "publishedAt": "2026-12-31T07:30:22+08:00",
+      "date": "2026-12-31",
+      "en": {
+        "title": "Anthropic's 30-Day Data Retention for Claude Opus 5.6 Sparks ZDR Backlash; OpenAI Pitches Private Inference",
+        "excerpt": "Designating Opus 5.6 a Covered Model imposes 30-day prompt and output retention by default for many API workspaces, breaking zero-data-retention commitments and pushing some vendors off the model.",
+        "content": "**The policy change.** Anthropic designated Claude Opus 5.6 a **Covered Model** (designation date December 21, 2026), a class of high-capability models subject to extra safeguards. Under its Covered Models policy, prompts and completions are retained **30 days by default** and reviewed by automated safety systems, because attacks such as best-of-N jailbreaking or state-sponsored espionage only become visible across many requests. Zero data retention (ZDR) is no longer available by default in workspaces, Claude Enterprise organizations or third-party platforms where the model is offered.\n\n**Customer impact.** The Information reported on December 29, with Caixin and others following on December 30, that some software vendors could no longer ship Opus 5.6 inside products backed by ZDR promises to their own enterprise customers. day.ai CEO Christopher O'Donnell said his firm had to ask each customer to seek an exemption; Twin Sun CEO Dave Lane said the near-unannounced change eroded trust and argued against single-provider dependence. Anthropic says it does not train on commercial customer data without explicit permission, and offers Enterprise Frontier Safeguards (EFS), in which customers encrypt and hold their own data while Anthropic's automated systems monitor for abuse; eligible organizations can also keep using legacy ZDR with Opus 5.6 for internal use or products end users cannot prompt.\n\n**Competitive opening.** OpenAI is promoting **Private Inference**, a scheme that encrypts data while the model processes it so OpenAI cannot view customer content. Spokesperson Shane Bauer said enterprises should not have to choose between frontier AI and protecting intellectual property.\n\n**The underlying tradeoff.** Cross-request safety monitoring and strict zero retention are in direct tension. For buyers, the actionable step is to audit which models carry Covered Model retention terms, check whether EFS or legacy ZDR applies to their workload, and verify BAA or regulatory constraints before routing PHI or regulated data."
+      },
+      "zh": {
+        "title": "Claude Opus 5.6 默认保留 30 天数据引发 ZDR 争议，OpenAI 推介私有推理",
+        "excerpt": "被列为 Covered Model 后，许多 API 工作区默认留存提示词与输出 30 天，与零数据保留承诺冲突，部分厂商被迫下架该模型。",
+        "content": "**政策变化。** Anthropic 将 Claude Opus 5.6 列为 **受控模型（Covered Model）**（指定日期 2026 年 12 月 21 日），该类高能力模型适用额外安全措施。按官方政策，提示词与模型输出**默认至少保留 30 天**并由自动化安全系统审查，理由是 best-of-N 越狱、国家级间谍与勒索等攻击只有在跨多次请求的窗口里才能识别。在提供该模型的工作区、Claude Enterprise 组织与第三方云平台上，零数据保留（ZDR）不再默认可用。\n\n**客户影响。** The Information 12 月 29 日报道、财联社与华尔街见闻 12 月 30 日跟进：部分曾向企业客户承诺 ZDR 的软件供应商无法在产品中全面接入 Opus 5.6。day.ai CEO Christopher O'Donnell 表示客户须逐一向 Anthropic 申请豁免；Twin Sun CEO Dave Lane 认为几乎无预警的规则调整侵蚀信任，建议客户不要依赖单一模型供应商。Anthropic 强调未经明确许可不会用商业客户数据训练，并提供企业前沿保护措施（EFS）：客户自行加密与存储数据，由自动化系统监测滥用；符合条件的企业还可在内部用途或不面向终端用户提示的产品中继续使用旧版 ZDR。\n\n**竞争窗口。** OpenAI 顺势推介 **Private Inference** 方案，在模型处理数据时加密，使 OpenAI 自身无法查看客户内容；发言人 Shane Bauer 表示企业不应在前沿 AI 与保护知识产权之间被迫二选一。\n\n**本质取舍。** 跨请求安全监测与严格零数据保留存在结构性冲突。对企业而言，可执行动作是：核查所用模型是否属受控模型、确认 EFS 或旧版 ZDR 是否覆盖当前工作负载，并在传输受监管数据或 PHI 前复核 BAA 与合规边界。"
+      }
+    }
+  ]
+}

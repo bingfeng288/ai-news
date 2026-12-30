@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 95
+Editions: 96
+
+## 2026-12-31 — https://news.one-person-testing.top/archive/2026-12-31.html
+
+### NYT Reports SpaceX Engineers Distilled Claude to Train Grok for Over a Year; Musk Pushes Back
+URL: https://news.one-person-testing.top/articles/2026-12-31/0.html
+Date: 2026-12-31T07:30:22+08:00 | Category: AI Ethics & Safety
+EN: The New York Times reports SpaceX staff used Anthropic models to train Grok, prompting access cutoffs and an audit right; Musk says he initiated the pause and calls the impact negligible.
+ZH: 《纽约时报》称 SpaceX 工程师长期用 Claude 蒸馏训练 Grok，马斯克反驳 — 报道称 SpaceX 曾借 Anthropic 模型训练 Grok 并遭断供，Anthropic 获得审计权；马斯克称系自己主动暂停且影响极小。
+
+### Broadcom Lends Oracle Up to $15.7 Billion to Buy OpenAI's Jalapeño Chips, SEC Filings Show
+URL: https://news.one-person-testing.top/articles/2026-12-31/1.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Business
+EN: Two SEC filings plus reporting identify a vendor-financing loop: Broadcom lends Oracle 5.5% fixed-rate credit to buy Broadcom-built Jalapeño accelerators, which Oracle may lease to OpenAI.
+ZH: 博通向甲骨文提供最高 157 亿美元贷款采购 OpenAI Jalapeño 芯片，SEC 文件揭示供应商融资闭环 — 两份 SEC 文件与媒体报道拼出一条循环链：博通以 5.5% 固定利率放贷，甲骨文采购博通代工芯片并可能转租给 OpenAI。
+
+### Xiaomi Releases Xiaomi-Robotics-2, a General-Purpose Robot Foundation Model for Real-World Work
+URL: https://news.one-person-testing.top/articles/2026-12-31/2.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Robotics
+EN: Xiaomi says one weight set handles 200+ unseen tasks, reaches 69.2% on RoboCasa365's non-agentic group, and ran two robots for 20 hours folding 3,294 bins in its car factory.
+ZH: 小米发布 Xiaomi-Robotics-2：面向真实场景的通用机器人基座模型 — 小米称一套权重可完成 200 多项未见任务、RoboCasa365 非智能体组达 69.2%，两台机器人在汽车工厂连续 20 小时折叠 3294 个料箱。
+
+### Alibaba Releases Qwen-Image-3.5: 100+ Edit Rounds With Pixel-Level Consistency and 10-Image Fusion
+URL: https://news.one-person-testing.top/articles/2026-12-31/3.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Computer Vision
+EN: Qwen-Image-3.5 supports up to 10 reference images, RGBA transparent output and hundreds of editing rounds; Alibaba says it scored 1,481 in Image Edit Arena, second globally.
+ZH: 阿里发布 Qwen-Image-3.5：百轮编辑像素级一致，支持 10 图融合 — 支持最多 10 张参考图、RGBA 透明输出与数百轮连续编辑；阿里称其在 Image Edit Arena 获 1481 分，位列全球第二。
+
+### Alibaba Launches Qwen-Audio-4 Trio: Real-Time Duplex, Dual-No.1 TTS and 153-Language ASR
+URL: https://news.one-person-testing.top/articles/2026-12-31/4.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Large Language Models
+EN: Qwen-Audio-4 splits real-time interaction, speech synthesis and recognition into three models; TTS tops Artificial Analysis's synthesis and voice-cloning charts, with part of post-training on in-house Zhenwu 810 chips.
+ZH: 阿里推出 Qwen-Audio-4 三模型：实时全双工、双榜第一 TTS 与 153 语种 ASR — 实时交互、语音合成与识别拆为三个专项模型；TTS 在 Artificial Analysis 合成与音色复刻榜登顶，部分后训练运行在自研振武 810 芯片上。
+
+### South Korea Approves 9+ Trillion Won Plan for a Privately Led National Frontier AI Company
+URL: https://news.one-person-testing.top/articles/2026-12-31/5.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Policy & Regulation
+EN: Seoul will put in 4.645 trillion won from 2027 and demand matching private capital, targeting 2T-4T parameter models, 10,000 Nvidia Vera Rubin GPUs and a possible 10T-parameter system.
+ZH: 韩国通过 9 万亿韩元以上方案，扶持民间主导的国家前沿 AI 公司 — 政府自 2027 年投入 4.645 万亿韩元并要求民间配资，目标 2T–4T 参数模型、1 万张英伟达 Vera Rubin GPU，并酝酿 10T 参数系统。
+
+### France Pledges 130 Million Euros for AI Cyberdefense as PM Warns of Industrial-Scale Attacks
+URL: https://news.one-person-testing.top/articles/2026-12-31/6.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Policy & Regulation
+EN: After attacks hit the National Assembly website and a tax property registry, Sébastien Lecornu said AI has industrialized cyberattacks and France may temporarily shut digital services to contain them.
+ZH: 法国投入 1.3 亿欧元强化 AI 网络防御，总理警告攻击已「工业化」 — 国民议会网站与税务不动产登记系统遭攻击后，勒科尔尼称 AI 让网络攻击实现工业化，法国可能临时关闭数字服务以止损。
+
+### SK Hynix Commits 6.53 Billion Euros to ASML DUV Scanners Through 2028
+URL: https://news.one-person-testing.top/articles/2026-12-31/7.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Infrastructure
+EN: An SEC Form 6-K shows SK Hynix will buy 9.31 trillion won of DUV scanners plus installation and retrofit work, equal to 5.3% of its total assets, with final delivery expected by end-2028.
+ZH: SK 海力士承诺 65.3 亿欧元采购 ASML DUV 光刻机，交付至 2028 年 — SEC Form 6-K 显示采购额 9.31 万亿韩元，含安装与改造，占总资产 5.3%，预计 2028 年底前完成交付。
+
+### Shanghai AI Lab and 25 Institutions Report Medical AI Averages ~77 but Scores Just 21.7 on Prescription Review
+URL: https://news.one-person-testing.top/articles/2026-12-31/8.html
+Date: 2026-12-31T07:30:22+08:00 | Category: AI in Healthcare
+EN: A 51-task MedBench 6.0 evaluation finds strong medical Q&A and a sharp safety gap: 10 of 51 tasks failed, with models missing dosing frequency, drug interactions and pediatric overdoses.
+ZH: 上海 AI 实验室等 25 家机构发布医疗 AI 报告：均分约 77，处方审核仅 21.7 分 — MedBench 6.0 的 51 项任务评测显示医疗问答表现强劲但安全短板突出：51 项中有 10 项不达标，模型漏检给药频次、药物相互作用与儿童过量。
+
+### Google Research PanGlyph Lifts Non-Latin OCR to 95.9% Across 25 Writing Systems
+URL: https://news.one-person-testing.top/articles/2026-12-31/9.html
+Date: 2026-12-31T07:30:22+08:00 | Category: Research
+EN: A 63-language, 25-script benchmark (WOCR) plus a two-branch fine-tuning and RL recipe raises Gemma 4's non-Latin character accuracy from 86.8% to 95.9% without large real-document labels.
+ZH: 谷歌研究 PanGlyph 将非拉丁文字 OCR 准确率提升至 95.9% — 提出覆盖 63 种语言、25 种文字的 WOCR 基准与双分支微调＋强化学习方案，无需大量真实文档标注即把 Gemma 4 非拉丁字符准确率从 86.8% 提到 95.9%。
+
+### Anthropic's 30-Day Data Retention for Claude Opus 5.6 Sparks ZDR Backlash; OpenAI Pitches Private Inference
+URL: https://news.one-person-testing.top/articles/2026-12-31/10.html
+Date: 2026-12-31T07:30:22+08:00 | Category: AI Ethics & Safety
+EN: Designating Opus 5.6 a Covered Model imposes 30-day prompt and output retention by default for many API workspaces, breaking zero-data-retention commitments and pushing some vendors off the model.
+ZH: Claude Opus 5.6 默认保留 30 天数据引发 ZDR 争议，OpenAI 推介私有推理 — 被列为 Covered Model 后，许多 API 工作区默认留存提示词与输出 30 天，与零数据保留承诺冲突，部分厂商被迫下架该模型。
 
 ## 2026-12-30 — https://news.one-person-testing.top/archive/2026-12-30.html
 
