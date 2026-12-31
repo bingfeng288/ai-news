@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2026-12-31
-Total editions: 96
+Latest edition: 2027-01-01
+Total editions: 97
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2026-12-31.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2027-01-01.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 96 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 97 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2027-01-01](https://news.one-person-testing.top/archive/2027-01-01.html): 11 articles
+  - China Publishes Full Draft AI Law for 30-Day Public Comment, Setting Lifecycle Safety Rules → https://news.one-person-testing.top/articles/2027-01-01/0.html
+  - SpaceX Opens Grok 5 Beta with Application Access, 60-Point Index Score and Half-Price API → https://news.one-person-testing.top/articles/2027-01-01/1.html
+  - River AI Releases 2.66T-Parameter Open-Weight River-1-Base, Built by Four People in 60 Days → https://news.one-person-testing.top/articles/2027-01-01/2.html
 - [2026-12-31](https://news.one-person-testing.top/archive/2026-12-31.html): 11 articles
   - NYT Reports SpaceX Engineers Distilled Claude to Train Grok for Over a Year; Musk Pushes Back → https://news.one-person-testing.top/articles/2026-12-31/0.html
   - Broadcom Lends Oracle Up to $15.7 Billion to Buy OpenAI's Jalapeño Chips, SEC Filings Show → https://news.one-person-testing.top/articles/2026-12-31/1.html
@@ -84,10 +88,6 @@ License: MIT
   - OpenAI Ships GPT-6.3 Astra With Native Audio-Video and a 24-Hour Persistent Mode → https://news.one-person-testing.top/articles/2026-12-12/0.html
   - Google Proves a 21-Year-Old Conjecture in 1.78 Billion Lines of Lean 4 → https://news.one-person-testing.top/articles/2026-12-12/1.html
   - Anthropic Authors Simulate 219 Futures - Most Hit an AI Explosion Before 2029 → https://news.one-person-testing.top/articles/2026-12-12/2.html
-- [2026-12-11](https://news.one-person-testing.top/archive/2026-12-11.html): 11 articles
-  - Meta Unveils Brain Perception Decoder That Rebuilds Video, Sound and Speech from fMRI Scans → https://news.one-person-testing.top/articles/2026-12-11/0.html
-  - Xiaomi Recycles Layers to Add Just 0.74% Parameters to a 700B MoE Model → https://news.one-person-testing.top/articles/2026-12-11/1.html
-  - Google Launches Two Gemini Transcribe Models, Pushing Streaming Word Error Rate to 2.6% → https://news.one-person-testing.top/articles/2026-12-11/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.

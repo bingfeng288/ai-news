@@ -1,7 +1,75 @@
 # AI News — Full Article Index (EN/ZH)
 
 Site: https://news.one-person-testing.top
-Editions: 96
+Editions: 97
+
+## 2027-01-01 — https://news.one-person-testing.top/archive/2027-01-01.html
+
+### China Publishes Full Draft AI Law for 30-Day Public Comment, Setting Lifecycle Safety Rules
+URL: https://news.one-person-testing.top/articles/2027-01-01/0.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Policy & Regulation
+EN: The 6-chapter, 81-article draft establishes a national coordination mechanism, tiered governance, agent identity rules and extreme-risk controls, with comments open through late January.
+ZH: 中国人工智能法草案全文公布并征求意见：6章81条构建全生命周期治理框架 — 全国人大网12月31日公布草案全文，开启30日公开征求意见；草案明确国家人工智能协调机制、分级分类治理、智能体身份标识与极端风险防控。
+
+### SpaceX Opens Grok 5 Beta with Application Access, 60-Point Index Score and Half-Price API
+URL: https://news.one-person-testing.top/articles/2027-01-01/1.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Large Language Models
+EN: Ultra subscribers and invited testers get early access while others apply; Artificial Analysis scores the model at 60, and beta API pricing is cut by 50 percent.
+ZH: SpaceX开放Grok 5公测：申请制准入、智能指数60分、API半价 — Ultra订阅用户与受邀测试者直接使用，其余用户需申请；Artificial Analysis综合指数60分，公测期API价格减半。
+
+### River AI Releases 2.66T-Parameter Open-Weight River-1-Base, Built by Four People in 60 Days
+URL: https://news.one-person-testing.top/articles/2027-01-01/2.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Large Language Models
+EN: The 50.4x-sparse MoE reached 57.3% MFU on 2,304 GB300 GPUs with 15.42T tokens, at an estimated all-in training cost of about $7.5 million.
+ZH: River AI开源2.66万亿参数River-1-Base：4人60天训练，估算成本约750万美元 — 50.4倍稀疏MoE在2304张GB300上实现57.3% MFU，训练15.42万亿词元，原生支持100万词元上下文。
+
+### China Telecom Open-Sources 285B Xing4.1-Flash Trained Entirely on 8,192 Ascend 910C Chips
+URL: https://news.one-person-testing.top/articles/2027-01-01/3.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Infrastructure
+EN: The Apache 2.0 MoE model uses 17B active parameters and a native 1M context, co-designed from scratch around domestic hardware and the MindSpore framework.
+ZH: 中国电信开源Xing4.1-Flash：285B MoE全程基于8192张昇腾910C训练 — 17B激活参数、原生100万词元上下文、Apache 2.0许可，围绕国产芯片特性做正向软硬件协同设计。
+
+### U.S. Agencies Put P-256 and Ed25519 on Accelerated Post-Quantum Migration List
+URL: https://news.one-person-testing.top/articles/2027-01-01/4.html
+Date: 2027-01-01T07:32:47+08:00 | Category: AI Ethics & Safety
+EN: NSA, NIST and three other agencies name four algorithm classes to retire early, with sub-384-bit elliptic curves deprecated now and disallowed after 2027.
+ZH: 美五部门公布密码算法优先替换清单：P-256与Ed25519即日起弃用，2027年底禁用 — NSA等五机构点名四类需加速向后量子密码迁移的算法；官方强调威胁评估未变，并非现有加密已被攻破。
+
+### NVIDIA SceneAnything Reconstructs Editable Blender Scenes from a Single Video
+URL: https://news.one-person-testing.top/articles/2027-01-01/5.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Computer Vision
+EN: A multi-agent pipeline separates meshes, materials, lights and supported motion, reporting LPIPS 0.51 against 0.66 for a direct frontier-model baseline.
+ZH: NVIDIA SceneAnything：单段视频重建可编辑Blender场景，LPIPS降至0.51 — 多智能体流程分离网格、材质、灯光与受支持运动；论文报告成本中位每场景约47美元，代码尚未开放。
+
+### Telegram Open-Sources TinyASR, a 60M-Parameter On-Device Speech Model Running Without a GPU
+URL: https://news.one-person-testing.top/articles/2027-01-01/6.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Research
+EN: Apache 2.0 licensed with 30-38 MiB language packs covering 75 languages and script variants, targeting CPU and WebAssembly inference.
+ZH: Telegram开源TinyASR：约6000万参数、无需GPU的端侧语音识别模型 — Apache 2.0许可，语言包30–38 MiB覆盖75种语言与文字变体，可在CPU与WebAssembly上运行。
+
+### Muka Robotics Releases MUKA-0, a 6B Duplex Streaming Vision-Action Model with 34 ms Inference
+URL: https://news.one-person-testing.top/articles/2027-01-01/7.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Robotics
+EN: Pretrained on 450,000 hours, the model keeps a 30 Hz control loop running while asynchronously revising plans after mid-task instruction changes.
+ZH: 莫刻机器人发布MUKA-0：60亿参数双工流式视觉动作模型，单步推理34毫秒 — 45万小时多源数据预训练，30Hz控制环不中断，中途改指令真机成功率90%，涌现跨本体零样本泛化。
+
+### U.S. HTI-5 Rule Ends Mandatory AI Model Cards in Certified Health IT
+URL: https://news.one-person-testing.top/articles/2027-01-01/8.html
+Date: 2027-01-01T07:32:47+08:00 | Category: AI in Healthcare
+EN: Effective December 28 with some amendments starting New Year's Day, the rule removes 14 of 60 certification criteria and shifts clinical AI transparency to hospital procurement.
+ZH: 美国HTI-5规则生效：认证健康IT不再强制提供AI模型卡 — 12月28日生效、部分条款元旦起实施，60项认证标准删除14项，临床AI透明度责任转向医院采购与合同约束。
+
+### About 17 U.S. States Bring New AI Rules Into Effect on New Year's Day
+URL: https://news.one-person-testing.top/articles/2027-01-01/9.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Policy & Regulation
+EN: New York's RAISE Act starts enforcing frontier-model safety plans and 72-hour incident reporting, while other states target AI companions and automated decisions.
+ZH: 美国约17州AI新法元旦集中生效：纽约启动72小时安全事件报告 — 纽约RAISE法案要求前沿模型开发者登记并公布安全框架，多州同步规范AI伴侣、自动化决策与深度伪造。
+
+### South Korea Expands AI-Centered Universities to 67 and Pushes Physical AI into Factories
+URL: https://news.one-person-testing.top/articles/2027-01-01/10.html
+Date: 2027-01-01T07:32:47+08:00 | Category: Business
+EN: A New Year's address commits a record 39.4 trillion won R&D budget, a domestic frontier model and industrial-site demonstrations of localized physical AI.
+ZH: 韩国2027年将AI中心大学扩至67所，以创纪录研发预算推动物理AI进工厂 — 副总理兼科学技术信息通信部长元旦致辞提出39.4万亿韩元研发预算、自研前沿模型与工业现场物理AI验证。
 
 ## 2026-12-31 — https://news.one-person-testing.top/archive/2026-12-31.html
 
