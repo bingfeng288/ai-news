@@ -3,18 +3,18 @@
 > Bilingual (English / 中文) daily artificial intelligence news digest, updated every morning at 07:30 Asia/Shanghai. Each edition contains 11 editorially verified articles with an English original and Chinese translation.
 
 Site: https://news.one-person-testing.top
-Latest edition: 2027-01-01
-Total editions: 97
+Latest edition: 2027-01-02
+Total editions: 98
 License: MIT
 
 ## Key entry points
 - Homepage: https://news.one-person-testing.top/
-- Latest edition archive: https://news.one-person-testing.top/archive/2027-01-01.html
+- Latest edition archive: https://news.one-person-testing.top/archive/2027-01-02.html
 - RSS feed: https://news.one-person-testing.top/feed.xml
 - Sitemap: https://news.one-person-testing.top/sitemap.xml
 - Full text index: https://news.one-person-testing.top/llms-full.txt
 - Machine-readable current news: https://news.one-person-testing.top/data/news.json
-- All 97 edition index: https://news.one-person-testing.top/data/archive/index.json
+- All 98 edition index: https://news.one-person-testing.top/data/archive/index.json
 
 ## Categories
 - llm: Large Language Models / 大语言模型
@@ -28,6 +28,10 @@ License: MIT
 - policy: Policy & Regulation / 政策与监管
 
 ## Recent 15 editions
+- [2027-01-02](https://news.one-person-testing.top/archive/2027-01-02.html): 11 articles
+  - OpenAI Posts 13.5 Billion Dollar Quarterly Operating Loss as Some Investors Privately Discuss Replacing Altman → https://news.one-person-testing.top/articles/2027-01-02/0.html
+  - Grok 5 Reports Strong 3D Coding Blind-Test Results as xAI Expands Beta Access Tenfold → https://news.one-person-testing.top/articles/2027-01-02/1.html
+  - Anthropic Says Misconfigured Integration Sent Claude Chat Titles and Location Data to Sift for Two and a Half Years → https://news.one-person-testing.top/articles/2027-01-02/2.html
 - [2027-01-01](https://news.one-person-testing.top/archive/2027-01-01.html): 11 articles
   - China Publishes Full Draft AI Law for 30-Day Public Comment, Setting Lifecycle Safety Rules → https://news.one-person-testing.top/articles/2027-01-01/0.html
   - SpaceX Opens Grok 5 Beta with Application Access, 60-Point Index Score and Half-Price API → https://news.one-person-testing.top/articles/2027-01-01/1.html
@@ -84,10 +88,6 @@ License: MIT
   - Internal Figures Show OpenAI Missed Nearly Every November Target as Big Customers Cut Spending 95% → https://news.one-person-testing.top/articles/2026-12-13/0.html
   - Cloudflare Ships Clef 2: A Decision Model That Scores 91 on MMLU-Pro and Reads 32 Images at Once → https://news.one-person-testing.top/articles/2026-12-13/1.html
   - SenseTime Open-Sources Realita, a Digital-Human Model That Runs 24 Hours Without Drifting → https://news.one-person-testing.top/articles/2026-12-13/2.html
-- [2026-12-12](https://news.one-person-testing.top/archive/2026-12-12.html): 11 articles
-  - OpenAI Ships GPT-6.3 Astra With Native Audio-Video and a 24-Hour Persistent Mode → https://news.one-person-testing.top/articles/2026-12-12/0.html
-  - Google Proves a 21-Year-Old Conjecture in 1.78 Billion Lines of Lean 4 → https://news.one-person-testing.top/articles/2026-12-12/1.html
-  - Anthropic Authors Simulate 219 Futures - Most Hit an AI Explosion Before 2029 → https://news.one-person-testing.top/articles/2026-12-12/2.html
 
 ## Citation guidance
 Quote article headlines, dates and URLs verbatim from this index or the linked article pages. Every article page provides NewsArticle JSON-LD with datePublished and bilingual body text.
